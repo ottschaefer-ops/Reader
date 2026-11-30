@@ -446,8 +446,9 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
     const idx = await serverIndex();
     const all = (idx && idx.feeds) || {};
     let e = all[feedKey(url)];
-    if (!e) { // same site with one listed feed: take it
-      const host = feedKey(url).split("/")[0];
+    const key = feedKey(url);
+    if (!e && !key.includes("/")) { // a bare site address with one listed feed: take it
+      const host = key;
       const hits = [...new Set(Object.entries(all).filter(([k]) => k.split("/")[0] === host).map(([, v]) => v))];
       if (hits.length === 1) e = hits[0];
     }
