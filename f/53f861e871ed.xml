@@ -1,0 +1,2437 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	>
+
+<channel>
+	<title>9to5Mac</title>
+	<atom:link href="https://9to5mac.com/feed/" rel="self" type="application/rss+xml" />
+	<link>https://9to5mac.com/</link>
+	<description>Apple News &#38; Mac Rumors Breaking All Day</description>
+	<lastBuildDate>Sat, 12 Dec 2026 16:02:49 +0000</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=7.1.5</generator>
+
+<image>
+	<url>https://9to5mac.com/wp-content/uploads/sites/6/2019/10/cropped-cropped-mac1-1.png?w=32</url>
+	<title>9to5Mac</title>
+	<link>https://9to5mac.com/</link>
+	<width>32</width>
+	<height>32</height>
+</image> 
+<site xmlns="com-wordpress:feed-additions:1">146091842</site>	<item>
+		<title>Apple Watch keeps getting smarter with three December app launches</title>
+		<link>https://9to5mac.com/2026/12/12/new-apple-watch-apps-december-2026/</link>
+					<comments>https://9to5mac.com/2026/12/12/new-apple-watch-apps-december-2026/#respond</comments>
+		
+		<dc:creator><![CDATA[Zac Hall]]></dc:creator>
+		<pubDate>Sat, 12 Dec 2026 16:02:49 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1088439</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/10/ultra-4-siri-modular-apple-watch.webp?w=1600" /></div><p class="wp-block-paragraph">December isn’t even halfway over, and Apple Watch (<a href="https://link.amazon/A00vDzT9b">currently on sale from</a> $179) has already picked up three popular apps this month. </p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="apple-watch,apps" data-layer-viewtype="unknown" data-post-id="1088439" href="https://9to5mac.com/2026/12/12/new-apple-watch-apps-december-2026/#more-1088439" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/12/new-apple-watch-apps-december-2026/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1088439</post-id>	</item>
+		<item>
+		<title>CarPlay now has two different Claude apps</title>
+		<link>https://9to5mac.com/2026/12/12/carplay-now-has-two-different-claude-apps/</link>
+					<comments>https://9to5mac.com/2026/12/12/carplay-now-has-two-different-claude-apps/#respond</comments>
+		
+		<dc:creator><![CDATA[Zac Hall]]></dc:creator>
+		<pubDate>Sat, 12 Dec 2026 15:27:06 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1088436</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/10/claude-duet.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Anthropic now has two iPhone apps that work with Apple CarPlay.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="ai,anthropic,apps,carplay,claude" data-layer-viewtype="unknown" data-post-id="1088436" href="https://9to5mac.com/2026/12/12/carplay-now-has-two-different-claude-apps/#more-1088436" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/12/carplay-now-has-two-different-claude-apps/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1088436</post-id>	</item>
+		<item>
+		<title>Apple @ Work: AI is coming to Apple device management the same way it came to everything else</title>
+		<link>https://9to5mac.com/2026/12/12/ai-is-coming-to-apple-device-management-the-same-way-it-came-to-everything-else/</link>
+					<comments>https://9to5mac.com/2026/12/12/ai-is-coming-to-apple-device-management-the-same-way-it-came-to-everything-else/#respond</comments>
+		
+		<dc:creator><![CDATA[Bradley C]]></dc:creator>
+		<pubDate>Sat, 12 Dec 2026 14:19:00 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1085865</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/06/apple-at-work-27.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph"><em><a href="https://mosyle.net/3RDn" target="_blank" rel="noreferrer noopener">Apple @ Work is exclusively brought to you by Mosyle</a>, the only Apple Unified Platform. Mosyle is the only solution that integrates in a single professional grade platform all the solutions necessary to seamlessly and automatically deploy, manage, and protect Apple devices at work. Over 45,000 organizations trust Mosyle to make millions of Apple devices work ready with no effort and at an affordable cost. <a href="https://mosyle.net/3RDn" target="_blank" rel="noreferrer noopener">Request your EXTENDED TRIAL</a> today and understand why Mosyle is everything you need to work with Apple</em>.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://fleetdm.com">Fleet</a>, the open-source device management platform, just released Fleet 5, and basically every one of its new features is about AI. Some of it helps IT teams use AI tech to manage devices, and some of the new features are designed to help IT teams track the AI already running on those devices.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="apple-at-work" data-layer-viewtype="unknown" data-post-id="1085865" href="https://9to5mac.com/2026/12/12/ai-is-coming-to-apple-device-management-the-same-way-it-came-to-everything-else/#more-1085865" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/12/ai-is-coming-to-apple-device-management-the-same-way-it-came-to-everything-else/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1085865</post-id>	</item>
+		<item>
+		<title>Apple holiday weekend deals: AirPods Pro 3 $100 off, Silver (RED) $130 off, MacBook $400+ off, more from $15</title>
+		<link>https://9to5mac.com/2026/12/12/apple-holiday-weekend-deals-airpods-macbook/</link>
+					<comments>https://9to5mac.com/2026/12/12/apple-holiday-weekend-deals-airpods-macbook/#respond</comments>
+		
+		<dc:creator><![CDATA[Justin Kahn]]></dc:creator>
+		<pubDate>Sat, 12 Dec 2026 12:56:14 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1088253</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/Apple-weekend-holiday-deals.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">As the <a href="https://link.amazon/B0birBEOF">Amazon 2026 Holiday Sale</a> continues we have the return of <a href="https://link.amazon/B04gPubYI">AirPods Pro 3 back down at the wild $100 off</a> (get in there before shipping slips beyond Christmas), Apple’s new <a href="https://link.amazon/B0iXiXGm5">Silver (RED) AirPods Max 2</a> dropping to the best price ever at <a href="https://link.amazon/B0iXiXGm5"><strong>$130 off</strong></a>, and the lowest price ever on <a href="https://link.amazon/B086P3fQX">AirPods 5 with Wireless Charging Case</a> down at <a href="https://link.amazon/B086P3fQX"><strong>$104 shipped</strong></a> (30% off). Those deals join a fleeting chance to score <a href="https://link.amazon/B0cxgE5NG">Apple Watch Series <strong>12 at $100 off</strong></a>, the current-gen <a href="https://link.amazon/B08c9Qq2p">Apple Watch SE 3 back down at the <strong>$179</strong></a> low, and even the lowest price ever on the latest <a href="https://link.amazon/B00LjFeiw">Magic Mouse</a>. </p>
+
+
+
+<p class="wp-block-paragraph">Moving over to the Mac, we have <a href="https://link.amazon/B01gwAraE">M5 MacBook Air</a> back down at the <a href="https://link.amazon/B01gwAraE"><strong>$999</strong> Black Friday low</a> alongside MacBook Pro models at <a href="https://link.amazon/B06GqC22N"><strong>$400+ off</strong></a> the list prices, and M6 Mac mini at up to $150 off. As far as iPad goes, the <a href="https://link.amazon/B0dSfPp4r">M5 Pro at up to <strong>$300 off</strong></a> and <a href="https://link.amazon/B07kNSTAr">M4 iPad Air lands</a> under the tree with <strong><a href="https://link.amazon/B005Kk7uV">$150 off</a></strong> the most affordable models in the lineup. All of that and more awaits below. </p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="9to5toys,deals" data-layer-viewtype="unknown" data-post-id="1088253" href="https://9to5mac.com/2026/12/12/apple-holiday-weekend-deals-airpods-macbook/#more-1088253" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/12/apple-holiday-weekend-deals-airpods-macbook/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1088253</post-id>	</item>
+		<item>
+		<title>Apple Pay gets you 35% off Domino’s pizza and more this weekend</title>
+		<link>https://9to5mac.com/2026/12/11/apple-pay-dominos-pizza-35-percent-off/</link>
+					<comments>https://9to5mac.com/2026/12/11/apple-pay-dominos-pizza-35-percent-off/#respond</comments>
+		
+		<dc:creator><![CDATA[Zac Hall]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 22:44:09 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1088376</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/dominos.webp?w=1600" /></div><p class="wp-block-paragraph">Looking to save some money on a meal this weekend? Domino’s is offering 35% off your menu-priced order when you check out with Apple Pay. Details below.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="" data-layer-viewtype="unknown" data-post-id="1088376" href="https://9to5mac.com/2026/12/11/apple-pay-dominos-pizza-35-percent-off/#more-1088376" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/11/apple-pay-dominos-pizza-35-percent-off/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1088376</post-id>	</item>
+		<item>
+		<title>How to watch ‘A Charlie Brown Christmas’ for free on Apple TV this weekend</title>
+		<link>https://9to5mac.com/2026/12/11/how-to-watch-a-charlie-brown-christmas-for-free-on-apple-tv-this-weekend/</link>
+					<comments>https://9to5mac.com/2026/12/11/how-to-watch-a-charlie-brown-christmas-for-free-on-apple-tv-this-weekend/#respond</comments>
+		
+		<dc:creator><![CDATA[Marcus Mendes]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 21:46:03 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1088355</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/charlie-brown-christmas.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">As it has done in recent years, Apple TV is making the classic Peanuts holiday special “<a href="https://apple.co/49spW1L">A Charlie Brown Christmas</a>” available to stream for free this weekend, no subscription required. Here’s how to watch it.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="apple-tv" data-layer-viewtype="unknown" data-post-id="1088355" href="https://9to5mac.com/2026/12/11/how-to-watch-a-charlie-brown-christmas-for-free-on-apple-tv-this-weekend/#more-1088355" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/11/how-to-watch-a-charlie-brown-christmas-for-free-on-apple-tv-this-weekend/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1088355</post-id>	</item>
+		<item>
+		<title>Huawei’s take on an Apple Watch Air looks great until you see the whole thing</title>
+		<link>https://9to5mac.com/2026/12/11/apple-watch-air-huawei/</link>
+					<comments>https://9to5mac.com/2026/12/11/apple-watch-air-huawei/#comments</comments>
+		
+		<dc:creator><![CDATA[Zac Hall]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 21:41:50 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1088339</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/watch-air.webp?w=1600" /></div><p class="wp-block-paragraph">Impressive. Huawei seems to have gotten around to copying an Apple product that Apple itself hasn’t actually made yet. Should it?</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="apple-watch,apple-watch-series-12,apple-watch-ultra-4,huawei" data-layer-viewtype="unknown" data-post-id="1088339" href="https://9to5mac.com/2026/12/11/apple-watch-air-huawei/#more-1088339" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/11/apple-watch-air-huawei/feed/</wfw:commentRss>
+			<slash:comments>11</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1088339</post-id>	</item>
+		<item>
+		<title>WhatsApp is working on a long-requested media sharing feature</title>
+		<link>https://9to5mac.com/2026/12/11/whatsapp-is-working-on-a-long-requested-media-sharing-feature/</link>
+					<comments>https://9to5mac.com/2026/12/11/whatsapp-is-working-on-a-long-requested-media-sharing-feature/#respond</comments>
+		
+		<dc:creator><![CDATA[Marcus Mendes]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 21:19:57 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1088340</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/10/whatsapp-03.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">WhatsApp Plus subscribers might soon get an easier way to share uncompressed photos and videos, but there are a couple of caveats. Here are the details.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="apps,whatsapp" data-layer-viewtype="unknown" data-post-id="1088340" href="https://9to5mac.com/2026/12/11/whatsapp-is-working-on-a-long-requested-media-sharing-feature/#more-1088340" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/11/whatsapp-is-working-on-a-long-requested-media-sharing-feature/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1088340</post-id>	</item>
+		<item>
+		<title>Apple explains why the new Custom EQ feature on AirPods is so simple</title>
+		<link>https://9to5mac.com/2026/12/11/apple-explains-why-the-new-custom-eq-feature-on-airpods-is-so-simple/</link>
+					<comments>https://9to5mac.com/2026/12/11/apple-explains-why-the-new-custom-eq-feature-on-airpods-is-so-simple/#comments</comments>
+		
+		<dc:creator><![CDATA[Chance Miller]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 21:01:33 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1088309</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/06/10-AirPods-EQ-iOS-27-Beta.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">With iOS 27 this year, Apple <a href="https://9to5mac.com/2026/09/25/airpods-just-got-a-long-requested-feature-in-new-update/">added a long-awaited feature</a> for AirPods users: Custom EQ. This gives you more control over how your <a href="https://link.amazon/B07vd3wv3">AirPods</a> sound, with the ability to adjust the highs, the mids, and the lows.</p>
+
+
+
+<p class="wp-block-paragraph">Apple’s implementation of Custom EQ is basic, but in a new interview the company says that was exactly the goal.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity">
+
+
+
+<p class="wp-block-paragraph"><a href="https://howl.link/gihuo03zv5njy"><strong>9to5Mac is supported by Sony</strong></a>: Score Sony’s latest, top-of-the-line, BRAVIA 6 OLED Smart TVs at up to $1,600 off for a limited time. <a href="https://howl.link/gihuo03zv5njy">Shop now</a>!</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity">
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="airpods" data-layer-viewtype="unknown" data-post-id="1088309" href="https://9to5mac.com/2026/12/11/apple-explains-why-the-new-custom-eq-feature-on-airpods-is-so-simple/#more-1088309" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/11/apple-explains-why-the-new-custom-eq-feature-on-airpods-is-so-simple/feed/</wfw:commentRss>
+			<slash:comments>1</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1088309</post-id>	</item>
+		<item>
+		<title>This one macOS setting has made my Downloads folder much less cluttered</title>
+		<link>https://9to5mac.com/2026/12/11/this-one-macos-setting-has-made-my-downloads-folder-much-less-cluttered/</link>
+					<comments>https://9to5mac.com/2026/12/11/this-one-macos-setting-has-made-my-downloads-folder-much-less-cluttered/#comments</comments>
+		
+		<dc:creator><![CDATA[Marcus Mendes]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 20:36:55 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1088269</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/zip-downloads.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Depending on what your workflow looks like, you might deal with large volumes of compressed files. This little-known macOS setting makes it much easier to handle them.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="macos" data-layer-viewtype="unknown" data-post-id="1088269" href="https://9to5mac.com/2026/12/11/this-one-macos-setting-has-made-my-downloads-folder-much-less-cluttered/#more-1088269" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/11/this-one-macos-setting-has-made-my-downloads-folder-much-less-cluttered/feed/</wfw:commentRss>
+			<slash:comments>4</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1088269</post-id>	</item>
+		<item>
+		<title>iOS 27.3 launches next week: Here are my three favorite new features</title>
+		<link>https://9to5mac.com/2026/12/11/ios-27-3-launches-next-week-here-are-my-three-favorite-new-features/</link>
+					<comments>https://9to5mac.com/2026/12/11/ios-27-3-launches-next-week-here-are-my-three-favorite-new-features/#respond</comments>
+		
+		<dc:creator><![CDATA[Ryan Christoffel]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 20:23:05 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1088211</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/iphone-18-pro-black-ios-27-official-apple.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">iOS 27.3 is almost here, with a launch coming on iPhone in the next few days. Here are my three favorite new features after a month of testing.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="ios-27,ios-27-3" data-layer-viewtype="unknown" data-post-id="1088211" href="https://9to5mac.com/2026/12/11/ios-27-3-launches-next-week-here-are-my-three-favorite-new-features/#more-1088211" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/11/ios-27-3-launches-next-week-here-are-my-three-favorite-new-features/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1088211</post-id>	</item>
+		<item>
+		<title>Strava revamps its annual fitness recap with new insights, collectible cards, more</title>
+		<link>https://9to5mac.com/2026/12/11/strava-revamps-its-annual-fitness-recap-with-new-insights-collectible-cards-more/</link>
+					<comments>https://9to5mac.com/2026/12/11/strava-revamps-its-annual-fitness-recap-with-new-insights-collectible-cards-more/#respond</comments>
+		
+		<dc:creator><![CDATA[Marcus Mendes]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 20:01:07 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1088229</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/strava-2026-recap.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Strava subscribers can now access their personalized 2026 Year in Sport, which this year introduces a fun gamification element to the annual fitness recap. Here are the details.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="apps,strava" data-layer-viewtype="unknown" data-post-id="1088229" href="https://9to5mac.com/2026/12/11/strava-revamps-its-annual-fitness-recap-with-new-insights-collectible-cards-more/#more-1088229" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/11/strava-revamps-its-annual-fitness-recap-with-new-insights-collectible-cards-more/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1088229</post-id>	</item>
+		<item>
+		<title>HomeKit Weekly: SwitchBot Hub 4 gives Apple Home a knob, buttons, and a screen</title>
+		<link>https://9to5mac.com/2026/12/11/switchbot-hub-4-gives-apple-home-a-knob-buttons-and-a-screen/</link>
+					<comments>https://9to5mac.com/2026/12/11/switchbot-hub-4-gives-apple-home-a-knob-buttons-and-a-screen/#comments</comments>
+		
+		<dc:creator><![CDATA[Bradley C]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 19:13:14 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1081304</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/SwitchBot-Hub-4-2.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Apple Home is great at automations, but I always love having physical control over various aspects of my smart home when possible. The <a href="https://link.amazon/B0ipj38jM">SwitchBot Hub 4</a> puts a small color display, a rotary knob, and four shortcut buttons on a small hub that also bridges SwitchBot devices into Apple Home over the Matter protocol</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="homekit-weekly" data-layer-viewtype="unknown" data-post-id="1081304" href="https://9to5mac.com/2026/12/11/switchbot-hub-4-gives-apple-home-a-knob-buttons-and-a-screen/#more-1081304" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/11/switchbot-hub-4-gives-apple-home-a-knob-buttons-and-a-screen/feed/</wfw:commentRss>
+			<slash:comments>1</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1081304</post-id>	</item>
+		<item>
+		<title>OpenAI updates ChatGPT with Astra GPT-6.3 model, here’s what’s new</title>
+		<link>https://9to5mac.com/2026/12/11/openai-gpt-6-3-astra-announcement/</link>
+					<comments>https://9to5mac.com/2026/12/11/openai-gpt-6-3-astra-announcement/#comments</comments>
+		
+		<dc:creator><![CDATA[Zac Hall]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 19:07:39 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1088206</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/09/chatgpt-codex-gpt-6-astra-1.webp?w=1600" /></div><p class="wp-block-paragraph">OpenAI has officially detailed its new model, GPT-6.3 Astra. OpenAI says it’s smarter, faster, and better at collaborating. Details below.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="ai,apps,chatgpt,openai" data-layer-viewtype="unknown" data-post-id="1088206" href="https://9to5mac.com/2026/12/11/openai-gpt-6-3-astra-announcement/#more-1088206" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/11/openai-gpt-6-3-astra-announcement/feed/</wfw:commentRss>
+			<slash:comments>1</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1088206</post-id>	</item>
+		<item>
+		<title>Apple TV has two of its biggest hit shows returning early next year</title>
+		<link>https://9to5mac.com/2026/12/11/apple-tv-has-two-of-its-biggest-hit-shows-returning-early-next-year/</link>
+					<comments>https://9to5mac.com/2026/12/11/apple-tv-has-two-of-its-biggest-hit-shows-returning-early-next-year/#respond</comments>
+		
+		<dc:creator><![CDATA[Ryan Christoffel]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 18:40:04 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1088011</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2025/12/apple-tv-logo-mountains.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Apple TV has a <a href="https://9to5mac.com/2026/12/04/apple-tv-has-strong-lineup-of-tv-shows-for-2027-heres-whats-coming/" data-type="post" data-id="1086024">strong lineup of shows in early 2027</a>, including the return of two of its biggest hit series. Here’s what’s coming.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="apple-tv" data-layer-viewtype="unknown" data-post-id="1088011" href="https://9to5mac.com/2026/12/11/apple-tv-has-two-of-its-biggest-hit-shows-returning-early-next-year/#more-1088011" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/11/apple-tv-has-two-of-its-biggest-hit-shows-returning-early-next-year/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1088011</post-id>	</item>
+		<item>
+		<title>Editing WordPress in Safari? This small fix solves an major bug</title>
+		<link>https://9to5mac.com/2026/12/11/fix-wordpress-text-highlighting-safari/</link>
+					<comments>https://9to5mac.com/2026/12/11/fix-wordpress-text-highlighting-safari/#comments</comments>
+		
+		<dc:creator><![CDATA[Zac Hall]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 17:36:06 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1088143</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/10/macOS-27.3-hero.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">I’ve been running into an annoying issue with WordPress in Safari: selected text doesn’t show a visible highlight. This is a super frustrating bug that makes it seem like text selection just doesn’t work. Fortunately, a small CSS file provides a workaround.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="mac,macos-27-3,safari,wordpress" data-layer-viewtype="unknown" data-post-id="1088143" href="https://9to5mac.com/2026/12/11/fix-wordpress-text-highlighting-safari/#more-1088143" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/11/fix-wordpress-text-highlighting-safari/feed/</wfw:commentRss>
+			<slash:comments>1</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1088143</post-id>	</item>
+		<item>
+		<title>iOS 27.3 gives you a new reason to try Apple Fitness+</title>
+		<link>https://9to5mac.com/2026/12/11/apple-fitness-plus-gym-strength-ios-27-3/</link>
+					<comments>https://9to5mac.com/2026/12/11/apple-fitness-plus-gym-strength-ios-27-3/#respond</comments>
+		
+		<dc:creator><![CDATA[Zac Hall]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 17:23:30 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1088126</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/11/fitness-stregnth-training.webp?w=1600" /></div><p class="wp-block-paragraph">Apple Fitness+ is about to get a big strength training upgrade. With iOS 27.3, the service is adding Gym Strength, a new feature that creates a lifting plan around your goals, schedule, and available equipment.</p>
+
+
+
+<p class="wp-block-paragraph">Apple <a href="https://9to5mac.com/2026/12/07/apple-releases-ios-27-3-rc-for-iphone/">released the iOS 27.3 release candidate this week</a>, and the update is <a href="https://9to5mac.com/2026/11/25/ios-27-3-release-date-heres-when-to-expect-new-iphone-features/">coming to everyone this month</a>. Here’s what Fitness+ subscribers have to look forward to.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="apple-fitness,apple-health,apple-watch,ipad,iphone" data-layer-viewtype="unknown" data-post-id="1088126" href="https://9to5mac.com/2026/12/11/apple-fitness-plus-gym-strength-ios-27-3/#more-1088126" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/11/apple-fitness-plus-gym-strength-ios-27-3/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1088126</post-id>	</item>
+		<item>
+		<title>PSA: AirPods Pro 3 are back in stock at $149, last chance for Christmas delivery</title>
+		<link>https://9to5mac.com/2026/12/11/psa-airpods-pro-3-are-back-in-stock-at-149-last-chance-for-christmas-delivery/</link>
+					<comments>https://9to5mac.com/2026/12/11/psa-airpods-pro-3-are-back-in-stock-at-149-last-chance-for-christmas-delivery/#comments</comments>
+		
+		<dc:creator><![CDATA[Justin Kahn]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 17:16:07 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087982</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2025/11/airpods-pro3-holiday.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph"><strong>Update December 12, 2026:</strong> Amazon just dropped <a href="https://link.amazon/B0e36XIEJ">AirPods 5 with Wireless Charging Case to the lowest price ever at <strong>$104 shipped</strong></a> (30% off). </p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity">
+
+
+
+<p class="wp-block-paragraph">Just when it seemed as though it might be gone for good, Amazon has now brought back the wild <a href="https://link.amazon/B00tK0neq"><strong>$100</strong> price drop</a> on <a href="https://link.amazon/B0hOcKah1">Apple’s AirPods Pro 3</a>. You might want to jump in sooner rather than later if you’re after the latest Pro set. Currently, Amazon is showing delivery before Christmas in most areas … but there’s no telling how long that will last.</p>
+
+
+
+<p class="wp-block-paragraph"> We’re still tracking the more affordable <a href="https://link.amazon/B02iEyJY2">AirPods 5 at <strong>$89</strong></a>, but those are going in and out of stock on Amazon right now. Plus, <a href="https://link.amazon/B0iXiXGm5">AirPods Max 2</a> in the new <a href="https://link.amazon/B0iXiXGm5">Silver (RED)</a> at <strong><a href="https://link.amazon/B0iXiXGm5">$130 off</a></strong> are now even lower. </p>
+
+
+
+<ul class="wp-block-list">
+<li>AirPods Pro 3 <a href="https://link.amazon/B08TamNcq"><strong>$149</strong> (Reg. $249)</a> – Act quick!</li>
+
+
+
+<li>AirPods 5 <a href="https://link.amazon/B00KyLvX2"><strong>$89</strong> (Reg. $129)</a> – Going in and out of stock</li>
+
+
+
+<li>AirPods 5 with Wireless Charging Case <a href="https://link.amazon/B086P3fQX"><strong>$104</strong> (Reg. $149)</a> – Best price ever</li>
+
+
+
+<li>AirPods Max 2 Silver (RED) <a href="https://link.amazon/B071jF2Qm"><strong>$429</strong> (Reg. $500)</a> – $120 off, All-time low</li>
+</ul>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="deals" data-layer-viewtype="unknown" data-post-id="1087982" href="https://9to5mac.com/2026/12/11/psa-airpods-pro-3-are-back-in-stock-at-149-last-chance-for-christmas-delivery/#more-1087982" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/11/psa-airpods-pro-3-are-back-in-stock-at-149-last-chance-for-christmas-delivery/feed/</wfw:commentRss>
+			<slash:comments>2</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087982</post-id>	</item>
+		<item>
+		<title>iPhone Duo Diary: This purchase decision is simple, but not easy</title>
+		<link>https://9to5mac.com/2026/12/11/iphone-duo-diary-this-purchase-decision-is-simple-but-not-easy/</link>
+					<comments>https://9to5mac.com/2026/12/11/iphone-duo-diary-this-purchase-decision-is-simple-but-not-easy/#comments</comments>
+		
+		<dc:creator><![CDATA[Ben Lovejoy]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 17:00:00 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1086822</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/iPhone-Duo-Diary-–-This-purchase-decision-is-simple-but-not-easy.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Warren Buffett famously said that “investing is simple, but it’s not easy.” By this, he meant that his own personal rules were very simple to understand, but it isn’t always easy to ensure you have both the information and the emotional detachment needed to follow them.</p>
+
+
+
+<p class="wp-block-paragraph">I feel the same way about an <a href="https://9to5mac.com/guides/iphone-duo/" target="_blank" rel="noreferrer noopener">iPhone Duo</a> purchase decision after Apple lent me one for a few weeks: it’s simple, but not easy …</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="" data-layer-viewtype="unknown" data-post-id="1086822" href="https://9to5mac.com/2026/12/11/iphone-duo-diary-this-purchase-decision-is-simple-but-not-easy/#more-1086822" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/11/iphone-duo-diary-this-purchase-decision-is-simple-but-not-easy/feed/</wfw:commentRss>
+			<slash:comments>8</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1086822</post-id>	</item>
+		<item>
+		<title>Apple&#8217;s new iPhone lineup next year is huge, here&#8217;s what&#8217;s coming</title>
+		<link>https://9to5mac.com/2026/12/11/apples-new-iphone-lineup-next-year-is-huge-heres-whats-coming/</link>
+					<comments>https://9to5mac.com/2026/12/11/apples-new-iphone-lineup-next-year-is-huge-heres-whats-coming/#comments</comments>
+		
+		<dc:creator><![CDATA[Ryan Christoffel]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 16:49:03 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1088074</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/09/john-ternus-iphone-duo-introduction.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Apple is reportedly planning its biggest iPhone lineup ever for next year, with as many as eight new models set to launch throughout 2027. Here’s what’s coming.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="aapl,iphone" data-layer-viewtype="unknown" data-post-id="1088074" href="https://9to5mac.com/2026/12/11/apples-new-iphone-lineup-next-year-is-huge-heres-whats-coming/#more-1088074" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/11/apples-new-iphone-lineup-next-year-is-huge-heres-whats-coming/feed/</wfw:commentRss>
+			<slash:comments>2</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1088074</post-id>	</item>
+		<item>
+		<title>Deals: Silver (RED) AirPods Max 2 $130 off, MacBook Air $999, M5 iPad Pro $300 off, more</title>
+		<link>https://9to5mac.com/2026/12/11/deals-silver-red-airpods-max-2-macbook-air-ipad-pro/</link>
+					<comments>https://9to5mac.com/2026/12/11/deals-silver-red-airpods-max-2-macbook-air-ipad-pro/#respond</comments>
+		
+		<dc:creator><![CDATA[Justin Kahn]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 16:28:15 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1088081</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/Apple-deals-iPad-Pro-MacBook-Air-Silver-RED-AirPods.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">While we are waiting on Amazon to re-stock the <a href="https://link.amazon/B01oR44kS">AirPods 5</a> and <a href="https://link.amazon/B08khUHon">AirPods Pro 3</a> (now <a href="https://link.amazon/B08khUHon">back in-stock at<strong> $100 off</strong></a> with Christmas delivery) deals, it has now dropped the new <a href="https://link.amazon/B0iXiXGm5">Silver (RED) AirPods Max 2</a> even lower to a new all-time low at <a href="https://link.amazon/B0iXiXGm5"><strong>$130 off</strong></a>. While some of the more pricey models are jumping up in price, you can still land the most affordable <a href="https://link.amazon/B0838rR62">M5 MacBook Air</a> at the impressive <a href="https://link.amazon/B0838rR62">$999 Black Friday low</a> right now, and this <a href="https://link.amazon/B0dSfPp4r">M5 iPad Pro</a> has also dropped back to Black Friday pricing with a <a href="https://link.amazon/B0dSfPp4r">deep $300 price drop</a>. If you’re quick, you can land the <a href="https://link.amazon/B0dFylIAM">$100 price drop on Apple Watch Series 12</a> still, we have the first discounts on Apple’s 2026 <a href="https://9to5toys.com/2026/12/11/rare-official-apple-watch-band-deals-burgundy/">Burgundy Alpine and Trail Loops</a>, new Amazon low on the popular <a href="https://9to5toys.com/2026/12/11/logitech-haptics-enabled-mx-master-4-hits-amazon-all-time-low/">Logitech MX Master 4</a>, and Best Buy has now launched a <a href="https://bestbuycreators.7tiv.net/MAMazN">giant gifting sale</a> with up to <a href="https://bestbuycreators.7tiv.net/MAMazN"><strong>50% off</strong></a> a massive lineup of gear. Scope it all out below. </p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="9to5toys,9to5toys-lunch-break,deals" data-layer-viewtype="unknown" data-post-id="1088081" href="https://9to5mac.com/2026/12/11/deals-silver-red-airpods-max-2-macbook-air-ipad-pro/#more-1088081" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/11/deals-silver-red-airpods-max-2-macbook-air-ipad-pro/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1088081</post-id>	</item>
+		<item>
+		<title>Security Bite Podcast: Secure Exclaves are the future of device privacy and security</title>
+		<link>https://9to5mac.com/2026/12/11/security-bite-podcast-secure-exclaves-are-the-future-of-device-privacy-and-security/</link>
+					<comments>https://9to5mac.com/2026/12/11/security-bite-podcast-secure-exclaves-are-the-future-of-device-privacy-and-security/#respond</comments>
+		
+		<dc:creator><![CDATA[Arin Waichulis]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 15:56:32 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1088055</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/07/sb-lg-27-dark.webp?w=1500" /></div><p class="wp-block-paragraph"><em>9to5Mac Security Bite is exclusively brought to you by </em><a href="https://mosyle.net/87PQ" target="_blank" rel="noreferrer noopener"><strong>Mosyle, the only Apple Unified Platform</strong>.</a> <em>Making Apple devices work-ready and enterprise-safe is all we do. Our unique integrated approach to management and security combines state-of-the-art Apple-specific security solutions for fully automated Hardening &amp; Compliance, Next Generation EDR, AI-powered Zero Trust, and exclusive Privilege Management with the most powerful and modern Apple MDM on the market. The result is a totally automated Apple Unified Platform currently trusted by over 45,000 organizations to make millions of Apple devices work-ready with no effort and at an affordable cost. </em><strong><em><a href="https://mosyle.net/87PQ" target="_blank" rel="noreferrer noopener">Request your EXTENDED TRIAL</a></em></strong><em> today and understand why Mosyle is everything you need to work with Apple</em>.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity">
+
+
+
+<p class="wp-block-paragraph">In this episode, I break down one of the most important additions to Apple silicon in years: Secure Exclaves (notice the “x”). It’s a new type of architecture designed to better protect user privacy and security in an era where Apple devices are sensing more about users and their surroundings than ever. Apple published a <a href="https://security.apple.com/blog/secure-exclaves/" data-type="link" data-id="https://security.apple.com/blog/secure-exclaves/">technical breakdown</a> of Secure Exclaves on its security blog last month, and I’ve read through all of it. Here are the highlights, plus where I’d push back.</p>
+
+
+
+<figure class="wp-block-audio"><audio controls src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/Security-Bite-021.mp3"></audio></figure>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="podcast,security-bite-podcast" data-layer-viewtype="unknown" data-post-id="1088055" href="https://9to5mac.com/2026/12/11/security-bite-podcast-secure-exclaves-are-the-future-of-device-privacy-and-security/#more-1088055" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/11/security-bite-podcast-secure-exclaves-are-the-future-of-device-privacy-and-security/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1088055</post-id>	</item>
+		<item>
+		<title>iOS 27.2’s clever new Messages feature can be tailored to your needs</title>
+		<link>https://9to5mac.com/2026/12/11/ios-27-2s-clever-new-messages-feature-can-be-tailored-to-your-needs/</link>
+					<comments>https://9to5mac.com/2026/12/11/ios-27-2s-clever-new-messages-feature-can-be-tailored-to-your-needs/#comments</comments>
+		
+		<dc:creator><![CDATA[Ryan Christoffel]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 15:37:41 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1077039</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/06/messages-app-icon-ios-27.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">iOS 27.2 launched recently with a convenient <a href="https://9to5mac.com/2026/10/27/ios-27-2-adds-new-messages-feature-thats-already-a-favorite/" data-type="post" data-id="1072162">new Messages feature</a> called ‘Suggested Actions.’ Here’s how you can customize the feature to your liking.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="ios-27,ios-27-2" data-layer-viewtype="unknown" data-post-id="1077039" href="https://9to5mac.com/2026/12/11/ios-27-2s-clever-new-messages-feature-can-be-tailored-to-your-needs/#more-1077039" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/11/ios-27-2s-clever-new-messages-feature-can-be-tailored-to-your-needs/feed/</wfw:commentRss>
+			<slash:comments>1</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1077039</post-id>	</item>
+		<item>
+		<title>Apple TV&#8217;s hit new thriller series is free for everyone on 12/12</title>
+		<link>https://9to5mac.com/2026/12/11/apple-tvs-hit-new-thriller-series-is-free-for-everyone-on-12-12/</link>
+					<comments>https://9to5mac.com/2026/12/11/apple-tvs-hit-new-thriller-series-is-free-for-everyone-on-12-12/#comments</comments>
+		
+		<dc:creator><![CDATA[Ryan Christoffel]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 15:20:04 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1088028</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/08/121212-anthony-mackie-jamie-dornan.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Apple TV’s heist thriller series <a href="https://tv.apple.com/show/12-12-12/umc.cmc.2xeasogpeiwbaegczytrdg1uh?itscg=30200&amp;itsct=tv_box_link&amp;mttnsubad=umc.cmc.2xeasogpeiwbaegczytrdg1uh&amp;at=1000l3cvR">12 12 12</a>, starring Anthony Mackie and Jamie Dornan, will make all of its current episodes available free for everyone on Saturday, December 12. Here are the details.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="apple-tv" data-layer-viewtype="unknown" data-post-id="1088028" href="https://9to5mac.com/2026/12/11/apple-tvs-hit-new-thriller-series-is-free-for-everyone-on-12-12/#more-1088028" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/11/apple-tvs-hit-new-thriller-series-is-free-for-everyone-on-12-12/feed/</wfw:commentRss>
+			<slash:comments>1</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1088028</post-id>	</item>
+		<item>
+		<title>2026 tech gift guide for Apple users</title>
+		<link>https://9to5mac.com/2026/12/11/2026-tech-gift-guide-for-apple-users-personally-tested-and-recommended/</link>
+					<comments>https://9to5mac.com/2026/12/11/2026-tech-gift-guide-for-apple-users-personally-tested-and-recommended/#respond</comments>
+		
+		<dc:creator><![CDATA[Zac Hall]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 15:00:08 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1083147</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/11/2026-9to5mac-gift-guide.webp?w=1600" /></div><p class="wp-block-paragraph">Christmas Day is two weeks away, and if you’re still shopping for an Apple user, I’ve got a few ideas. My gift guide is built around the things I’ve enjoyed using this year, from Beats cables that keep CarPlay connected to the <a href="https://link.amazon/B08MKDqqQ" rel="sponsored">Birdbuddy</a> that sends bird photos to my iPhone. I’ve refreshed the prices and promos for December 11 and added the new <a href="https://link.amazon/B0ajhDdav" rel="sponsored">(PRODUCT)RED AirPods Max 2</a>, which are already $120 off.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="" data-layer-viewtype="unknown" data-post-id="1083147" href="https://9to5mac.com/2026/12/11/2026-tech-gift-guide-for-apple-users-personally-tested-and-recommended/#more-1083147" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/11/2026-tech-gift-guide-for-apple-users-personally-tested-and-recommended/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1083147</post-id>	</item>
+		<item>
+		<title>Amex’s new ChatGPT integration could help you find savings before you buy</title>
+		<link>https://9to5mac.com/2026/12/11/amex-offers-chatgpt-integration/</link>
+					<comments>https://9to5mac.com/2026/12/11/amex-offers-chatgpt-integration/#comments</comments>
+		
+		<dc:creator><![CDATA[Zac Hall]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 14:53:08 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1088012</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/amex-chatgpt.webp?w=1600" /></div><p class="wp-block-paragraph">American Express announced today that eligible U.S. cardholders can now discover and enroll in Amex Offers directly in ChatGPT.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="ai,chatgpt" data-layer-viewtype="unknown" data-post-id="1088012" href="https://9to5mac.com/2026/12/11/amex-offers-chatgpt-integration/#more-1088012" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/11/amex-offers-chatgpt-integration/feed/</wfw:commentRss>
+			<slash:comments>3</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1088012</post-id>	</item>
+		<item>
+		<title>Next year&#8217;s iPhone Pro models will have two unique designs, per leak</title>
+		<link>https://9to5mac.com/2026/12/11/next-years-iphone-pro-models-will-have-two-unique-designs-per-leak/</link>
+					<comments>https://9to5mac.com/2026/12/11/next-years-iphone-pro-models-will-have-two-unique-designs-per-leak/#comments</comments>
+		
+		<dc:creator><![CDATA[Ryan Christoffel]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 14:37:11 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087994</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/09/iphone-18-pro-side-angle-burgundy.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Rumors indicate Apple has a special iPhone Pro design planned for next year’s 20th anniversary, but <a href="https://9to5mac.com/2026/12/10/supply-chain-report-claims-there-will-be-four-iphone-pro-models-next-year/">per multiple sources</a> this week, it now sounds like two different Pro designs are being planned.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="iphone-20" data-layer-viewtype="unknown" data-post-id="1087994" href="https://9to5mac.com/2026/12/11/next-years-iphone-pro-models-will-have-two-unique-designs-per-leak/#more-1087994" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/11/next-years-iphone-pro-models-will-have-two-unique-designs-per-leak/feed/</wfw:commentRss>
+			<slash:comments>1</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087994</post-id>	</item>
+		<item>
+		<title>Apple Wallet: Five features I’ve been loving lately</title>
+		<link>https://9to5mac.com/2026/12/11/apple-wallet-five-features-ive-been-loving-lately/</link>
+					<comments>https://9to5mac.com/2026/12/11/apple-wallet-five-features-ive-been-loving-lately/#comments</comments>
+		
+		<dc:creator><![CDATA[Chance Miller]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 14:28:37 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087996</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/06/apple-wallet-ios-27-red-bg.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">The Apple Wallet <a href="https://9to5mac.com/guides/apple-wallet/">app</a> has come a long way since it first launched. Nowadays, I rely on the Wallet app for everything from unlocking my car to tracking flights and online orders. Here are five Apple Wallet features I’ve been loving lately …</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity">
+
+
+
+<p class="wp-block-paragraph" id="h-score-sony-s-latest-top-of-the-line-bravia-6-oled-smart-tvs-at-up-to-1-600-off-for-a-limited-time"><a href="https://howl.link/gihuo03zv5njy"><strong>9to5Mac is supported by Sony</strong></a>: Score Sony’s latest, top-of-the-line, BRAVIA 6 OLED Smart TVs at up to $1,600 off for a limited time. <a href="https://howl.link/gihuo03zv5njy">Shop now</a>!</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity">
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="apple-wallet" data-layer-viewtype="unknown" data-post-id="1087996" href="https://9to5mac.com/2026/12/11/apple-wallet-five-features-ive-been-loving-lately/#more-1087996" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/11/apple-wallet-five-features-ive-been-loving-lately/feed/</wfw:commentRss>
+			<slash:comments>1</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087996</post-id>	</item>
+		<item>
+		<title>9to5Mac Daily: December 11, 2026 – HomeView software update, new features</title>
+		<link>https://9to5mac.com/2026/12/11/daily-december-11-2026/</link>
+					<comments>https://9to5mac.com/2026/12/11/daily-december-11-2026/#respond</comments>
+		
+		<dc:creator><![CDATA[Seth Kurkowski]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 13:35:53 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087979</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2021/12/9to5Mac-Daily-art-lead.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph"><span style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;">Listen to a recap of the top stories of the day from </span><em style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;">9to5Mac</em><span style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;">. 9to5Mac Daily is available </span><a style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;" href="https://podcasts.apple.com/us/podcast/9to5mac-daily/id1331816080" target="_blank" rel="noreferrer noopener">on iTunes and Apple’s Podcasts app</a><span style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;">, </span><a style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;" href="https://www.stitcher.com/podcast/9to5mac-daily">Stitcher</a><span style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;">, </span><a style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;" href="https://tunein.com/radio/9to5Mac-Daily-p1089524/">TuneIn</a><span style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;">, </span><a style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;" href="https://play.google.com/music/m/I5d4dzs7dauazmfxvvrynyiuram?t=9to5Mac_Daily">Google Play</a><span style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;">, or through our </span><a style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;" href="https://feedpress.me/9to5macdaily">dedicated RSS feed</a><span style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;"> for Overcast and other podcast players.</span></p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://bit.ly/41bWB64"><strong>Sponsored by Backblaze</strong></a>: Backup you can rely on. Save 20% with code <strong>9to5daily</strong>.</p>
+
+
+
+<figure class="wp-block-audio"><audio controls src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/MacDaily_12-11-26.mp3"></audio></figure>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="9to5mac-daily,podcast" data-layer-viewtype="unknown" data-post-id="1087979" href="https://9to5mac.com/2026/12/11/daily-december-11-2026/#more-1087979" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/11/daily-december-11-2026/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087979</post-id>	</item>
+		<item>
+		<title>Four-part docuseries ‘TIMBERLAKE’ premieres on Apple TV</title>
+		<link>https://9to5mac.com/2026/12/10/four-part-docuseries-timberlake-premieres-on-apple-tv/</link>
+					<comments>https://9to5mac.com/2026/12/10/four-part-docuseries-timberlake-premieres-on-apple-tv/#comments</comments>
+		
+		<dc:creator><![CDATA[Marcus Mendes]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 02:00:31 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087968</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/11/timberlake-key-art.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Apple TV subscribers can now stream the first two episodes of “<a href="https://apple.co/3VGKNdd">TIMBERLAKE</a>,” a four-part documentary by Fisher Stevens (<a href="https://apple.co/40knYLi">Succession</a>) that explores Justin Timberlake’s rise to stardom and the challenges that came with it. Watch the trailer below.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="apple-tv" data-layer-viewtype="unknown" data-post-id="1087968" href="https://9to5mac.com/2026/12/10/four-part-docuseries-timberlake-premieres-on-apple-tv/#more-1087968" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/10/four-part-docuseries-timberlake-premieres-on-apple-tv/feed/</wfw:commentRss>
+			<slash:comments>1</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087968</post-id>	</item>
+		<item>
+		<title>HomeView 27.3 adds support for new languages and regional variants</title>
+		<link>https://9to5mac.com/2026/12/10/homeview-27-3-adds-support-for-new-languages-and-regional-variants/</link>
+					<comments>https://9to5mac.com/2026/12/10/homeview-27-3-adds-support-for-new-languages-and-regional-variants/#comments</comments>
+		
+		<dc:creator><![CDATA[Marcus Mendes]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 01:26:52 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087963</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/10/Apple-HomeView-lineup-261013.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Though Apple didn’t highlight it in the release notes, today’s <a href="https://9to5mac.com/2026/12/10/apple-releases-homeview-27-3-software-update/">HomeView Software 27.3 update</a> brings support for Brazilian Portuguese, Japanese, Korean, and more. Here are the details.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="homeview" data-layer-viewtype="unknown" data-post-id="1087963" href="https://9to5mac.com/2026/12/10/homeview-27-3-adds-support-for-new-languages-and-regional-variants/#more-1087963" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/10/homeview-27-3-adds-support-for-new-languages-and-regional-variants/feed/</wfw:commentRss>
+			<slash:comments>2</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087963</post-id>	</item>
+		<item>
+		<title>You’ll soon be vibe coding too, whether you know it or not</title>
+		<link>https://9to5mac.com/2026/12/10/youll-soon-be-vibe-coding-too-whether-you-know-it-or-not/</link>
+					<comments>https://9to5mac.com/2026/12/10/youll-soon-be-vibe-coding-too-whether-you-know-it-or-not/#comments</comments>
+		
+		<dc:creator><![CDATA[Marcus Mendes]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 23:59:31 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087524</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/05/apple-developer-11.webp?w=1600" /></div><p class="wp-block-paragraph">While many vocal critics of vibe coding can’t seem to get past the uninformed “ew, AI slop!” criticism, it is increasingly clear that even they will benefit from it as the underlying process of AI-assisted development becomes further abstracted away.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity">
+
+
+
+<p class="wp-block-paragraph"><em><strong><a href="https://bit.ly/47vZsu2">9to5Mac is brought to you by Memoket</a>:</strong> Memoket Gem is a 0.4 oz AI wearable that slots beside your Apple Watch. One press captures a conversation, and KITE memory connects it to what you said weeks ago. 20-hour battery. Available now on <a href="https://bit.ly/47vZsu2">memoket.ai</a> and Amazon.</em></p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="ai" data-layer-viewtype="unknown" data-post-id="1087524" href="https://9to5mac.com/2026/12/10/youll-soon-be-vibe-coding-too-whether-you-know-it-or-not/#more-1087524" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/10/youll-soon-be-vibe-coding-too-whether-you-know-it-or-not/feed/</wfw:commentRss>
+			<slash:comments>15</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087524</post-id>	</item>
+		<item>
+		<title>HomeView 27.3 adds fresh evidence of a major security feature</title>
+		<link>https://9to5mac.com/2026/12/10/homeview-27-3-adds-fresh-evidence-of-a-major-security-feature/</link>
+					<comments>https://9to5mac.com/2026/12/10/homeview-27-3-adds-fresh-evidence-of-a-major-security-feature/#comments</comments>
+		
+		<dc:creator><![CDATA[Marcus Mendes]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 23:50:57 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087948</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/10/homeview-wall.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Prolific leaker <a href="https://x.com/itspdfu/status/2131163379381490047">pdfu</a> notes that with HomeView Software 27.3, released earlier today, Apple has continued to lay the groundwork for the device to double as a HomeKit security camera. Here are the details.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="homeview" data-layer-viewtype="unknown" data-post-id="1087948" href="https://9to5mac.com/2026/12/10/homeview-27-3-adds-fresh-evidence-of-a-major-security-feature/#more-1087948" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/10/homeview-27-3-adds-fresh-evidence-of-a-major-security-feature/feed/</wfw:commentRss>
+			<slash:comments>1</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087948</post-id>	</item>
+		<item>
+		<title>New Apple TV holiday video is packed with Easter eggs from 30 shows and movies</title>
+		<link>https://9to5mac.com/2026/12/10/new-apple-tv-holiday-video-is-packed-with-easter-eggs-from-30-shows-and-movies/</link>
+					<comments>https://9to5mac.com/2026/12/10/new-apple-tv-holiday-video-is-packed-with-easter-eggs-from-30-shows-and-movies/#respond</comments>
+		
+		<dc:creator><![CDATA[Marcus Mendes]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 22:58:55 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087937</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/apple-tv-miniature.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Apple TV’s YouTube channel published a lovely holiday video today that takes viewers on a tour of a handcrafted miniature winter village filled with nods to some of its most popular series and films. Watch it below.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="apple-tv" data-layer-viewtype="unknown" data-post-id="1087937" href="https://9to5mac.com/2026/12/10/new-apple-tv-holiday-video-is-packed-with-easter-eggs-from-30-shows-and-movies/#more-1087937" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/10/new-apple-tv-holiday-video-is-packed-with-easter-eggs-from-30-shows-and-movies/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087937</post-id>	</item>
+		<item>
+		<title>YouTube rolls out new app icons on Android and iPhone, including classic favorites</title>
+		<link>https://9to5google.com/2026/12/10/youtube-premium-app-icons-rolling-out/</link>
+					<comments>https://9to5google.com/2026/12/10/youtube-premium-app-icons-rolling-out/#respond</comments>
+		
+		<dc:creator><![CDATA[9to5Google]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 22:26:50 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5google.com/2026/12/10/youtube-premium-app-icons-rolling-out/</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/youtube-premium-app-icon-1.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">YouTube is now rolling out the ability to change your app icon on Android and iPhone, reviving some old favorites – but only if you pay up.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="" data-layer-viewtype="unknown" data-post-id="1087934" href="https://9to5google.com/2026/12/10/youtube-premium-app-icons-rolling-out/#more-1087934" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5google.com/2026/12/10/youtube-premium-app-icons-rolling-out/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087934</post-id>	</item>
+		<item>
+		<title>Apple should bring the actual iPhone Duo experience to iPhone Mirroring</title>
+		<link>https://9to5mac.com/2026/12/10/apple-should-bring-the-actual-iphone-duo-experience-to-iphone-mirroring/</link>
+					<comments>https://9to5mac.com/2026/12/10/apple-should-bring-the-actual-iphone-duo-experience-to-iphone-mirroring/#respond</comments>
+		
+		<dc:creator><![CDATA[Marcus Mendes]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 22:20:48 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087927</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/06/iphone-mirroring-macOS-27.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">As a frequent iPhone Mirroring user who’s not quite ready to stomach the hardware trade-offs of the <a href="https://9to5mac.com/guides/iphone-duo/">iPhone Duo</a> (nor its nearly $3,900 starting price tag in Brazil), I’d love for Apple to bring one particular aspect of the foldable iPhone experience to the Mac.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="iphone-duo,iphone-mirroring" data-layer-viewtype="unknown" data-post-id="1087927" href="https://9to5mac.com/2026/12/10/apple-should-bring-the-actual-iphone-duo-experience-to-iphone-mirroring/#more-1087927" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/10/apple-should-bring-the-actual-iphone-duo-experience-to-iphone-mirroring/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087927</post-id>	</item>
+		<item>
+		<title>Bitrig gives you another reason to team up with a Mac mini</title>
+		<link>https://9to5mac.com/2026/12/10/bitrig-gives-you-another-reason-to-team-up-with-a-mac-mini/</link>
+					<comments>https://9to5mac.com/2026/12/10/bitrig-gives-you-another-reason-to-team-up-with-a-mac-mini/#respond</comments>
+		
+		<dc:creator><![CDATA[Zac Hall]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 21:37:35 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087914</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/bTA5dy56ybcJeQNWn9C9MBmZ4Q.jpg.avif?w=1600" /></div><p class="wp-block-paragraph">Bitrig, the AI app development tool from co-creators of SwiftUI, is <a href="https://bitrig.com/blog/meet-bitrig-remote-for-mac">bringing Bitrig Remote to the Mac</a>, giving the <a href="https://link.amazon/B05pXw1Ac">Mac mini</a> more work to do.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="ai,apps,bitrig,mac" data-layer-viewtype="unknown" data-post-id="1087914" href="https://9to5mac.com/2026/12/10/bitrig-gives-you-another-reason-to-team-up-with-a-mac-mini/#more-1087914" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/10/bitrig-gives-you-another-reason-to-team-up-with-a-mac-mini/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087914</post-id>	</item>
+		<item>
+		<title>macOS 27.3 privacy indicators, iOS in an AI world, Apple developing new accessories</title>
+		<link>https://9to5mac.com/2026/12/10/happy-hour-620/</link>
+					<comments>https://9to5mac.com/2026/12/10/happy-hour-620/#respond</comments>
+		
+		<dc:creator><![CDATA[Chance Miller]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 21:33:20 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087908</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2023/12/santa-happy-hour.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Benjamin and Chance talk about the latest round of 27.3 betas, including the latest policy decisions for the app activity indicators on macOS, and how it is still an over-reach. Also, the HomeView might be getting a new Soundscapes app, Mark Gurman questions whether iOS is ready for the AI era, and Apple is reportedly developing a new fake leather material to replace TechWoven.</p>
+
+
+
+<p class="wp-block-paragraph">And in Happy Hour Plus, Chance talks about his new car. Subscribe at <a href="https://9to5mac.com/join">9to5mac.com/join</a>, and save 20% on an annual Happy Hour Plus plan with code HOLIDAY at checkout through January 1.</p>
+
+
+
+<ul class="wp-block-list">
+<li><a href="https://quince.com/happyhour">Sponsored by Quince</a>: Give the gift of quality this holiday season. Visit <a href="https://quince.com/happyhour">quince.com/happyhour</a> for free shipping on your order and 365-day returns.</li>
+
+
+
+<li><a href="https://glean.com/happyhour">Sponsored by Glean</a>: The enterprise AI platform bringing context to your business. Visit <a href="https://glean.com/happyhour">glean.com/happyhour</a> to unlock an exclusive offer just for Happy Hour listeners.</li>
+
+
+
+<li><a href="https://protonvpn.com/happyhour">Sponsored by Proton VPN</a>: Keep your online activity private and secure. Get 70% off a two-year plan at <a href="https://protonvpn.com/happyhour">protonvpn.com/happyhour</a>.</li>
+
+
+
+<li><a href="https://framer.com/happyhour">Sponsored by Framer</a>: Build a production-ready website without the handoffs. Visit <a href="https://framer.com/happyhour">framer.com/happyhour</a> for 30% off a Framer Pro annual plan.</li>
+</ul>
+
+
+
+<figure class="wp-block-audio"><audio controls src="https://claritaspod.com/measure/dts.podtrac.com/redirect.mp3/pfx.vpixl.com/sla7w/mgln.ai/e/802/pscrb.fm/rss/p/9to5mac.com/wp-content/uploads/sites/6/2026/12/HH-620.mp3"></audio></figure>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="9to5mac-happy-hour,podcast" data-layer-viewtype="unknown" data-post-id="1087908" href="https://9to5mac.com/2026/12/10/happy-hour-620/#more-1087908" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/10/happy-hour-620/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087908</post-id>	</item>
+		<item>
+		<title>Meta&#8217;s Muse is now the top free App Store app in all 27 EU countries</title>
+		<link>https://9to5mac.com/2026/12/10/metas-muse-is-now-the-top-free-app-store-app-in-all-27-eu-countries/</link>
+					<comments>https://9to5mac.com/2026/12/10/metas-muse-is-now-the-top-free-app-store-app-in-all-27-eu-countries/#comments</comments>
+		
+		<dc:creator><![CDATA[Marcus Mendes]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 21:01:41 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1086694</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/09/Muse-by-Meta.webp?w=1600" /></div><p class="wp-block-paragraph">Three days after its <a href="https://9to5mac.com/2026/12/07/metas-muse-ai-agent-expands-to-the-eu-following-us-charm-hardware-release/">EU rollout</a>, Meta’s Muse has climbed to the top of the App Store’s free iPhone apps chart in all 27 member states. Here are the details.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="apps,muse" data-layer-viewtype="unknown" data-post-id="1086694" href="https://9to5mac.com/2026/12/10/metas-muse-is-now-the-top-free-app-store-app-in-all-27-eu-countries/#more-1086694" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/10/metas-muse-is-now-the-top-free-app-store-app-in-all-27-eu-countries/feed/</wfw:commentRss>
+			<slash:comments>7</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1086694</post-id>	</item>
+		<item>
+		<title>Apple Watch keeps getting smarter as Grok Bot arrives</title>
+		<link>https://9to5mac.com/2026/12/10/apple-watch-keeps-getting-smarter-as-grok-bot-arrives/</link>
+					<comments>https://9to5mac.com/2026/12/10/apple-watch-keeps-getting-smarter-as-grok-bot-arrives/#comments</comments>
+		
+		<dc:creator><![CDATA[Zac Hall]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 21:01:33 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087888</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/grok-bot-apple-watch.webp?w=1600" /></div><p class="wp-block-paragraph">Apple Watch has picked up another AI app. Grok Bot is now available on Apple Watch (<a href="https://link.amazon/A00vDzT9b">currently on sale from</a> $199), bringing voice calls with your bot to your wrist.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="ai,apple-watch,apps,grok-bot" data-layer-viewtype="unknown" data-post-id="1087888" href="https://9to5mac.com/2026/12/10/apple-watch-keeps-getting-smarter-as-grok-bot-arrives/#more-1087888" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/10/apple-watch-keeps-getting-smarter-as-grok-bot-arrives/feed/</wfw:commentRss>
+			<slash:comments>6</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087888</post-id>	</item>
+		<item>
+		<title>New &#8216;iPhone 20&#8217; leak raises a very big question about Apple&#8217;s lineup</title>
+		<link>https://9to5mac.com/2026/12/10/new-iphone-20-leak-raises-a-very-big-question-about-apples-lineup/</link>
+					<comments>https://9to5mac.com/2026/12/10/new-iphone-20-leak-raises-a-very-big-question-about-apples-lineup/#comments</comments>
+		
+		<dc:creator><![CDATA[Ryan Christoffel]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 20:49:22 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087877</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/05/iphone-19-pro-20-anniversary-max.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Earlier today, a <a href="https://9to5mac.com/2026/12/10/supply-chain-report-claims-there-will-be-four-iphone-pro-models-next-year/">very surprising report</a> claimed that Apple is developing four new ‘iPhone 20 Pro’ models for iPhone’s 20th anniversary next year. Here’s why that raises a big question about Apple’s broader lineup.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="iphone,iphone-20" data-layer-viewtype="unknown" data-post-id="1087877" href="https://9to5mac.com/2026/12/10/new-iphone-20-leak-raises-a-very-big-question-about-apples-lineup/#more-1087877" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/10/new-iphone-20-leak-raises-a-very-big-question-about-apples-lineup/feed/</wfw:commentRss>
+			<slash:comments>7</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087877</post-id>	</item>
+		<item>
+		<title>New Soundscapes app now available with HomeView 27.3</title>
+		<link>https://9to5mac.com/2026/12/10/new-soundscapes-app-now-available-with-homeview-27-3/</link>
+					<comments>https://9to5mac.com/2026/12/10/new-soundscapes-app-now-available-with-homeview-27-3/#comments</comments>
+		
+		<dc:creator><![CDATA[Ryan Christoffel]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 19:00:20 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087826</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/soundscapes-app-icon-ios-27-3.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Today Apple <a href="https://9to5mac.com/2026/12/10/apple-releases-homeview-27-3-software-update/">released</a> a new HomeView 27.3 software update, which adds support for <a href="https://9to5mac.com/2026/12/10/homeview-adds-chatgpt-claude-gemini-more-with-new-update/">third-party AI apps</a> and also introduces a new Soundscapes app. Here’s what it does.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="homeview" data-layer-viewtype="unknown" data-post-id="1087826" href="https://9to5mac.com/2026/12/10/new-soundscapes-app-now-available-with-homeview-27-3/#more-1087826" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/10/new-soundscapes-app-now-available-with-homeview-27-3/feed/</wfw:commentRss>
+			<slash:comments>3</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087826</post-id>	</item>
+		<item>
+		<title>HomeView adds ChatGPT, Claude, Gemini apps with new update</title>
+		<link>https://9to5mac.com/2026/12/10/homeview-adds-chatgpt-claude-gemini-more-with-new-update/</link>
+					<comments>https://9to5mac.com/2026/12/10/homeview-adds-chatgpt-claude-gemini-more-with-new-update/#comments</comments>
+		
+		<dc:creator><![CDATA[Ryan Christoffel]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 18:44:27 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087789</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/11/homeview-hand-touch.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">HomeView 27.3 <a href="https://9to5mac.com/2026/12/10/apple-releases-homeview-27-3-software-update/">released today</a> as a new software update, and it introduces third-party AI chatbots to the HomeView including apps for ChatGPT, Claude, Gemini, and more. Here are the details.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="homeview" data-layer-viewtype="unknown" data-post-id="1087789" href="https://9to5mac.com/2026/12/10/homeview-adds-chatgpt-claude-gemini-more-with-new-update/#more-1087789" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/10/homeview-adds-chatgpt-claude-gemini-more-with-new-update/feed/</wfw:commentRss>
+			<slash:comments>2</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087789</post-id>	</item>
+		<item>
+		<title>Claude Duet drops waitlist, expands to more than 150 countries</title>
+		<link>https://9to5mac.com/2026/12/10/claude-duet-drops-waitlist-expands-to-more-than-150-countries/</link>
+					<comments>https://9to5mac.com/2026/12/10/claude-duet-drops-waitlist-expands-to-more-than-150-countries/#comments</comments>
+		
+		<dc:creator><![CDATA[Zac Hall]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 18:39:59 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087777</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/10/claude-duet.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Anthropic is expanding access to Claude Duet, its proactive AI agent for work, to more than 150 countries. The company says it is lifting the waitlist for Pro, Max, Ultra, and Team subscribers starting today.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="ai,anthropic,apps,claude" data-layer-viewtype="unknown" data-post-id="1087777" href="https://9to5mac.com/2026/12/10/claude-duet-drops-waitlist-expands-to-more-than-150-countries/#more-1087777" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/10/claude-duet-drops-waitlist-expands-to-more-than-150-countries/feed/</wfw:commentRss>
+			<slash:comments>1</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087777</post-id>	</item>
+		<item>
+		<title>Apple releases HomeView 27.3 update with these new features</title>
+		<link>https://9to5mac.com/2026/12/10/apple-releases-homeview-27-3-software-update/</link>
+					<comments>https://9to5mac.com/2026/12/10/apple-releases-homeview-27-3-software-update/#comments</comments>
+		
+		<dc:creator><![CDATA[Chance Miller]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 18:20:23 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087746</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/11/homeview-11.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Apple today released HomeView Software 27.3. The update adds an all-new Soundscapes app, support for third-party AI apps, and more for Apple’s smart home display. There are also a ton of bug fixes for Siri included in the update. Here’s everything you need to know.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity">
+
+
+
+<p class="wp-block-paragraph"><em><strong><a href="https://howl.link/7cwir1mzicxur">9to5Mac is sponsored by Sony</a></strong>: Score Sony’s INZONE H6 Headphones for </em>nearly 20<em>% off. These offer 360 Spatial Sound support, a detachable boom microphone, and built-in volume and mute controls. <a href="https://howl.link/7cwir1mzicxur">Shop now!</a></em></p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity">
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="homeview" data-layer-viewtype="unknown" data-post-id="1087746" href="https://9to5mac.com/2026/12/10/apple-releases-homeview-27-3-software-update/#more-1087746" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/10/apple-releases-homeview-27-3-software-update/feed/</wfw:commentRss>
+			<slash:comments>6</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087746</post-id>	</item>
+		<item>
+		<title>Apple ramps up iPhone Duo marketing as in-store stock arrives</title>
+		<link>https://9to5mac.com/2026/12/10/apple-ramps-up-iphone-duo-marketing-as-in-store-stock-improves/</link>
+					<comments>https://9to5mac.com/2026/12/10/apple-ramps-up-iphone-duo-marketing-as-in-store-stock-improves/#comments</comments>
+		
+		<dc:creator><![CDATA[Zac Hall]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 18:00:30 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087739</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/11/iphone-duo-landscape-edited.jpeg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Apple has published the iPhone Duo ad from the September event, touting the device as having the largest iPhone display ever. </p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="iphone,iphone-duo" data-layer-viewtype="unknown" data-post-id="1087739" href="https://9to5mac.com/2026/12/10/apple-ramps-up-iphone-duo-marketing-as-in-store-stock-improves/#more-1087739" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/10/apple-ramps-up-iphone-duo-marketing-as-in-store-stock-improves/feed/</wfw:commentRss>
+			<slash:comments>3</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087739</post-id>	</item>
+		<item>
+		<title>9to5Mac Daily: December 10, 2026 – iPhone 20 Pro rumors, more</title>
+		<link>https://9to5mac.com/2026/12/10/daily-december-10-2026/</link>
+					<comments>https://9to5mac.com/2026/12/10/daily-december-10-2026/#respond</comments>
+		
+		<dc:creator><![CDATA[Seth Kurkowski]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 17:19:57 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087726</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2021/12/9to5Mac-Daily-art-lead.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph"><span style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;">Listen to a recap of the top stories of the day from </span><em style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;">9to5Mac</em><span style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;">. 9to5Mac Daily is available </span><a style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;" href="https://podcasts.apple.com/us/podcast/9to5mac-daily/id1331816080" target="_blank" rel="noreferrer noopener">on iTunes and Apple’s Podcasts app</a><span style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;">, </span><a style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;" href="https://www.stitcher.com/podcast/9to5mac-daily">Stitcher</a><span style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;">, </span><a style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;" href="https://tunein.com/radio/9to5Mac-Daily-p1089524/">TuneIn</a><span style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;">, </span><a style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;" href="https://play.google.com/music/m/I5d4dzs7dauazmfxvvrynyiuram?t=9to5Mac_Daily">Google Play</a><span style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;">, or through our </span><a style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;" href="https://feedpress.me/9to5macdaily">dedicated RSS feed</a><span style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;"> for Overcast and other podcast players.</span></p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://bit.ly/41bWB64"><strong>Sponsored by Backblaze</strong></a>: Backup you can rely on. Save 20% with code <strong>9to5daily</strong>.</p>
+
+
+
+<figure class="wp-block-audio"><audio controls src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/MacDaily_12-10-26.mp3"></audio></figure>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="9to5mac-daily,podcast" data-layer-viewtype="unknown" data-post-id="1087726" href="https://9to5mac.com/2026/12/10/daily-december-10-2026/#more-1087726" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/10/daily-december-10-2026/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087726</post-id>	</item>
+		<item>
+		<title>CarPlay gets better in iOS 27.3 with convenient new upgrade</title>
+		<link>https://9to5mac.com/2026/12/10/carplay-gets-better-in-ios-27-3-with-convenient-new-upgrade/</link>
+					<comments>https://9to5mac.com/2026/12/10/carplay-gets-better-in-ios-27-3-with-convenient-new-upgrade/#comments</comments>
+		
+		<dc:creator><![CDATA[Ryan Christoffel]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 16:56:31 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087681</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2025/06/carplay-ios-26-liquid-glass.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">CarPlay in iOS 27.3 benefits from a <a href="https://9to5mac.com/2026/11/03/ios-27-3-expands-siri-ai-with-many-new-capabilities-across-apple-apps/" data-type="post" data-id="1077265">big expansion</a> of Siri’s capabilities for popular Apple apps, here’s what’s new.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="carplay,ios-27,ios-27-3" data-layer-viewtype="unknown" data-post-id="1087681" href="https://9to5mac.com/2026/12/10/carplay-gets-better-in-ios-27-3-with-convenient-new-upgrade/#more-1087681" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/10/carplay-gets-better-in-ios-27-3-with-convenient-new-upgrade/feed/</wfw:commentRss>
+			<slash:comments>2</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087681</post-id>	</item>
+		<item>
+		<title>Adobe just gave Meta’s Muse a useful new set of skills</title>
+		<link>https://9to5mac.com/2026/12/10/adobe-just-gave-metas-muse-a-useful-new-set-of-skills/</link>
+					<comments>https://9to5mac.com/2026/12/10/adobe-just-gave-metas-muse-a-useful-new-set-of-skills/#comments</comments>
+		
+		<dc:creator><![CDATA[Zac Hall]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 16:46:03 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087711</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/media_1c2f1d761c6ab6535b36e0642141b2c7e092854eb.jpg.webp?w=1600" /></div><p class="wp-block-paragraph">Adobe today announced a new connector for Meta’s Muse personal AI agent, bringing tools from Photoshop, Lightroom, Adobe Express, and Acrobat into conversations.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="adobe,ai,apps,muse" data-layer-viewtype="unknown" data-post-id="1087711" href="https://9to5mac.com/2026/12/10/adobe-just-gave-metas-muse-a-useful-new-set-of-skills/#more-1087711" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/10/adobe-just-gave-metas-muse-a-useful-new-set-of-skills/feed/</wfw:commentRss>
+			<slash:comments>1</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087711</post-id>	</item>
+		<item>
+		<title>Deals: 24GB M5 MacBook Air $400 off, MacBook Pro $400 off, AirPods $89, iPad Air $150 off, more</title>
+		<link>https://9to5mac.com/2026/12/10/deals-m5-macbook-air-macbook-pro-airpods-ipad-air/</link>
+					<comments>https://9to5mac.com/2026/12/10/deals-m5-macbook-air-macbook-pro-airpods-ipad-air/#respond</comments>
+		
+		<dc:creator><![CDATA[Justin Kahn]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 16:34:45 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087695</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/Apple-deals-AirPods-Macbook-Duo-leather-case.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Amazon’s <a href="https://link.amazon/B06HOHsR2">2026 Holiday Sale</a> is having a tough time keeping the <a href="https://link.amazon/B06EjRjgr">AirPods Pro 3</a> in stock with the wild <a href="https://link.amazon/B06EjRjgr"><strong>$100 off</strong></a>, but you can still land <a href="https://link.amazon/B0ebDTFzM">AirPods 5 with ANC</a> and delivery before Christmas <a href="https://link.amazon/B0ebDTFzM">at the $89 all-time low</a>. It has also brought back the <a href="https://link.amazon/B0bjbSdQx">$400 price drops</a> on select <a href="https://link.amazon/B0bjbSdQx">24GB M5 MacBook Air models</a> to join the ongoing <a href="https://link.amazon/B01gwAraE">deals at the $999 Black Friday lows</a> as well as 2026 MacBook Pro models at up to $400 off. We have the most affordable <a href="https://link.amazon/B0i79rLUH">M4 iPad Air configurations</a> back to Black Friday lows at <a href="https://link.amazon/B0i79rLUH"><strong>$150 off</strong></a> and a series of rare official Apple Watch band deals – Translucent Black Ocean, <a href="https://link.amazon/B0dClIaE7">Slate Milanese Loop</a>, the <a href="https://link.amazon/B0dClIaE7">Terra Cotta Alpine Loop</a>, and more you’ll find down below. Just be sure to also scope out the 28% launch deal on the new <a href="https://9to5toys.com/2026/12/10/rbh-goods-new-iphone-duo-magnetic-leather-case-wallet/">RBH Goods iPhone Duo Magnetic Leather Case</a> as well. </p>
+
+
+
+<p class="wp-block-paragraph"><strong>Update December 12, 2026:</strong> Amazon just dropped <a href="https://link.amazon/B0e36XIEJ">AirPods 5 with Wireless Charging Case to the lowest price ever at <strong>$104 shipped</strong></a> (30% off). </p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="9to5toys,9to5toys-lunch-break,deals" data-layer-viewtype="unknown" data-post-id="1087695" href="https://9to5mac.com/2026/12/10/deals-m5-macbook-air-macbook-pro-airpods-ipad-air/#more-1087695" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/10/deals-m5-macbook-air-macbook-pro-airpods-ipad-air/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087695</post-id>	</item>
+		<item>
+		<title>Philips Hue doorbell and cameras just got more useful with Apple Home</title>
+		<link>https://9to5mac.com/2026/12/10/philips-hue-doorbell-and-cameras-just-got-more-useful-with-apple-home/</link>
+					<comments>https://9to5mac.com/2026/12/10/philips-hue-doorbell-and-cameras-just-got-more-useful-with-apple-home/#comments</comments>
+		
+		<dc:creator><![CDATA[Zac Hall]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 16:04:26 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087688</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/hue-apple-home.webp?w=1600" /></div><p class="wp-block-paragraph">Philips Hue’s wired Secure <a href="https://link.amazon/B0aE2mZ23">cameras</a> and video doorbells now work with Apple Home, bringing live video and notifications to Apple’s smart home platform.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="apple-home,homekit,philips-hue" data-layer-viewtype="unknown" data-post-id="1087688" href="https://9to5mac.com/2026/12/10/philips-hue-doorbell-and-cameras-just-got-more-useful-with-apple-home/#more-1087688" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/10/philips-hue-doorbell-and-cameras-just-got-more-useful-with-apple-home/feed/</wfw:commentRss>
+			<slash:comments>1</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087688</post-id>	</item>
+		<item>
+		<title>A new Gmail app for iPhone and iPad wants to calm your inbox</title>
+		<link>https://9to5mac.com/2026/12/10/a-new-gmail-app-for-iphone-and-ipad-wants-to-calm-your-inbox/</link>
+					<comments>https://9to5mac.com/2026/12/10/a-new-gmail-app-for-iphone-and-ipad-wants-to-calm-your-inbox/#comments</comments>
+		
+		<dc:creator><![CDATA[Zac Hall]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 15:38:42 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087678</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/sunflower.webp?w=1600" /></div><p class="wp-block-paragraph">It’s been a while since a new email app landed on the iPhone and iPad. The latest is a Gmail client that wants to change how you approach your inbox.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="apps,gmail,iphone" data-layer-viewtype="unknown" data-post-id="1087678" href="https://9to5mac.com/2026/12/10/a-new-gmail-app-for-iphone-and-ipad-wants-to-calm-your-inbox/#more-1087678" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/10/a-new-gmail-app-for-iphone-and-ipad-wants-to-calm-your-inbox/feed/</wfw:commentRss>
+			<slash:comments>3</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087678</post-id>	</item>
+		<item>
+		<title>Apple Watch sleep tracking keeps getting better with these features</title>
+		<link>https://9to5mac.com/2026/12/10/apple-watch-sleep-tracking-features/</link>
+					<comments>https://9to5mac.com/2026/12/10/apple-watch-sleep-tracking-features/#comments</comments>
+		
+		<dc:creator><![CDATA[Zac Hall]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 15:15:00 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087648</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/apple-watch-sleep-tracking.webp?w=1600" /></div><p class="wp-block-paragraph">Apple Watch can tell you way more than just how many hours you may have slept. Between sleep stages, sleep score, overnight Vitals, and newer Readiness insights, there’s a growing list of reasons to wear an Apple Watch overnight.</p>
+
+
+
+<ul class="wp-block-list">
+<li>Apple Watch SE 3: $199 (reg. $249)</li>
+
+
+
+<li><a href="https://link.amazon/B07TyJtMe" rel="sponsored nofollow"><strong>Apple Watch Series 12:</strong> $299</a> (reg. $399)</li>
+
+
+
+<li>Apple Watch Ultra 4: $773 (reg. $799)</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">Here are the built-in features that make Apple Watch sleep tracking better than ever.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="apple-health,apple-watch" data-layer-viewtype="unknown" data-post-id="1087648" href="https://9to5mac.com/2026/12/10/apple-watch-sleep-tracking-features/#more-1087648" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/10/apple-watch-sleep-tracking-features/feed/</wfw:commentRss>
+			<slash:comments>1</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087648</post-id>	</item>
+		<item>
+		<title>iOS 27.3 adds two new features that should prove instant favorites</title>
+		<link>https://9to5mac.com/2026/12/10/ios-27-3-adds-two-new-features-that-should-prove-instant-favorites/</link>
+					<comments>https://9to5mac.com/2026/12/10/ios-27-3-adds-two-new-features-that-should-prove-instant-favorites/#comments</comments>
+		
+		<dc:creator><![CDATA[Ryan Christoffel]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 14:52:21 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087645</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/10/ios-27-2-apple-music-app-icon-new.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">iOS 27.3 launches in the next few days, and among its <a href="https://9to5mac.com/2026/11/23/ios-27-3-adds-new-features-in-six-iphone-apps-details-here/" data-type="post" data-id="1082529">many new features</a>, there are at least two that should prove instant favorites with users. Here’s what’s coming.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="ios-27,ios-27-3" data-layer-viewtype="unknown" data-post-id="1087645" href="https://9to5mac.com/2026/12/10/ios-27-3-adds-two-new-features-that-should-prove-instant-favorites/#more-1087645" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/10/ios-27-3-adds-two-new-features-that-should-prove-instant-favorites/feed/</wfw:commentRss>
+			<slash:comments>3</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087645</post-id>	</item>
+		<item>
+		<title>Issues with Facebook, Microsoft 365, Yahoo and more</title>
+		<link>https://9to5mac.com/2026/12/10/issues-with-facebook-microsoft-365-yahoo-and-more/</link>
+					<comments>https://9to5mac.com/2026/12/10/issues-with-facebook-microsoft-365-yahoo-and-more/#comments</comments>
+		
+		<dc:creator><![CDATA[Ben Lovejoy]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 14:18:06 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087643</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/Issues-with-Facebook-Microsoft-365-Yahoo-and-more.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">DownDetector is showing issues accessing Facebook, Microsoft 365, Yahoo, and more. Some Facebook users are reporting that profiles aren’t loading … </p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="facebook,microsoft-365,yahoo" data-layer-viewtype="unknown" data-post-id="1087643" href="https://9to5mac.com/2026/12/10/issues-with-facebook-microsoft-365-yahoo-and-more/#more-1087643" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/10/issues-with-facebook-microsoft-365-yahoo-and-more/feed/</wfw:commentRss>
+			<slash:comments>1</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087643</post-id>	</item>
+		<item>
+		<title>Siri cofounder wants to ensure AI agents get the best deal for us when shopping</title>
+		<link>https://9to5mac.com/2026/12/10/siri-cofounder-wants-to-ensure-ai-agents-get-the-best-deal-for-us-when-shopping/</link>
+					<comments>https://9to5mac.com/2026/12/10/siri-cofounder-wants-to-ensure-ai-agents-get-the-best-deal-for-us-when-shopping/#comments</comments>
+		
+		<dc:creator><![CDATA[Ben Lovejoy]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 14:08:14 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087629</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/Siri-cofounder-wants-to-ensure-AI-agents-get-the-best-deal-for-us-when-shopping.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">One of the key things people are starting to do with AI agents is to have them handle online shopping. Just tell them what we want and have them find and buy the items for us.</p>
+
+
+
+<p class="wp-block-paragraph">But one <a href="https://9to5mac.com/guides/siri/" target="_blank" rel="noreferrer noopener">Siri’s</a> co-founders says existing agents can’t necessarily be trusted to get the best deal for us, and he’s set up a nonprofit to provide a solution …</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="ai,siri" data-layer-viewtype="unknown" data-post-id="1087629" href="https://9to5mac.com/2026/12/10/siri-cofounder-wants-to-ensure-ai-agents-get-the-best-deal-for-us-when-shopping/#more-1087629" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/10/siri-cofounder-wants-to-ensure-ai-agents-get-the-best-deal-for-us-when-shopping/feed/</wfw:commentRss>
+			<slash:comments>2</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087629</post-id>	</item>
+		<item>
+		<title>Supply chain report claims there will be four iPhone Pro models next year</title>
+		<link>https://9to5mac.com/2026/12/10/supply-chain-report-claims-there-will-be-four-iphone-pro-models-next-year/</link>
+					<comments>https://9to5mac.com/2026/12/10/supply-chain-report-claims-there-will-be-four-iphone-pro-models-next-year/#comments</comments>
+		
+		<dc:creator><![CDATA[Ben Lovejoy]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 13:06:02 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087609</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2025/06/iPhone-20th-anniversary-mockup-ios26-03.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">A new supply chain report claims that there will be four iPhone Pro models next year, with both existing and new form factors.</p>
+
+
+
+<p class="wp-block-paragraph">We’re expecting to see the launch of one or more <a href="https://9to5mac.com/guides/iphone-20/" target="_blank" rel="noreferrer noopener">20th anniversary iPhones</a> next year, taking us closer to the company’s long-term vision of “a single slab of glass” – but one key question hasn’t yet been answered …</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="iphone-20" data-layer-viewtype="unknown" data-post-id="1087609" href="https://9to5mac.com/2026/12/10/supply-chain-report-claims-there-will-be-four-iphone-pro-models-next-year/#more-1087609" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/10/supply-chain-report-claims-there-will-be-four-iphone-pro-models-next-year/feed/</wfw:commentRss>
+			<slash:comments>6</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087609</post-id>	</item>
+		<item>
+		<title>SmartGym 8.2 rolls out with a completely redesigned Year in Review</title>
+		<link>https://9to5mac.com/2026/12/10/smartgym-8-2-rolls-out-with-a-completely-redesigned-year-in-review/</link>
+					<comments>https://9to5mac.com/2026/12/10/smartgym-8-2-rolls-out-with-a-completely-redesigned-year-in-review/#respond</comments>
+		
+		<dc:creator><![CDATA[Marcus Mendes]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 13:01:32 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087613</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/smart-gym-recap.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">My favorite workout tracking app, <a href="https://9to5mac.com/guides/smartgym/">SmartGym</a>, has offered a Year in Review feature for a while. With today’s update, it introduces a new experience featuring 18 chapters covering everything from training habits and strength gains to personalized suggestions for 2027. Here are the details.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="apps,smargym" data-layer-viewtype="unknown" data-post-id="1087613" href="https://9to5mac.com/2026/12/10/smartgym-8-2-rolls-out-with-a-completely-redesigned-year-in-review/#more-1087613" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/10/smartgym-8-2-rolls-out-with-a-completely-redesigned-year-in-review/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087613</post-id>	</item>
+		<item>
+		<title>Amazon hints at a possible Alexa smartphone, after earlier rumors</title>
+		<link>https://9to5mac.com/2026/12/10/amazon-hints-at-a-possible-alexa-smartphone-after-earlier-rumors/</link>
+					<comments>https://9to5mac.com/2026/12/10/amazon-hints-at-a-possible-alexa-smartphone-after-earlier-rumors/#comments</comments>
+		
+		<dc:creator><![CDATA[Ben Lovejoy]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 12:31:00 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087584</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/Amazon-hints-at-a-possible-Alexa-smartphone.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">A new report says <a href="https://link.amazon/B03y54jYD" target="_blank" rel="noreferrer noopener">Amazon</a> is planning to release a range of mobile devices based around Alexa, with a senior executive hinting that one of them may be a phone.</p>
+
+
+
+<p class="wp-block-paragraph">This follows a report earlier in the year about an Amazon project to develop an AI-centric phone despite the infamous flop of the Fire Phone …</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="alexa,amazon,iphone" data-layer-viewtype="unknown" data-post-id="1087584" href="https://9to5mac.com/2026/12/10/amazon-hints-at-a-possible-alexa-smartphone-after-earlier-rumors/#more-1087584" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/10/amazon-hints-at-a-possible-alexa-smartphone-after-earlier-rumors/feed/</wfw:commentRss>
+			<slash:comments>2</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087584</post-id>	</item>
+		<item>
+		<title>T-Mobile lets you upgrade to a new iPhone early – with some catches</title>
+		<link>https://9to5mac.com/2026/12/10/t-mobile-lets-you-upgrade-to-a-new-iphone-early-with-some-catches/</link>
+					<comments>https://9to5mac.com/2026/12/10/t-mobile-lets-you-upgrade-to-a-new-iphone-early-with-some-catches/#comments</comments>
+		
+		<dc:creator><![CDATA[Ben Lovejoy]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 11:53:37 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087575</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/11/iphone-duo-siri-ai-orb.jpg?quality=82&#038;strip=all&#038;w=1500" /></div><p class="wp-block-paragraph"><a href="https://9to5mac.com/guides/t-mobile/" target="_blank" rel="noreferrer noopener">T-Mobile</a> will tomorrow introduce add-on options for some customers, letting them upgrade to a new <a href="https://9to5mac.com/guides/iphone/" target="_blank" rel="noreferrer noopener">iPhone</a> before they’ve paid off their existing one. Upgrades are available as soon as six months after getting a new phone.</p>
+
+
+
+<p class="wp-block-paragraph">There are a couple of catches. First, you need to be on a T-Mix plan. Second, there’s (of course) a monthly fee to pay … </p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="iphone,t-mobile" data-layer-viewtype="unknown" data-post-id="1087575" href="https://9to5mac.com/2026/12/10/t-mobile-lets-you-upgrade-to-a-new-iphone-early-with-some-catches/#more-1087575" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/10/t-mobile-lets-you-upgrade-to-a-new-iphone-early-with-some-catches/feed/</wfw:commentRss>
+			<slash:comments>6</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087575</post-id>	</item>
+		<item>
+		<title>Here are five Messages features I’ve been loving lately on iPhone</title>
+		<link>https://9to5mac.com/2026/12/09/best-messages-features-iphone/</link>
+					<comments>https://9to5mac.com/2026/12/09/best-messages-features-iphone/#comments</comments>
+		
+		<dc:creator><![CDATA[Chance Miller]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 00:55:59 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087546</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/09/iphone-18-photos-22.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Messages is one of the apps I use most on my iPhone, and it gets better at an impressive pace. Here’s a roundup of a few Messages features I’ve been loving lately, including filtering settings, Apple Intelligence, and more.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity">
+
+
+
+<p class="wp-block-paragraph"><em><strong><a href="https://howl.link/7cwir1mzicxur">9to5Mac is sponsored by Sony</a></strong>: Score Sony’s INZONE H6 Headphones for </em>nearly 20<em>% off. These offer 360 Spatial Sound support, a detachable boom microphone, and built-in volume and mute controls. <a href="https://howl.link/7cwir1mzicxur">Shop now!</a></em></p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity">
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="apps,messages" data-layer-viewtype="unknown" data-post-id="1087546" href="https://9to5mac.com/2026/12/09/best-messages-features-iphone/#more-1087546" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/09/best-messages-features-iphone/feed/</wfw:commentRss>
+			<slash:comments>1</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087546</post-id>	</item>
+		<item>
+		<title>Apple Maps expands Look Around and Flyover to more locations worldwide</title>
+		<link>https://9to5mac.com/2026/12/09/apple-maps-expands-look-around-and-flyover-to-more-locations-worldwide/</link>
+					<comments>https://9to5mac.com/2026/12/09/apple-maps-expands-look-around-and-flyover-to-more-locations-worldwide/#comments</comments>
+		
+		<dc:creator><![CDATA[Marcus Mendes]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 00:32:53 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087566</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/07/apple-maps-ios-27-app-icon-colors.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Over the past few weeks, Apple has significantly expanded the coverage of two tentpole Apple Maps features, bringing Look Around and Flyover to dozens of new locations across multiple countries. Here are the details.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="apple-maps" data-layer-viewtype="unknown" data-post-id="1087566" href="https://9to5mac.com/2026/12/09/apple-maps-expands-look-around-and-flyover-to-more-locations-worldwide/#more-1087566" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/09/apple-maps-expands-look-around-and-flyover-to-more-locations-worldwide/feed/</wfw:commentRss>
+			<slash:comments>3</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087566</post-id>	</item>
+		<item>
+		<title>OpenAI is testing a ChatGPT feature for people who avoid phone calls</title>
+		<link>https://9to5mac.com/2026/12/09/openai-is-testing-a-chatgpt-feature-for-people-who-avoid-phone-calls/</link>
+					<comments>https://9to5mac.com/2026/12/09/openai-is-testing-a-chatgpt-feature-for-people-who-avoid-phone-calls/#respond</comments>
+		
+		<dc:creator><![CDATA[Zac Hall]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 23:52:58 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087544</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/chatgpt-dots-phone-calls-1.webp?w=1600" /></div><p class="wp-block-paragraph">For some people, making a phone call is the last thing they want to do with their iPhone. ChatGPT’s latest feature being tested will be a gift for both the perpetually busy and the phone call-averse crowd. </p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="ai,apps,chatgpt,iphone" data-layer-viewtype="unknown" data-post-id="1087544" href="https://9to5mac.com/2026/12/09/openai-is-testing-a-chatgpt-feature-for-people-who-avoid-phone-calls/#more-1087544" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/09/openai-is-testing-a-chatgpt-feature-for-people-who-avoid-phone-calls/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087544</post-id>	</item>
+		<item>
+		<title>Judge orders ex-Apple executive to revisit his handling of 600 files in OpenAI lawsuit</title>
+		<link>https://9to5mac.com/2026/12/09/judge-orders-ex-apple-executive-to-revisit-his-handling-of-600-files-in-openai-lawsuit/</link>
+					<comments>https://9to5mac.com/2026/12/09/judge-orders-ex-apple-executive-to-revisit-his-handling-of-600-files-in-openai-lawsuit/#respond</comments>
+		
+		<dc:creator><![CDATA[Marcus Mendes]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 23:13:30 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087536</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/10/apple-vs-openai-03.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Judge Edward J. Davila has ordered former Apple executive Tang Tan to review a list of 600 files identified by Apple and provide a more detailed account of what happened to them after he left the company. Here are the details.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="aapl,openai" data-layer-viewtype="unknown" data-post-id="1087536" href="https://9to5mac.com/2026/12/09/judge-orders-ex-apple-executive-to-revisit-his-handling-of-600-files-in-openai-lawsuit/#more-1087536" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/09/judge-orders-ex-apple-executive-to-revisit-his-handling-of-600-files-in-openai-lawsuit/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087536</post-id>	</item>
+		<item>
+		<title>The best CarPlay tips and tricks</title>
+		<link>https://9to5mac.com/2026/12/09/best-carplay-features-tips/</link>
+					<comments>https://9to5mac.com/2026/12/09/best-carplay-features-tips/#respond</comments>
+		
+		<dc:creator><![CDATA[Chance Miller]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 22:57:05 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=984241</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2023/09/polestar-carplay-feature.jpeg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">For the <a href="https://9to5mac.com/2023/12/05/carplay-popularity-iphone-tesla/" target="_blank" rel="noreferrer noopener">majority</a> of people, <a href="https://9to5mac.com/guides/carplay/">CarPlay</a> is a must-have. Apple’s in-car experience provides a vastly superior infotainment experience than most options from carmakers. There’s quick access to your favorite apps, integration with Siri, seamless connectivity, and more.</p>
+
+
+
+<p class="wp-block-paragraph">Here are all of my favorite tips and tricks for making sure you’re getting the most out of your CarPlay experience…</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity">
+
+
+
+<p class="wp-block-paragraph"><em><strong><a href="https://howl.link/7cwir1mzicxur">9to5Mac is sponsored by Sony</a></strong>: Score Sony’s INZONE H6 Headphones for </em>nearly 20<em>% off. These offer 360 Spatial Sound support, a detachable boom microphone, and built-in volume and mute controls. <a href="https://howl.link/7cwir1mzicxur">Shop now!</a></em></p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity">
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="carplay,ios" data-layer-viewtype="unknown" data-post-id="984241" href="https://9to5mac.com/2026/12/09/best-carplay-features-tips/#more-984241" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/09/best-carplay-features-tips/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">984241</post-id>	</item>
+		<item>
+		<title>Report: App Store could see nearly 3 million new apps in 2027</title>
+		<link>https://9to5mac.com/2026/12/09/report-app-store-could-see-nearly-3-million-new-apps-in-2027/</link>
+					<comments>https://9to5mac.com/2026/12/09/report-app-store-could-see-nearly-3-million-new-apps-in-2027/#comments</comments>
+		
+		<dc:creator><![CDATA[Marcus Mendes]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 21:52:43 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087515</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/06/app-store-app-icon-ios-27.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">In a report with predictions for 2027, Sensor Tower forecasts that AI coding tools will drive an unprecedented boom in mobile app releases. Here are the details.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="app-store,apps" data-layer-viewtype="unknown" data-post-id="1087515" href="https://9to5mac.com/2026/12/09/report-app-store-could-see-nearly-3-million-new-apps-in-2027/#more-1087515" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/09/report-app-store-could-see-nearly-3-million-new-apps-in-2027/feed/</wfw:commentRss>
+			<slash:comments>5</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087515</post-id>	</item>
+		<item>
+		<title>9to5Mac Daily: December 9, 2026 – Robot HomeView rumors, macOS 27.3</title>
+		<link>https://9to5mac.com/2026/12/09/daily-december-9-2026/</link>
+					<comments>https://9to5mac.com/2026/12/09/daily-december-9-2026/#respond</comments>
+		
+		<dc:creator><![CDATA[Seth Kurkowski]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 21:49:03 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087512</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2021/12/9to5Mac-Daily-art-lead.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph"><span style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;">Listen to a recap of the top stories of the day from </span><em style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;">9to5Mac</em><span style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;">. 9to5Mac Daily is available </span><a style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;" href="https://podcasts.apple.com/us/podcast/9to5mac-daily/id1331816080" target="_blank" rel="noreferrer noopener">on iTunes and Apple’s Podcasts app</a><span style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;">, </span><a style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;" href="https://www.stitcher.com/podcast/9to5mac-daily">Stitcher</a><span style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;">, </span><a style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;" href="https://tunein.com/radio/9to5Mac-Daily-p1089524/">TuneIn</a><span style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;">, </span><a style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;" href="https://play.google.com/music/m/I5d4dzs7dauazmfxvvrynyiuram?t=9to5Mac_Daily">Google Play</a><span style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;">, or through our </span><a style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;" href="https://feedpress.me/9to5macdaily">dedicated RSS feed</a><span style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;"> for Overcast and other podcast players.</span></p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://bit.ly/41bWB64"><strong>Sponsored by Backblaze</strong></a>: Backup you can rely on. Save 20% with code <strong>9to5daily</strong>.</p>
+
+
+
+<figure class="wp-block-audio"><audio controls src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/MacDaily_12-9-26.mp3"></audio></figure>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="9to5mac-daily,podcast" data-layer-viewtype="unknown" data-post-id="1087512" href="https://9to5mac.com/2026/12/09/daily-december-9-2026/#more-1087512" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/09/daily-december-9-2026/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087512</post-id>	</item>
+		<item>
+		<title>Apple showcases French R&#038;D lab as Ternus meets astronaut who used iPhone aboard the ISS</title>
+		<link>https://9to5mac.com/2026/12/09/apple-showcases-french-rd-lab-as-ternus-meets-astronaut-who-used-iphone-aboard-the-iss/</link>
+					<comments>https://9to5mac.com/2026/12/09/apple-showcases-french-rd-lab-as-ternus-meets-astronaut-who-used-iphone-aboard-the-iss/#respond</comments>
+		
+		<dc:creator><![CDATA[Marcus Mendes]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 20:17:22 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087497</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/apple-grenoble.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Apple today published an interesting press release highlighting its research and development facility in Grenoble, France, and the role its engineers play in developing key iPhone hardware technologies. Here are the details.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="aapl" data-layer-viewtype="unknown" data-post-id="1087497" href="https://9to5mac.com/2026/12/09/apple-showcases-french-rd-lab-as-ternus-meets-astronaut-who-used-iphone-aboard-the-iss/#more-1087497" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/09/apple-showcases-french-rd-lab-as-ternus-meets-astronaut-who-used-iphone-aboard-the-iss/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087497</post-id>	</item>
+		<item>
+		<title>Apple cautions Apple Card users to take these four steps to protect account</title>
+		<link>https://9to5mac.com/2026/12/09/apple-cautions-apple-card-users-to-take-these-four-steps-to-protect-account/</link>
+					<comments>https://9to5mac.com/2026/12/09/apple-cautions-apple-card-users-to-take-these-four-steps-to-protect-account/#comments</comments>
+		
+		<dc:creator><![CDATA[Ryan Christoffel]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 19:35:33 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087454</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2025/11/apple-card-iphone.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Apple has started sending emails to Apple Card users advising them on how to best protect their accounts against scammers, including four specific actions to take.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="apple-card" data-layer-viewtype="unknown" data-post-id="1087454" href="https://9to5mac.com/2026/12/09/apple-cautions-apple-card-users-to-take-these-four-steps-to-protect-account/#more-1087454" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/09/apple-cautions-apple-card-users-to-take-these-four-steps-to-protect-account/feed/</wfw:commentRss>
+			<slash:comments>6</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087454</post-id>	</item>
+		<item>
+		<title>Flighty Passport recaps your year of travel and compares it with others</title>
+		<link>https://9to5mac.com/2026/12/09/flighty-passport-recaps-your-year-of-travel-and-compares-it-with-others/</link>
+					<comments>https://9to5mac.com/2026/12/09/flighty-passport-recaps-your-year-of-travel-and-compares-it-with-others/#respond</comments>
+		
+		<dc:creator><![CDATA[Chance Miller]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 19:30:05 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087460</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/flighty.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Flighty is a <a href="https://apps.apple.com/us/app/flighty-live-flight-tracker/id1358823008">must-have travel app</a> for me, and one of my favorite features is the year-end Passport. This recaps your year of travel in Flighty, and this year it’s even better with a new design and more stats.</p>
+
+
+
+<p class="wp-block-paragraph">For those unfamiliar, Flighty Passport shows you things like your total travel time, airports visited, miles traveled, time lost to delays, and much more. </p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity">
+
+
+
+<p class="wp-block-paragraph"><em><strong><a href="https://howl.link/rsydsphlzqlm3">9to5Mac is sponsored by Sony</a></strong>: Score Sony’s INZONE H6 for over 20% off. These offer 360 Spatial Sound support, a detachable boom microphone, and built-in volume controls. <a href="https://howl.link/rsydsphlzqlm3">Shop now!</a></em></p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity">
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="apps" data-layer-viewtype="unknown" data-post-id="1087460" href="https://9to5mac.com/2026/12/09/flighty-passport-recaps-your-year-of-travel-and-compares-it-with-others/#more-1087460" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/09/flighty-passport-recaps-your-year-of-travel-and-compares-it-with-others/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087460</post-id>	</item>
+		<item>
+		<title>Anthropic launches Explore for sharing Claude creations, claim your username</title>
+		<link>https://9to5mac.com/2026/12/09/anthropic-launches-explore-for-sharing-claude-tools-at-work/</link>
+					<comments>https://9to5mac.com/2026/12/09/anthropic-launches-explore-for-sharing-claude-tools-at-work/#comments</comments>
+		
+		<dc:creator><![CDATA[Zac Hall]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 19:15:40 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087455</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/07/claude.webp?w=1600" /></div><p class="wp-block-paragraph">Anthropic today introduced Explore, a new page for finding tools other people have made with Claude. The idea is to help teams reuse useful dashboards, calculators, and task trackers instead of building the same thing twice.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="ai,anthropic,apps,claude" data-layer-viewtype="unknown" data-post-id="1087455" href="https://9to5mac.com/2026/12/09/anthropic-launches-explore-for-sharing-claude-tools-at-work/#more-1087455" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/09/anthropic-launches-explore-for-sharing-claude-tools-at-work/feed/</wfw:commentRss>
+			<slash:comments>2</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087455</post-id>	</item>
+		<item>
+		<title>iOS 27’s Wallet app adds clever new feature I&#8217;ve needed many times before</title>
+		<link>https://9to5mac.com/2026/12/09/ios-27s-wallet-app-adds-feature-that-will-make-you-want-to-use-apple-cash/</link>
+					<comments>https://9to5mac.com/2026/12/09/ios-27s-wallet-app-adds-feature-that-will-make-you-want-to-use-apple-cash/#respond</comments>
+		
+		<dc:creator><![CDATA[Ryan Christoffel]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 18:38:09 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1070472</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/08/apple-wallet-ios-27-app-icon-colors.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Apple Wallet is better than ever in iOS 27 thanks to <a href="https://9to5mac.com/2026/09/14/heres-everything-new-for-apple-wallet-in-ios-27/" data-type="post" data-id="1055623">a handful of new features</a>, including a clever solution for splitting bills with friends and family that I’ve needed many times before. Here’s how it works.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="apple-wallet,ios-27" data-layer-viewtype="unknown" data-post-id="1070472" href="https://9to5mac.com/2026/12/09/ios-27s-wallet-app-adds-feature-that-will-make-you-want-to-use-apple-cash/#more-1070472" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/09/ios-27s-wallet-app-adds-feature-that-will-make-you-want-to-use-apple-cash/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1070472</post-id>	</item>
+		<item>
+		<title>Apple releases beautiful new wallpaper for iPhone and Mac, download here</title>
+		<link>https://9to5mac.com/2026/12/09/apple-releases-beautiful-new-wallpaper-for-iphone-and-mac-download-here/</link>
+					<comments>https://9to5mac.com/2026/12/09/apple-releases-beautiful-new-wallpaper-for-iphone-and-mac-download-here/#comments</comments>
+		
+		<dc:creator><![CDATA[Ryan Christoffel]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 16:59:29 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087381</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/apple-store-wallpaper-kukatpally.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Apple periodically releases new iPhone wallpapers to celebrate an Apple Store opening or another special occasion, and today the latest wallpaper has arrived.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="apple-stores,wallpapers" data-layer-viewtype="unknown" data-post-id="1087381" href="https://9to5mac.com/2026/12/09/apple-releases-beautiful-new-wallpaper-for-iphone-and-mac-download-here/#more-1087381" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/09/apple-releases-beautiful-new-wallpaper-for-iphone-and-mac-download-here/feed/</wfw:commentRss>
+			<slash:comments>1</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087381</post-id>	</item>
+		<item>
+		<title>iPhone Duo now available for pickup at nearly every US Apple Store</title>
+		<link>https://9to5mac.com/2026/12/09/iphone-duo-now-available-for-pickup-at-nearly-every-us-apple-store/</link>
+					<comments>https://9to5mac.com/2026/12/09/iphone-duo-now-available-for-pickup-at-nearly-every-us-apple-store/#comments</comments>
+		
+		<dc:creator><![CDATA[Zac Hall]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 16:39:49 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087408</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/09/iphone-duo-ios-27-fold.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Want to upgrade to <a href="https://link.amazon/B0i7pBbJF">iPhone Duo </a>before the year ends? You may be in luck with in-store stock at your local Apple Store today, at least with some models.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="iphone,iphone-duo" data-layer-viewtype="unknown" data-post-id="1087408" href="https://9to5mac.com/2026/12/09/iphone-duo-now-available-for-pickup-at-nearly-every-us-apple-store/#more-1087408" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/09/iphone-duo-now-available-for-pickup-at-nearly-every-us-apple-store/feed/</wfw:commentRss>
+			<slash:comments>4</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087408</post-id>	</item>
+		<item>
+		<title>YouTube adds support for 3D video recorded by iPhone, Apple Vision Pro, more</title>
+		<link>https://9to5google.com/2026/12/09/youtube-3d-video-iphone-apple-vision-pro/</link>
+					<comments>https://9to5google.com/2026/12/09/youtube-3d-video-iphone-apple-vision-pro/#respond</comments>
+		
+		<dc:creator><![CDATA[9to5Google]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 16:30:50 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5google.com/2026/12/09/youtube-3d-video-iphone-apple-vision-pro/</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/youtube-vision-pro.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Google has updated its video support on YouTube, now offering support for 3D videos shot by iPhone and Apple Vision Pro. </p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="" data-layer-viewtype="unknown" data-post-id="1087411" href="https://9to5google.com/2026/12/09/youtube-3d-video-iphone-apple-vision-pro/#more-1087411" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5google.com/2026/12/09/youtube-3d-video-iphone-apple-vision-pro/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087411</post-id>	</item>
+		<item>
+		<title>Deals: AirPods Pro 3 back at $100 off, MacBook Air $999, Pearl White Series 12 all-time low, more</title>
+		<link>https://9to5mac.com/2026/12/09/deals-airpods-pro-3-macbook-air-pearl-white-series-12/</link>
+					<comments>https://9to5mac.com/2026/12/09/deals-airpods-pro-3-macbook-air-pearl-white-series-12/#respond</comments>
+		
+		<dc:creator><![CDATA[Justin Kahn]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 16:27:15 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087374</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/Apple-deals-Apple-watch-AirPods-HomePod-mini-2.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">As the <a href="https://link.amazon/B06i5EdVZ">Amazon 2026 Holiday Sale</a> rolls on, the best AirPods deals have now returned after going completely out of stock – <a href="https://link.amazon/B0iFIi5iF">AirPods Pro 3</a> at <a href="https://link.amazon/B0iFIi5iF"><strong>$100 off</strong></a> and the all-time low on <a href="https://link.amazon/B0da9Q2iT">AirPods 5 down at <strong>$89</strong></a>. On top of that, Amazon has brought back Black Friday pricing on several more <a href="https://link.amazon/B025bQb8Q">M5 MacBook Air models</a> today with all four colors of the most affordable <a href="https://link.amazon/B025bQb8Q">back down to $999 at $300 off</a> and upgraded models still down at <a href="https://link.amazon/B0ekYEOUb">$400 off</a>. The <a href="https://link.amazon/B0cxgE5NG">Apple Watch Series 12</a> lineup is catching all-time low pricing at <a href="https://link.amazon/B0cxgE5NG">$100 off</a> this week, and today we spotted the very first chance to score the <a href="https://link.amazon/B0e2J4zio">46mm Pearl White Ceramic model at <strong>$100 off</strong></a>. We also have rare chance to save anything at all on the new <a href="https://bestbuycreators.7tiv.net/QYkKJ6">HomePod mini 2</a> and a one-day deal delivering a giant <a href="https://bestbuycreators.7tiv.net/mOqkm7">$170 price drop on Beats Studio Pro</a>. Check it all out below. </p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="9to5toys,9to5toys-lunch-break,deals" data-layer-viewtype="unknown" data-post-id="1087374" href="https://9to5mac.com/2026/12/09/deals-airpods-pro-3-macbook-air-pearl-white-series-12/#more-1087374" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/09/deals-airpods-pro-3-macbook-air-pearl-white-series-12/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087374</post-id>	</item>
+		<item>
+		<title>Apple reveals this year&#8217;s most downloaded apps for iPhone and iPad</title>
+		<link>https://9to5mac.com/2026/12/09/apple-reveals-this-years-most-downloaded-apps-for-iphone-and-ipad/</link>
+					<comments>https://9to5mac.com/2026/12/09/apple-reveals-this-years-most-downloaded-apps-for-iphone-and-ipad/#respond</comments>
+		
+		<dc:creator><![CDATA[Chance Miller]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 16:22:23 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087390</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/11/app-store-awards-2026.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">After <a href="https://9to5mac.com/2026/12/03/2026-app-store-awards-winners/">announcing</a> the App Store Awards winners last week, Apple today has revealed the most downloaded apps and games of the year in the United States. In a shocking turn of events, this year’s top free iPhone app is ChatGPT. </p>
+
+
+
+<p class="wp-block-paragraph">Head below for a closer look at all the lists. </p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity">
+
+
+
+<p class="wp-block-paragraph"><em><strong><a href="https://howl.link/rsydsphlzqlm3">9to5Mac is sponsored by Sony</a></strong>: Score Sony’s INZONE H6 Headphones for over 20% off. These offer 360 Spatial Sound support, a detachable boom microphone, and built-in volume and mute controls. <a href="https://howl.link/rsydsphlzqlm3">Shop now!</a></em></p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity">
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="apps" data-layer-viewtype="unknown" data-post-id="1087390" href="https://9to5mac.com/2026/12/09/apple-reveals-this-years-most-downloaded-apps-for-iphone-and-ipad/#more-1087390" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/09/apple-reveals-this-years-most-downloaded-apps-for-iphone-and-ipad/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087390</post-id>	</item>
+		<item>
+		<title>Hands-on: iPhone Duo features every owner should know about [Video]</title>
+		<link>https://9to5mac.com/2026/12/09/hands-on-iphone-duo-features-every-owner-should-know-about-video/</link>
+					<comments>https://9to5mac.com/2026/12/09/hands-on-iphone-duo-features-every-owner-should-know-about-video/#comments</comments>
+		
+		<dc:creator><![CDATA[Fernando Silva]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 16:06:45 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087324</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/duo.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">I have been daily driving the iPhone Duo since launch and it has been the most fun I have had on an iPhone since the early days of jailbreaking. It has been nearly two months, and I am still discovering new ways to take advantage of the new folding form factor. Between Apple’s constant updates and the little nuances I have picked up through everyday use, the way I use my iPhone Duo today is pretty different from how I used it on day one. And now, Apple is finally catching up to the backlog of orders, so more people are getting their hands on their new iPhone Duo. Here are features every iPhone Duo owner needs to know.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="ios-27,iphone,iphone-duo" data-layer-viewtype="unknown" data-post-id="1087324" href="https://9to5mac.com/2026/12/09/hands-on-iphone-duo-features-every-owner-should-know-about-video/#more-1087324" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/09/hands-on-iphone-duo-features-every-owner-should-know-about-video/feed/</wfw:commentRss>
+			<slash:comments>1</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087324</post-id>	</item>
+		<item>
+		<title>Apple TV debuts Neuromancer teaser: &#8216;the future that defined all futures&#8217;</title>
+		<link>https://9to5mac.com/2026/12/09/apple-tv-debuts-neuromancer-teaser-the-future-that-defined-all-futures/</link>
+					<comments>https://9to5mac.com/2026/12/09/apple-tv-debuts-neuromancer-teaser-the-future-that-defined-all-futures/#comments</comments>
+		
+		<dc:creator><![CDATA[Ryan Christoffel]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 15:56:21 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087352</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/11/neuromancer-logo-trailer.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Apple TV’s next major sci-fi series, <a href="https://tv.apple.com/show/neuromancer/umc.cmc.ym2z4w07kwsi1wywwxtyckr?itscg=30200&amp;itsct=tv_box_link&amp;mttnsubad=umc.cmc.ym2z4w07kwsi1wywwxtyckr&amp;at=1000l3cvR">Neuromancer</a>, premieres next month. Today the streamer debuted a new teaser for the show that highlights this story’s significance to modern depictions of the future.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="apple-tv" data-layer-viewtype="unknown" data-post-id="1087352" href="https://9to5mac.com/2026/12/09/apple-tv-debuts-neuromancer-teaser-the-future-that-defined-all-futures/#more-1087352" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/09/apple-tv-debuts-neuromancer-teaser-the-future-that-defined-all-futures/feed/</wfw:commentRss>
+			<slash:comments>1</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087352</post-id>	</item>
+		<item>
+		<title>iOS 27.3 has three new changes just added this week</title>
+		<link>https://9to5mac.com/2026/12/09/ios-27-3-has-three-new-changes-just-added-this-week/</link>
+					<comments>https://9to5mac.com/2026/12/09/ios-27-3-has-three-new-changes-just-added-this-week/#respond</comments>
+		
+		<dc:creator><![CDATA[Ryan Christoffel]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 15:24:49 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087326</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/10/ios-27-3-iphone-fi.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Apple released the iOS 27.3 RC <a href="https://9to5mac.com/2026/12/07/apple-releases-ios-27-3-rc-for-iphone/">earlier this week</a>, and it introduced a few more changes for the iPhone’s next big software update. Here’s what’s new.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="ios-27,ios-27-3" data-layer-viewtype="unknown" data-post-id="1087326" href="https://9to5mac.com/2026/12/09/ios-27-3-has-three-new-changes-just-added-this-week/#more-1087326" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/09/ios-27-3-has-three-new-changes-just-added-this-week/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087326</post-id>	</item>
+		<item>
+		<title>26 apps that made the Mac better in 2026</title>
+		<link>https://9to5mac.com/2026/12/09/26-apps-that-made-the-mac-better-in-2026/</link>
+					<comments>https://9to5mac.com/2026/12/09/26-apps-that-made-the-mac-better-in-2026/#comments</comments>
+		
+		<dc:creator><![CDATA[Zac Hall]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 15:23:15 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087335</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/mac-apps-2026.webp?w=1600" /></div><p class="wp-block-paragraph">The Mac picked up a lot more than new hardware in 2026. Here’s a look back at the new apps and significant updates that gave Mac users more ways to work, create, and play this year.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="apps,mac" data-layer-viewtype="unknown" data-post-id="1087335" href="https://9to5mac.com/2026/12/09/26-apps-that-made-the-mac-better-in-2026/#more-1087335" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/09/26-apps-that-made-the-mac-better-in-2026/feed/</wfw:commentRss>
+			<slash:comments>7</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087335</post-id>	</item>
+		<item>
+		<title>Spotify Audiobooks+ now gives unlimited listening time for 10,000 titles</title>
+		<link>https://9to5mac.com/2026/12/09/spotify-audiobooks-now-gives-unlimited-listening-time-for-10000-titles/</link>
+					<comments>https://9to5mac.com/2026/12/09/spotify-audiobooks-now-gives-unlimited-listening-time-for-10000-titles/#comments</comments>
+		
+		<dc:creator><![CDATA[Ben Lovejoy]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 14:47:09 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087321</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/Spotify-Audiobooks-now-gives-unlimited-listening-time-for-10000-titles.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph"><a href="https://9to5mac.com/guides/spotify/" target="_blank" rel="noreferrer noopener">Spotify</a> audiobooks fans in the US, UK, Canada, Australia, and New Zealand can now get unlimited listening time for a selection of 10,000 titles …</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="apps,spotify" data-layer-viewtype="unknown" data-post-id="1087321" href="https://9to5mac.com/2026/12/09/spotify-audiobooks-now-gives-unlimited-listening-time-for-10000-titles/#more-1087321" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/09/spotify-audiobooks-now-gives-unlimited-listening-time-for-10000-titles/feed/</wfw:commentRss>
+			<slash:comments>1</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087321</post-id>	</item>
+		<item>
+		<title>Apple TV unveils new crime thriller series from creator of Hijack, Lupin</title>
+		<link>https://9to5mac.com/2026/12/09/apple-tv-unveils-new-crime-thriller-series-from-creator-of-hijack-lupin/</link>
+					<comments>https://9to5mac.com/2026/12/09/apple-tv-unveils-new-crime-thriller-series-from-creator-of-hijack-lupin/#comments</comments>
+		
+		<dc:creator><![CDATA[Ryan Christoffel]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 14:26:55 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087309</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/09/the-wanted-man-hugh-laurie.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph"><a href="https://tv.apple.com/channel/tvs.sbd.4000?itscg=30200&amp;itsct=tv%5C_box%5C_link&amp;at=1000l3cvR">Apple TV</a> has a new Hugh Laurie-starring crime series coming to kick off 2027: The Wanted Man. Here’s the new trailer that reveals what to expect.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="apple-tv" data-layer-viewtype="unknown" data-post-id="1087309" href="https://9to5mac.com/2026/12/09/apple-tv-unveils-new-crime-thriller-series-from-creator-of-hijack-lupin/#more-1087309" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/09/apple-tv-unveils-new-crime-thriller-series-from-creator-of-hijack-lupin/feed/</wfw:commentRss>
+			<slash:comments>1</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087309</post-id>	</item>
+		<item>
+		<title>You can run Grand Theft Auto V on an M5 MacBook Pro, but have to really want to</title>
+		<link>https://9to5mac.com/2026/12/09/you-can-run-grand-theft-auto-v-on-an-m5-macbook-pro-but-have-to-really-want-to/</link>
+					<comments>https://9to5mac.com/2026/12/09/you-can-run-grand-theft-auto-v-on-an-m5-macbook-pro-but-have-to-really-want-to/#comments</comments>
+		
+		<dc:creator><![CDATA[Ben Lovejoy]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 13:37:11 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087292</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/You-can-run-Grand-Theft-Auto-V-on-an-M5-MacBook-Pro.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Half the world is talking about <a href="https://link.amazon/B0gpIgeW6" target="_blank" rel="noreferrer noopener">Grand Theft Auto VI</a> at present. In rather more obscure news, there is actually a way of running its predecessor on an M5 <a href="https://9to5mac.com/guides/macbook-pro/" target="_blank" rel="noreferrer noopener">MacBook Pro</a> – but you have to <em>really</em> want to do it …</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="games,macbook-pro" data-layer-viewtype="unknown" data-post-id="1087292" href="https://9to5mac.com/2026/12/09/you-can-run-grand-theft-auto-v-on-an-m5-macbook-pro-but-have-to-really-want-to/#more-1087292" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/09/you-can-run-grand-theft-auto-v-on-an-m5-macbook-pro-but-have-to-really-want-to/feed/</wfw:commentRss>
+			<slash:comments>2</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087292</post-id>	</item>
+		<item>
+		<title>Apple says EU stretched antitrust law &#8216;beyond breaking point&#8217; in $2B Spotify case</title>
+		<link>https://9to5mac.com/2026/12/09/apple-says-eu-stretched-antitrust-law-beyond-breaking-point-in-2b-spotify-case/</link>
+					<comments>https://9to5mac.com/2026/12/09/apple-says-eu-stretched-antitrust-law-beyond-breaking-point-in-2b-spotify-case/#comments</comments>
+		
+		<dc:creator><![CDATA[Ben Lovejoy]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 13:03:51 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087279</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/Apple-says-EU-stretched-antitrust-law-beyond-breaking-point-in-2B-Spotify-case.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph"><a href="https://9to5mac.com/guides/aapl/" target="_blank" rel="noreferrer noopener">Apple</a> was <a href="https://9to5mac.com/2024/03/04/apple-eu-fine-apple-music-spotify/" target="_blank" rel="noreferrer noopener">fined $2 billion back in 2024</a> for what the EU described as “abusive” App Store rules after <a href="https://9to5mac.com/guides/spotify/" target="_blank" rel="noreferrer noopener">Spotify</a> filed an <a href="https://9to5mac.com/guides/antitrust/" target="_blank" rel="noreferrer noopener">antitrust</a> complaint. In its appeal against the award, Apple has today told the court that the ruling “stretched the law beyond breaking point.”</p>
+
+
+
+<p class="wp-block-paragraph">The €1.84B ($2B) sum demanded by the EU was controversial because it took the actual calculated penalty of €40 <em>million</em> and then added a further €1.8 <em>billion</em> as a deterrent … </p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="aapl,antitrust,spotify" data-layer-viewtype="unknown" data-post-id="1087279" href="https://9to5mac.com/2026/12/09/apple-says-eu-stretched-antitrust-law-beyond-breaking-point-in-2b-spotify-case/#more-1087279" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/09/apple-says-eu-stretched-antitrust-law-beyond-breaking-point-in-2b-spotify-case/feed/</wfw:commentRss>
+			<slash:comments>7</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087279</post-id>	</item>
+		<item>
+		<title>Memory pricing may be peaking, but will Apple product prices fall?</title>
+		<link>https://9to5mac.com/2026/12/09/memory-pricing-may-be-peaking-but-will-apple-product-prices-fall/</link>
+					<comments>https://9to5mac.com/2026/12/09/memory-pricing-may-be-peaking-but-will-apple-product-prices-fall/#comments</comments>
+		
+		<dc:creator><![CDATA[Ben Lovejoy]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 12:16:29 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087269</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/Apple-prices.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">It had previously been expected that the shortage of memory chips would <a href="https://9to5mac.com/2026/11/17/apple-memory-supplier-expects-price-increases-through-at-least-2030/" target="_blank" rel="noreferrer noopener">extend into the next decade</a>, but a new report says three factors mean we may be approaching the pricing peak faster than expected.</p>
+
+
+
+<p class="wp-block-paragraph">It says last month saw the first fall in component pricing in almost two years, and that peak pricing may be hit within 6 to 12 months. The big question is whether <a href="https://9to5mac.com/guides/aapl/" target="_blank" rel="noreferrer noopener">Apple</a> product prices will be reduced in response to falling production costs …</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="aapl,tech-industry" data-layer-viewtype="unknown" data-post-id="1087269" href="https://9to5mac.com/2026/12/09/memory-pricing-may-be-peaking-but-will-apple-product-prices-fall/#more-1087269" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/09/memory-pricing-may-be-peaking-but-will-apple-product-prices-fall/feed/</wfw:commentRss>
+			<slash:comments>19</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087269</post-id>	</item>
+		<item>
+		<title>Turn NASA’s stunning Roman images into your own Vision Pro Environments</title>
+		<link>https://9to5mac.com/2026/12/09/nasa-roman-vision-pro-environments-visionos-27/</link>
+					<comments>https://9to5mac.com/2026/12/09/nasa-roman-vision-pro-environments-visionos-27/#comments</comments>
+		
+		<dc:creator><![CDATA[Zac Hall]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 12:00:00 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087242</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/NASA-Roman-Vision-Pro-personal-Environment-Carina.png?w=1600" /></div><p class="wp-block-paragraph">Earlier this week, we shared <a href="https://9to5mac.com/2026/12/08/nasa-roman-wallpapers-iphone-ipad-mac/">NASA’s beautiful new Roman telescope images as wallpapers for iPhone, iPad, and Mac</a>. Apple Vision Pro owners have another great use for them: creating your own Environments in visionOS 27.</p>
+
+
+
+<p class="wp-block-paragraph">I’ve been trying this with the new images, and it works incredibly well. Here’s how to bring a little more of the universe into your Vision Pro.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="apple-vision-pro,visionos,visionos-27" data-layer-viewtype="unknown" data-post-id="1087242" href="https://9to5mac.com/2026/12/09/nasa-roman-vision-pro-environments-visionos-27/#more-1087242" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/09/nasa-roman-vision-pro-environments-visionos-27/feed/</wfw:commentRss>
+			<slash:comments>2</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087242</post-id>	</item>
+		<item>
+		<title>iOS 27 makes a great change to Apple Pay on iPhone</title>
+		<link>https://9to5mac.com/2026/12/08/ios-27-makes-it-easier-to-switch-between-apple-pay-cards/</link>
+					<comments>https://9to5mac.com/2026/12/08/ios-27-makes-it-easier-to-switch-between-apple-pay-cards/#comments</comments>
+		
+		<dc:creator><![CDATA[Chance Miller]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 01:21:21 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1056646</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/06/apple-pay-ios-27.jpeg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Apple has redesigned the Apple Pay checkout flow in iOS 27 for apps and websites. The changes make it easier to switch between different payment cards and see key details about the order you’re placing.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity">
+
+
+
+<p class="wp-block-paragraph"><em></em><em><strong><a href="https://howl.link/0oimal4l89a0j">9to5Mac is sponsored by Sony</a></strong>: Score Sony’s INZONE noise-canceling <a href="https://howl.link/0oimal4l89a0j">earbuds for 38% off</a>. These deliver immersive 360 Spatial Sound, active noise canceling, low-latency wireless connectivity, and much more.</em></p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity">
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="apple-pay,ios,ios-27" data-layer-viewtype="unknown" data-post-id="1056646" href="https://9to5mac.com/2026/12/08/ios-27-makes-it-easier-to-switch-between-apple-pay-cards/#more-1056646" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/08/ios-27-makes-it-easier-to-switch-between-apple-pay-cards/feed/</wfw:commentRss>
+			<slash:comments>3</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1056646</post-id>	</item>
+		<item>
+		<title>Apple confirms ongoing outage affecting Apple TV, Apple Music, App Store, more [U: Fixed]</title>
+		<link>https://9to5mac.com/2026/12/08/apple-confirms-ongoing-outage-affecting-apple-tv-apple-music-app-store-more/</link>
+					<comments>https://9to5mac.com/2026/12/08/apple-confirms-ongoing-outage-affecting-apple-tv-apple-music-app-store-more/#respond</comments>
+		
+		<dc:creator><![CDATA[Marcus Mendes]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 01:11:52 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087214</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2024/06/apple-hacked.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph"><strong>Update December 9, 9:04 a.m. ET: </strong>Apple says all outages have now been resolved. The original story follows below.</p>
+
+
+
+<p class="wp-block-paragraph">Apple’s <a href="https://www.apple.com/support/systemstatus/">System Status page</a> confirms an ongoing outage affecting some of its services, although the company notes that not all users are affected. Here are the details.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="" data-layer-viewtype="unknown" data-post-id="1087214" href="https://9to5mac.com/2026/12/08/apple-confirms-ongoing-outage-affecting-apple-tv-apple-music-app-store-more/#more-1087214" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/08/apple-confirms-ongoing-outage-affecting-apple-tv-apple-music-app-store-more/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087214</post-id>	</item>
+		<item>
+		<title>9to5Mac Daily: December 8, 2026 – iOS 27.3 RC, HomeView update</title>
+		<link>https://9to5mac.com/2026/12/08/daily-december-8-2026/</link>
+					<comments>https://9to5mac.com/2026/12/08/daily-december-8-2026/#respond</comments>
+		
+		<dc:creator><![CDATA[Seth Kurkowski]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 01:06:39 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087200</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2021/12/9to5Mac-Daily-art-lead.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph"><span style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;">Listen to a recap of the top stories of the day from </span><em style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;">9to5Mac</em><span style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;">. 9to5Mac Daily is available </span><a style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;" href="https://podcasts.apple.com/us/podcast/9to5mac-daily/id1331816080" target="_blank" rel="noreferrer noopener">on iTunes and Apple’s Podcasts app</a><span style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;">, </span><a style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;" href="https://www.stitcher.com/podcast/9to5mac-daily">Stitcher</a><span style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;">, </span><a style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;" href="https://tunein.com/radio/9to5Mac-Daily-p1089524/">TuneIn</a><span style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;">, </span><a style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;" href="https://play.google.com/music/m/I5d4dzs7dauazmfxvvrynyiuram?t=9to5Mac_Daily">Google Play</a><span style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;">, or through our </span><a style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;" href="https://feedpress.me/9to5macdaily">dedicated RSS feed</a><span style="white-space: normal; font-family: var(--font-primary-sans); font-size: revert;"> for Overcast and other podcast players.</span></p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://bit.ly/41bWB64"><strong>Sponsored by Backblaze</strong></a>: Backup you can rely on. Save 20% with code <strong>9to5daily</strong>.</p>
+
+
+
+<figure class="wp-block-audio"><audio controls src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/MacDaily_12-8-26.mp3"></audio></figure>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="9to5mac-daily,podcast" data-layer-viewtype="unknown" data-post-id="1087200" href="https://9to5mac.com/2026/12/08/daily-december-8-2026/#more-1087200" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/08/daily-december-8-2026/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087200</post-id>	</item>
+		<item>
+		<title>Apple TV lands 32 Emmy nominations for its kids and family programming</title>
+		<link>https://9to5mac.com/2026/12/08/apple-tv-lands-32-emmy-nominations-for-its-kids-and-family-programming/</link>
+					<comments>https://9to5mac.com/2026/12/08/apple-tv-lands-32-emmy-nominations-for-its-kids-and-family-programming/#respond</comments>
+		
+		<dc:creator><![CDATA[Marcus Mendes]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 00:28:49 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087193</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/01/apple-tv-logo-black.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Apple TV today celebrated a record-breaking 32 nominations for the 5th Annual Children’s &amp; Family Emmy Awards, set to take place in 2027 on a yet-to-be-announced date. Here are the details.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="apple-tv" data-layer-viewtype="unknown" data-post-id="1087193" href="https://9to5mac.com/2026/12/08/apple-tv-lands-32-emmy-nominations-for-its-kids-and-family-programming/#more-1087193" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/08/apple-tv-lands-32-emmy-nominations-for-its-kids-and-family-programming/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087193</post-id>	</item>
+		<item>
+		<title>Apple’s experimental AI model lets users interact with video as it is generated</title>
+		<link>https://9to5mac.com/2026/12/08/apples-experimental-ai-model-lets-users-interact-with-video-as-it-is-generated/</link>
+					<comments>https://9to5mac.com/2026/12/08/apples-experimental-ai-model-lets-users-interact-with-video-as-it-is-generated/#comments</comments>
+		
+		<dc:creator><![CDATA[Marcus Mendes]]></dc:creator>
+		<pubDate>Tue, 08 Dec 2026 23:39:04 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087180</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/fastframes-mac.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Apple researchers have developed a new family of AI video generation models called FastFrames, designed to allow real-time interaction with AI-generated video. Here are the details.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="apple-research" data-layer-viewtype="unknown" data-post-id="1087180" href="https://9to5mac.com/2026/12/08/apples-experimental-ai-model-lets-users-interact-with-video-as-it-is-generated/#more-1087180" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/08/apples-experimental-ai-model-lets-users-interact-with-video-as-it-is-generated/feed/</wfw:commentRss>
+			<slash:comments>1</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087180</post-id>	</item>
+		<item>
+		<title>OpenAI rolls out Dotmail email addresses for ChatGPT Dots, here&#8217;s how to set it up</title>
+		<link>https://9to5mac.com/2026/12/08/openai-rolls-out-dotmail-email-addresses-for-chatgpt-dots-heres-how-to-set-it-up/</link>
+					<comments>https://9to5mac.com/2026/12/08/openai-rolls-out-dotmail-email-addresses-for-chatgpt-dots-heres-how-to-set-it-up/#respond</comments>
+		
+		<dc:creator><![CDATA[Zac Hall]]></dc:creator>
+		<pubDate>Tue, 08 Dec 2026 22:15:06 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087172</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/10/chatgpt-app-icon-dark-openai.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">OpenAI has announced Dotmail, giving ChatGPT Dots their own email addresses. The feature lets you send your assistant a task, forward a thread or attachment, or CC it on a conversation without connecting your inbox to ChatGPT.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="ai,apps,chatgpt,openai" data-layer-viewtype="unknown" data-post-id="1087172" href="https://9to5mac.com/2026/12/08/openai-rolls-out-dotmail-email-addresses-for-chatgpt-dots-heres-how-to-set-it-up/#more-1087172" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/08/openai-rolls-out-dotmail-email-addresses-for-chatgpt-dots-heres-how-to-set-it-up/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087172</post-id>	</item>
+		<item>
+		<title>Download NASA’s beautiful new Roman telescope wallpapers for your Apple devices</title>
+		<link>https://9to5mac.com/2026/12/08/nasa-roman-wallpapers-iphone-ipad-mac/</link>
+					<comments>https://9to5mac.com/2026/12/08/nasa-roman-wallpapers-iphone-ipad-mac/#comments</comments>
+		
+		<dc:creator><![CDATA[Zac Hall]]></dc:creator>
+		<pubDate>Tue, 08 Dec 2026 21:58:08 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087125</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/NASA-Nancy-Grace-Roman-Space-Telescope-wallpapers.webp?w=1600" /></div><p class="wp-block-paragraph">NASA’s newest space telescope delivered never-before-seen images of the universe this week. The best way to celebrate this human achievement is downloading these images as wallpapers for your iPhone, iPad, and Mac.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="ipad,iphone,mac,nasa" data-layer-viewtype="unknown" data-post-id="1087125" href="https://9to5mac.com/2026/12/08/nasa-roman-wallpapers-iphone-ipad-mac/#more-1087125" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/08/nasa-roman-wallpapers-iphone-ipad-mac/feed/</wfw:commentRss>
+			<slash:comments>6</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087125</post-id>	</item>
+		<item>
+		<title>Firefox expands its free built-in VPN to iOS, no account required</title>
+		<link>https://9to5mac.com/2026/12/08/firefox-expands-its-free-built-in-vpn-to-ios-no-account-required/</link>
+					<comments>https://9to5mac.com/2026/12/08/firefox-expands-its-free-built-in-vpn-to-ios-no-account-required/#comments</comments>
+		
+		<dc:creator><![CDATA[Marcus Mendes]]></dc:creator>
+		<pubDate>Tue, 08 Dec 2026 21:45:48 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087150</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/firefox-vpn.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">Mozilla today announced that it has started rolling out its free built-in VPN to Firefox users on iOS, offering 5GB of free VPN browsing per month without requiring an account. Here are the details.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="apps,firefox" data-layer-viewtype="unknown" data-post-id="1087150" href="https://9to5mac.com/2026/12/08/firefox-expands-its-free-built-in-vpn-to-ios-no-account-required/#more-1087150" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/08/firefox-expands-its-free-built-in-vpn-to-ios-no-account-required/feed/</wfw:commentRss>
+			<slash:comments>1</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087150</post-id>	</item>
+		<item>
+		<title>Apple Intelligence has 20+ brand new features in iOS 27, here’s the full list</title>
+		<link>https://9to5mac.com/2026/12/08/apple-intelligence-has-20-brand-new-features-in-ios-27-heres-the-full-list/</link>
+					<comments>https://9to5mac.com/2026/12/08/apple-intelligence-has-20-brand-new-features-in-ios-27-heres-the-full-list/#comments</comments>
+		
+		<dc:creator><![CDATA[Ryan Christoffel]]></dc:creator>
+		<pubDate>Tue, 08 Dec 2026 21:42:07 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1070516</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/09/apple-intelligence.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">iOS 27 includes many new features powered by the next generation of Apple Intelligence. Here are 20+ new Apple Intelligence features in iOS 27.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="apple-intelligence,ios-27" data-layer-viewtype="unknown" data-post-id="1070516" href="https://9to5mac.com/2026/12/08/apple-intelligence-has-20-brand-new-features-in-ios-27-heres-the-full-list/#more-1070516" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/08/apple-intelligence-has-20-brand-new-features-in-ios-27-heres-the-full-list/feed/</wfw:commentRss>
+			<slash:comments>7</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1070516</post-id>	</item>
+		<item>
+		<title>macOS 27.3 RC makes more changes to the new privacy Live Activity</title>
+		<link>https://9to5mac.com/2026/12/08/macos-27-3-rc-makes-more-changes-to-the-new-privacy-live-activity/</link>
+					<comments>https://9to5mac.com/2026/12/08/macos-27-3-rc-makes-more-changes-to-the-new-privacy-live-activity/#comments</comments>
+		
+		<dc:creator><![CDATA[Chance Miller]]></dc:creator>
+		<pubDate>Tue, 08 Dec 2026 21:38:19 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087126</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/10/macOS-27.3-hero.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">macOS 27.3 <a href="https://9to5mac.com/2026/11/16/macos-27-3-includes-new-privacy-controls-for-full-disk-access-and-more/">includes new privacy controls</a> for Full Disk Access and System &amp; App Protection Override. One part of this is a new indicator that appears when an app is controlling another app.</p>
+
+
+
+<p class="wp-block-paragraph">This has annoyed many Mac users throughout the macOS 27.3 beta cycle (me included), and this week’s RC brings more changes.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity">
+
+
+
+<p class="wp-block-paragraph"><em><a href="https://howl.link/zj0mfiau7wuli"><strong>9to5Mac is supported by Sony</strong></a>: The Sony WH-1000XM6 feature ANC, adaptive transparency, a foldable design and up to 30 hours of battery life. <a href="https://howl.link/zj0mfiau7wuli">Shop now and save over $100</a>. </em></p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity">
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="macos" data-layer-viewtype="unknown" data-post-id="1087126" href="https://9to5mac.com/2026/12/08/macos-27-3-rc-makes-more-changes-to-the-new-privacy-live-activity/#more-1087126" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/08/macos-27-3-rc-makes-more-changes-to-the-new-privacy-live-activity/feed/</wfw:commentRss>
+			<slash:comments>3</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087126</post-id>	</item>
+		<item>
+		<title>Report: Apple makes progress on robotic HomeView, eyes 2027 launch</title>
+		<link>https://9to5mac.com/2026/12/08/report-apple-makes-progress-on-robotic-homeview-eyes-2027-launch/</link>
+					<comments>https://9to5mac.com/2026/12/08/report-apple-makes-progress-on-robotic-homeview-eyes-2027-launch/#comments</comments>
+		
+		<dc:creator><![CDATA[Marcus Mendes]]></dc:creator>
+		<pubDate>Tue, 08 Dec 2026 21:01:48 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087120</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/10/homeview-three-lyrics.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph"><em><a href="https://www.bloomberg.com/news/articles/2026-12-08/apple-eyes-2027-launch-for-ai-powered-homeview-with-a-robotic-arm-larger-screen">Bloomberg</a></em> reports that Apple is aiming to launch the robotic version of the HomeView smart display by the end of next year, with a potential preview at WWDC in June. Here are the details.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="homepod" data-layer-viewtype="unknown" data-post-id="1087120" href="https://9to5mac.com/2026/12/08/report-apple-makes-progress-on-robotic-homeview-eyes-2027-launch/#more-1087120" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/08/report-apple-makes-progress-on-robotic-homeview-eyes-2027-launch/feed/</wfw:commentRss>
+			<slash:comments>7</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087120</post-id>	</item>
+		<item>
+		<title>LG’s new Apple Home indoor camera does something clever to protect your privacy</title>
+		<link>https://9to5mac.com/2026/12/08/lgs-new-apple-home-indoor-camera-does-something-clever-to-protect-your-privacy/</link>
+					<comments>https://9to5mac.com/2026/12/08/lgs-new-apple-home-indoor-camera-does-something-clever-to-protect-your-privacy/#comments</comments>
+		
+		<dc:creator><![CDATA[Marcus Mendes]]></dc:creator>
+		<pubDate>Tue, 08 Dec 2026 20:26:07 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5mac.com/?p=1087110</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/lg-indoor-camera.jpg?quality=82&#038;strip=all&#038;w=1600" /></div><p class="wp-block-paragraph">As part of the recently released Apple Home Collection lineup of smart home accessories, Apple and LG developed an <a href="https://apple.sjv.io/jRqXr6">indoor security camera</a> with a clever feature that protects your privacy when you’re home. Here are the details.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="apple-home-collection" data-layer-viewtype="unknown" data-post-id="1087110" href="https://9to5mac.com/2026/12/08/lgs-new-apple-home-indoor-camera-does-something-clever-to-protect-your-privacy/#more-1087110" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5mac.com/2026/12/08/lgs-new-apple-home-indoor-camera-does-something-clever-to-protect-your-privacy/feed/</wfw:commentRss>
+			<slash:comments>5</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087110</post-id>	</item>
+		<item>
+		<title>Samsung’s Dynamic Island clone gets a hands-on leak [Video]</title>
+		<link>https://9to5google.com/2026/12/08/samsungs-dynamic-island-clone-gets-a-hands-on-leak-video/</link>
+					<comments>https://9to5google.com/2026/12/08/samsungs-dynamic-island-clone-gets-a-hands-on-leak-video/#respond</comments>
+		
+		<dc:creator><![CDATA[9to5Google]]></dc:creator>
+		<pubDate>Tue, 08 Dec 2026 20:24:42 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<guid isPermaLink="false">https://9to5google.com/2026/12/08/samsungs-dynamic-island-clone-gets-a-hands-on-leak-video/</guid>
+
+					<description><![CDATA[<div class="feat-image"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/samsung-dynamic-island.jpg?quality=82&#038;strip=all&#038;w=1200" /></div><p class="wp-block-paragraph">As rumored, Samsung is preparing to bring its own take on Apple’s Dynamic Island feature in One UI 9.5 and, now, a hands-on leak shows off how it works.</p>
+
+
+
+ <a data-layer-pagetype="post" data-layer-postcategory="" data-layer-viewtype="unknown" data-post-id="1087112" href="https://9to5google.com/2026/12/08/samsungs-dynamic-island-clone-gets-a-hands-on-leak-video/#more-1087112" class="more-link">more…</a>]]></description>
+		
+					<wfw:commentRss>https://9to5google.com/2026/12/08/samsungs-dynamic-island-clone-gets-a-hands-on-leak-video/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1087112</post-id>	</item>
+	</channel>
+</rss>
