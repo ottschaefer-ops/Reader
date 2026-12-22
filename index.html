@@ -258,6 +258,9 @@ button { cursor: pointer; }
   background: var(--accent-soft); color: var(--accent); font-weight: 600; text-decoration: none; }
 .art-acts { display: flex; gap: 10px; margin-top: 24px; }
 .art-acts .art-open { flex: 1; margin-top: 0; }
+.art-ask { margin-top: 10px; background: var(--accent); color: var(--on-accent); }
+.ask-web { margin: 10px 0 0; text-align: center; font-size: 13.5px; color: var(--muted); }
+.ask-web a { color: var(--accent); }
 button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
 .art-note { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
 .art-hint { margin-top: 14px; text-align: center; font-size: 12px; color: var(--muted); }
@@ -1534,10 +1537,17 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
         <h1>${it.link ? `<a class="art-title" href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.title)}</a>` : esc(it.title)}</h1>
         <div class="art-body" id="artBody">${full[id] && full[id].html || body || (it.snippet ? `<p>${esc(it.snippet)}</p>` : "")}</div>
         ${it.link ? `<div class="art-acts"><button class="art-open" id="artReader">${full[id] ? "Show feed text" : "Reader View"}</button><a class="art-open" href="${esc(it.link)}" target="_blank" rel="noopener">Open website</a></div>` : ""}
+        <a class="art-open art-ask" id="artAsk" href="claude://claude.ai/new">Ask Claude</a>
+        <p class="ask-web" id="askWeb" hidden>Claude didn't open? <a target="_blank" rel="noopener" href="https://claude.ai/new">Use the website</a></p>
         ${others.length ? `<div class="also"><h3>Same story</h3>${others.map(o => `<button data-also="${esc(o.id)}"><small>${esc(o.source)}, ${esc(rel(o.ts))}</small>${esc(o.title)}</button>`).join("")}</div>` : ""}
         ${view.idx === 0 && view.ids.length > 1 ? `<p class="art-hint">Swipe left for the next article.</p>` : ""}`;
       if (!read[id]) { const now = Date.now(); for (const c of [id, ...storyOf(id).map(i => i.id)]) { read[c] = now; delete tomb[c]; } store.set("tomb", tomb); store.set("read", read); }
       const rb = $("artReader"); if (rb) rb.onclick = () => toggleReader(it, body);
+      $("artAsk").onclick = () => {
+        $("artAsk").href = "claude://claude.ai/new?q=" + encodeURIComponent(askText(it, 13000));
+        $("askWeb").querySelector("a").href = "https://claude.ai/new?q=" + encodeURIComponent(askText(it, 3000));
+        setTimeout(() => { if ($("askWeb") && !document.hidden) $("askWeb").hidden = false; }, 2500);
+      };
     }
     const on = !!it && isStarred(it);
     $("artStar").setAttribute("aria-pressed", on); $("artStar").setAttribute("aria-label", on ? "Unstar" : "Star");
@@ -1545,6 +1555,17 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
     $("artPrev").disabled = view.idx <= 0;
     $("artNext").disabled = view.idx >= view.ids.length - 1;
     $("artScroll").scrollTop = 0;
+  }
+  // Ask Claude: opens a new chat with the article on screen filled in, ready for
+  // a question. Nothing is sent until the person sends it. Claude's link holds
+  // about 14,000 characters; the website's address has to stay shorter.
+  function askText(it, max) {
+    const id = it.id, head = `Article: ${it.title}\nSource: ${it.source}, ${new Date(it.ts).toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" })}\n${it.link ? "Link: " + it.link + "\n" : ""}`;
+    const text = $("artBody").innerText.replace(/\s*more[.…]+\s*$/i, "").replace(/\n{3,}/g, "\n\n").trim();
+    const note = full[id] ? "Article text:" : "Text from the feed, which may be only the start. Open the link if you need the rest:";
+    const tail = "\n\nMy question: ", room = max - head.length - note.length - tail.length - 40;
+    const cut = text.length > room ? text.slice(0, room).replace(/[\uD800-\uDBFF]$/, "") + "… (cut short)" : text;
+    return head + (cut ? `\n${note}\n${cut}` : "") + tail;
   }
   // Reader View: the article's web page, fetched directly or through a relay,
   // reduced to its text and pictures by Mozilla's Readability (readability.js,
