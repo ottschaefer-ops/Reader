@@ -9,7 +9,7 @@ Some sites hand out old copies of their feed. Each feed is asked for twice,
 once with a changing query string, and the copy with the newest article wins;
 a copy older than the last one kept is dropped. A line in feeds.txt can also
 name a web page (page=https://...): headlines on it that the feed lacks are
-added to the feed.
+added to the feed, unless they're older than everything in it.
 """
 import email.utils, hashlib, html, json, os, re, sys, time, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
@@ -182,7 +182,10 @@ def add_page(body, page_url, prev_body, now):
     if not re.search(rb"<rss\b", body[:2000]):
         return body, 0
     final, raw = get(page_url)
-    have = {key(l) for l in dated_links(body)}
+    dated = dated_links(body)
+    have = {key(l) for l in dated}
+    # The page sometimes lists old stories: none older than the feed's own oldest.
+    oldest = min(dated.values(), default=0)
     before = {key(l): t for l, t in dated_links(prev_body).items()} if prev_body else {}
     esc = lambda t: html.escape(t, quote=False)
     add = []
@@ -190,6 +193,8 @@ def add_page(body, page_url, prev_body, now):
         if key(it["link"]) in have:
             continue
         ts = before.get(key(it["link"]), it["ts"])
+        if ts < oldest:
+            continue
         add.append((ts, "<item><title>%s</title><link>%s</link><description>%s</description><pubDate>%s</pubDate><guid>%s</guid></item>\n" % (
             esc(it["title"]), esc(it["link"]), esc(it["text"]), email.utils.formatdate(ts / 1000, usegmt=True), esc(it["link"]))))
     if not add:

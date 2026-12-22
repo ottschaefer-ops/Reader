@@ -7,17 +7,23 @@ subscriptions, and "seen", which is the unread count and the newest article of
 each feed on the device that last had Reader open. Articles newer than that are
 new; when there are more new ones than at the last push, each device gets the
 count (unread then + new since) and a notification, sent by webpush.mjs.
+reader-prefs.json holds the choices made in the app: muted words, feeds that
+don't alert, quiet hours (new articles wait until they end) and the morning
+digest, one notification a day with the night's top headlines.
 The push key pair is made by Reader and kept in the gist (reader-push-key.json).
 Nothing is sent without GIST_TOKEN, a repo secret.
 """
-import email.utils, json, os, subprocess, sys, time, urllib.parse, urllib.request
+import email.utils, html, json, os, re, subprocess, sys, time, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(__file__))
 from fetch_feeds import fetch, key  # noqa: E402
 
 SYNC_FILE, KEY_FILE, STATE_FILE = "reader-sync.json", "reader-push-key.json", "reader-push-state.json"
+PREFS_FILE = "reader-prefs.json"
+DIGEST_MS, HOUR = 12 * 3600_000, 3600_000
 SUBJECT = "https://ottschaefer-ops.github.io/Reader/"
 
 
@@ -106,8 +112,117 @@ def items_of(body):
             continue
         title = kid(e, "title")
         if ts and (link or title):
-            out.append({"k": link_key(link) or title.lower(), "ts": ts, "title": title})
+            out.append({"k": link_key(link) or title.lower(), "ts": ts, "title": html.unescape(re.sub(r"<[^>]+>", "", title))})
     return out
+
+
+# The same rules as the app: which headlines are muted, and which are one story.
+STOP = set("a an the and or but of to in on at for from by with as is are was were be been it its this that these those you your we our i he she they his her their not no new now how what when why who will can could would should may might just more most than then over under after before into out up down off about has have had do does did get gets here heres there all some any one two first says say said vs via amid still also".split())
+GENERIC = set("apple iphone ipad mac macbook ios ipados macos watch airpod siri ai rivian r1 r1s r1t r2 r3 porsche 911 cayenne macan taycan".split())
+
+
+def plain(t):
+    return (t or "").lower().replace("\u2019", "'")
+
+
+def has_word(text, words):
+    return any(re.search(r"(?:^|[\W_])" + re.escape(plain(w)) + r"(?:'?s)?(?![^\W_])", text) for w in words)
+
+
+def tokens(title):
+    t = re.sub(r"'s(?![^\W_])", "", plain(title)).replace("'", "")
+    out = set()
+    if re.search(r"\bdeals?\b", t):
+        return out
+    for w in re.findall(r"[^\W_]+(?:\.\d+)*", t):
+        if w in STOP or (len(w) < 2 and not w.isdigit()):
+            continue
+        if len(w) > 4 and w.endswith("s") and not w.endswith("ss"):
+            w = w[:-1]
+        out.add(w)
+    return out
+
+
+def same_story(a, b):
+    c = a & b
+    return len(c) >= 3 and len(c - GENERIC) >= 2 and len(c) / min(len(a), len(b)) >= 0.5
+
+
+def story_leads(items):
+    """{article key: key of its story's first article}"""
+    groups, lead, done = [], {}, set()
+    for it in sorted(items, key=lambda i: (i["ts"], i["k"])):
+        if it["k"] in done:
+            continue
+        done.add(it["k"])
+        host, w = it["k"].split("/")[0], tokens(it["title"])
+        for g in groups:
+            if it["ts"] - g["ts"] <= 36 * HOUR and host not in g["hosts"] and same_story(g["w"], w):
+                g["hosts"].add(host)
+                lead[it["k"]] = g["k"]
+                break
+        else:
+            groups.append({"k": it["k"], "ts": it["ts"], "w": w, "hosts": {host}})
+            lead[it["k"]] = it["k"]
+    return lead
+
+
+def app_hash(s):
+    # The app's hash(): FNV-1a over UTF-16 units, in base 36.
+    h, b = 2166136261, s.encode("utf-16-le")
+    for i in range(0, len(b), 2):
+        h = ((h ^ (b[i] | b[i + 1] << 8)) * 16777619) & 0xFFFFFFFF
+    out = ""
+    while True:
+        h, r = divmod(h, 36)
+        out = "0123456789abcdefghijklmnopqrstuvwxyz"[r] + out
+        if not h:
+            return out
+
+
+def is_quiet(q, hour):
+    a, b = q.get("from", 22), q.get("to", 7)
+    return bool(q.get("on")) and (a <= hour < b if a < b else a != b and (hour >= a or hour < b))
+
+
+def plan(new, unread, everything, marks, prefs, state, seen_t, now):
+    """What to send now: (payload or None, state to keep)."""
+    base = state.get("n", 0) if state.get("t") == seen_t else 0
+    off = set(prefs.get("alertsOff") or [])
+    alert = [i for i in new if i["feed"] not in off]
+    try:
+        local = datetime.fromtimestamp(now / 1000, ZoneInfo(prefs.get("tz") or "UTC"))
+    except Exception:
+        local = datetime.fromtimestamp(now / 1000, timezone.utc)
+    today, count = local.strftime("%Y-%m-%d"), unread + len(new)
+    keep = {**state, "t": seen_t, "n": max(base, len(alert))}
+    d = prefs.get("digest") or {}
+    at = d.get("at", 7)
+    if d.get("on") and at <= local.hour < at + 3 and state.get("digest") != today:
+        end = int(local.replace(hour=at, minute=0, second=0, microsecond=0).timestamp() * 1000)
+        lead, groups = story_leads(everything), {}
+        for i in everything:
+            if end - DIGEST_MS < i["ts"] <= end:
+                groups.setdefault(lead[i["k"]], []).append(i)
+        done = lambda g: any((marks.get("l:" + app_hash(i["k"])) or 0) > 0 for i in g)
+        left = [sorted(g, key=lambda i: i["ts"]) for g in groups.values() if not done(g)]
+        keep["digest"] = today
+        if left:
+            # Stories several sites ran first, then one per feed, then the newest.
+            wide = lambda g: len({i["k"] for i in g})
+            left.sort(key=lambda g: (-wide(g), -g[0]["ts"]))
+            used, top, rest = set(), [], []
+            for g in left:
+                (top if wide(g) > 1 or g[0]["feed"] not in used else rest).append(g)
+                used.add(g[0]["feed"])
+            top += rest
+            body = "\n".join("• " + g[0]["title"][:90] for g in top[:3])
+            n = len(left)
+            return {"badge": count, "title": "Morning digest: %d %s" % (n, "story" if n == 1 else "stories"), "body": body, "digest": True}, keep
+    if len(alert) <= base or is_quiet(prefs.get("quiet") or {}, local.hour):
+        return None, {**keep, "n": base}
+    title = "1 new article" if len(alert) == 1 else "%d new articles" % len(alert)
+    return {"badge": count, "title": title, "body": alert[0]["title"][:180]}, keep
 
 
 def main():
@@ -143,7 +258,11 @@ def main():
             index = json.load(fh).get("feeds", {})
     except Exception:
         index = {}
-    known, fresh, now = set(), {}, int(time.time() * 1000)
+    try:
+        prefs = json.loads(file_text(files.get(PREFS_FILE), token) or "{}")
+    except Exception:
+        prefs = {}
+    known, fresh, everything, now = set(), {}, [], int(time.time() * 1000)
     for k, f in (data.get("feeds") or {}).items():
         if not isinstance(f, dict) or f.get("ts", 0) <= 0 or not f.get("u") or k not in at:
             continue
@@ -158,23 +277,34 @@ def main():
             print("push: skipped a feed:", str(err)[:100])
             continue
         for it in got:
+            if it["ts"] >= now + 864e5 or has_word(plain(it["title"]), prefs.get("mute") or []):
+                continue
+            it["feed"] = k
+            everything.append(it)
             if it["ts"] <= at[k]:
                 known.add(it["k"])
-            elif it["ts"] < now + 864e5:
+            else:
                 fresh.setdefault(it["k"], it)
-    new = sorted((it for k, it in fresh.items() if k not in known), key=lambda i: -i["ts"])
-    base = state.get("n", 0) if state.get("t") == seen.get("t") else 0
-    print("push: %d new since last open, %d at last push, %d devices" % (len(new), base, len(subs)))
-    if len(new) <= base:
-        return
-
-    count = int(seen.get("n") or 0) + len(new)
-    title = "1 new article" if len(new) == 1 else "%d new articles" % len(new)
-    payload = json.dumps({"badge": count, "title": title, "body": new[0]["title"][:180]})
-    job = json.dumps({"subs": subs, "payload": payload, "subject": SUBJECT})
-    subprocess.run(["node", os.path.join(os.path.dirname(__file__), "webpush.mjs")], input=job.encode(), check=False,
-                   env={**os.environ, "VAPID_PRIVATE_KEY": vapid})
-    gh("/gists/" + gid, token, {"files": {STATE_FILE: {"content": json.dumps({"t": seen.get("t"), "n": len(new)})}}})
+    # A story counts once, and not at all if a site already seen ran it.
+    lead = story_leads(everything) if prefs.get("group", bool(prefs)) else {}
+    told = {lead.get(k, k) for k in known}
+    new = []
+    for it in sorted((it for k, it in fresh.items() if k not in known), key=lambda i: i["ts"]):
+        g = lead.get(it["k"], it["k"])
+        if g not in told:
+            told.add(g)
+            new.append(it)
+    new.reverse()
+    payload, keep = plan(new, int(seen.get("n") or 0), everything, data.get("marks") or {}, prefs, state, seen.get("t"), now)
+    print("push: %d new since last open, %d at last push, %d devices, %s" % (
+        len(new), state.get("n", 0) if state.get("t") == seen.get("t") else 0, len(subs),
+        "digest" if payload and payload.get("digest") else "alert" if payload else "nothing to send"))
+    if payload:
+        job = json.dumps({"subs": subs, "payload": json.dumps(payload), "subject": SUBJECT})
+        subprocess.run(["node", os.path.join(os.path.dirname(__file__), "webpush.mjs")], input=job.encode(), check=False,
+                       env={**os.environ, "VAPID_PRIVATE_KEY": vapid})
+    if payload or keep.get("digest") != state.get("digest"):
+        gh("/gists/" + gid, token, {"files": {STATE_FILE: {"content": json.dumps(keep)}}})
 
 
 if __name__ == "__main__":

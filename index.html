@@ -148,6 +148,26 @@ button { cursor: pointer; }
 .empty { padding: 48px 24px; text-align: center; color: var(--muted); }
 .empty strong { display: block; color: var(--fg); font-size: 17px; margin-bottom: 6px; }
 
+.search { display: flex; align-items: center; gap: 10px; padding: 10px max(16px, var(--sar)) 6px max(16px, var(--sal)); }
+.search input { flex: 1; min-width: 0; height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); font-size: 16px; }
+:root.cover .search { padding-right: calc(16px + var(--col)); }
+.search-note { margin: 0; padding: 0 max(16px, var(--sar)) 8px max(16px, var(--sal)); font-size: 12px; color: var(--muted); }
+.sec { padding: 18px max(16px, var(--sar)) 6px max(16px, var(--sal)); font-size: 13px; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--line); }
+.sec.lead { color: var(--fg); font: 500 17px/1.35 var(--f-title); padding-top: 12px; }
+.also { margin-top: 22px; }
+.also h3 { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.also button { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line); background: none; padding: 10px 0; color: var(--accent); }
+.also small { display: block; color: var(--muted); font-size: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 4px 10px; }
+.chip { border: 0; border-radius: 9px; background: var(--accent-soft); color: var(--fg); padding: 6px 10px; font-size: 13px; }
+.chip span { color: var(--muted); margin-left: 6px; }
+.opt { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px; }
+.opt .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.opt input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); flex: none; }
+.opt select { font: inherit; font-size: 16px; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 5px 6px; }
+.opt-sub { padding-left: 34px; color: var(--muted); flex-wrap: wrap; }
+.panel-sub { margin: 14px 4px 2px; font-size: 13px; font-weight: 600; color: var(--muted); }
+
 /* Feeds panel: sheet on narrow screens, sidebar on wide ones */
 .feeds h3 { margin: 4px 4px 10px; font: 600 22px/1.2 var(--f-title); }
 .feed-list { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 2px; }
@@ -238,6 +258,9 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
       </button>
       <h1 id="heading">All articles</h1>
+      <button class="icon-btn" id="searchBtn" aria-label="Search" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      </button>
       <button class="icon-btn" id="refreshBtn" aria-label="Refresh">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
       </button>
@@ -245,7 +268,12 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
       </button>
     </header>
-    <div class="tools">
+    <form class="search" id="searchBar" role="search" hidden>
+      <input id="searchIn" type="search" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Search articles" aria-label="Search articles">
+      <button type="button" class="link-btn" id="searchX">Cancel</button>
+    </form>
+    <p class="search-note" id="searchNote" aria-live="polite" hidden></p>
+    <div class="tools" id="tools">
       <div class="seg" role="group" aria-label="Show">
         <button id="fAll" aria-pressed="true">All</button>
         <button id="fUnread" aria-pressed="false">Unread</button>
@@ -336,6 +364,8 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
   let stars = store.get("stars", {});          // itemId -> { ts starred, it: the article, kept after it leaves its feed }
   let starTomb = store.get("starTomb", {});    // itemId -> ts it was unstarred
   let feedSync = store.get("feedSync", {});    // feedKey -> { u, t, ts }: ts > 0 added, < 0 removed
+  let prefs = cleanPrefs(store.get("prefs", null)); // mute words, views, alerts, quiet hours, digest
+  let query = "", searching = false;
   let syncMsg = "", syncT = null, syncing = null, syncQuiet = false, syncAgain = false;
   let lastRefresh = store.get("lastRefresh", 0);
   let filter = store.get("filter", "all");
@@ -346,6 +376,43 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
   function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // ---------- choices that sync: mute words, views, grouping, alerts ----------
+  // ts is when they were last changed here or on another device; the newer set wins.
+  function cleanPrefs(p) {
+    p = p && typeof p === "object" ? p : {};
+    const hour = (v, d) => Number.isInteger(v) && v >= 0 && v < 24 ? v : d;
+    const words = (a, n) => (Array.isArray(a) ? a : []).map(w => String(w).trim().slice(0, 60)).filter(Boolean).slice(0, n);
+    const q = p.quiet || {}, d = p.digest || {};
+    return {
+      ts: Number(p.ts) || 0, group: p.group !== false, mute: words(p.mute, 100),
+      views: (Array.isArray(p.views) ? p.views : []).filter(v => v && v.id).map(v => ({ id: String(v.id), words: words(v.words, 20) })).filter(v => v.words.length).slice(0, 20),
+      alertsOff: (Array.isArray(p.alertsOff) ? p.alertsOff : []).map(String).slice(0, 200),
+      quiet: { on: q.on !== false, from: hour(q.from, 22), to: hour(q.to, 7) },
+      digest: { on: d.on !== false, at: hour(d.at, 7) },
+      tz: String(p.tz || "") || localTz(),
+    };
+  }
+  function localTz() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch { return "UTC"; } }
+  function setPrefs(change) {
+    change(prefs); prefs.ts = Date.now(); prefs.tz = localTz(); prefs = cleanPrefs(prefs);
+    store.set("prefs", prefs); syncSoon(800);
+    if (/^v:/.test(selected) && !viewOf(selected)) selected = "all";
+    if (selected === "digest" && !prefs.digest.on) selected = "all";
+    render();
+  }
+  const viewOf = sel => prefs.views.find(v => "v:" + v.id === sel);
+  const splitWords = t => t.split(",").map(w => w.trim()).filter(Boolean);
+  // Whole words or phrases, any case: "R2" finds "R2" and "R2's", not "R2D2".
+  const plain = t => String(t || "").toLowerCase().replace(/\u2019/g, "'");
+  const wordTests = new Map();
+  function hasWord(text, words) {
+    return words.some(w => {
+      w = plain(w); let re = wordTests.get(w);
+      if (!re) { re = new RegExp("(?:^|[^\\p{L}\\p{N}])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?:'?s)?(?![\\p{L}\\p{N}])", "u"); wordTests.set(w, re); }
+      return re.test(text);
+    });
+  }
 
   // ---------- fetching ----------
   function withTimeout(ms) { const c = new AbortController(); const t = setTimeout(() => c.abort(), ms); return { signal: c.signal, done: () => clearTimeout(t) }; }
@@ -469,7 +536,7 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
       if (!s.url || known.has(k)) continue;
       known.add(k);
       if (feeds.some(f => feedKey(f.url) === k) || (feedSync[k] && feedSync[k].ts < 0)) continue;
-      feeds.push({ id: hash(s.url), url: s.url, title: s.title || new URL(s.url).hostname });
+      feeds.push({ id: hash(s.url), url: s.url, title: s.title || new URL(s.url).hostname, fresh: true });
       if (!feedSync[k]) feedSync[k] = { u: s.url, t: s.title || "", ts: 1 };
       added++;
     }
@@ -518,9 +585,23 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
     throw new Error(msg ? "No RSS or Atom feed found at that address" : "Couldn't reach this feed");
   }
 
-  function merge(feedId, fresh) {
+  // lateCut: a story new to Reader but published before this time was missed or
+  // dug up by a stale copy, so it comes in already read. 0 leaves all unread.
+  const LATE_MS = 2 * 864e5;
+  function merge(feedId, fresh, lateCut = 0) {
     const old = items[feedId] || [];
     const byId = new Map(old.map(i => [i.id, i]));
+    if (lateCut) {
+      const late = fresh.filter(i => i.ts < lateCut && !byId.has(i.id) && !read[i.id] && !tomb[i.id]);
+      if (late.length) {
+        const have = new Set(Object.values(items).flat().map(i => linkKey(i.link)).filter(Boolean)), now = Date.now();
+        for (const i of late) {
+          const k = readKey(i);
+          if (have.has(linkKey(i.link)) || (k && (read[k] || tomb[k]))) continue;
+          read[i.id] = now; if (k) read[k] = now;
+        }
+      }
+    }
     for (const it of fresh) byId.set(it.id, it);
     // Also drop repeats of the same story saved under an older id.
     const seen = new Set(), key = i => { try { const u = new URL(i.link); return u.origin + u.pathname; } catch { return i.title; } };
@@ -534,9 +615,13 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
     adoptServerFeeds(await serverIndex());
     if (!feeds.length) { busy = false; $("refreshBtn").classList.remove("spin"); render(); return; }
     let fails = 0;
+    // Measured from the last refresh, so nothing is skipped after days away.
+    const lateCut = lastRefresh ? lastRefresh - LATE_MS : 0;
     await Promise.all(feeds.map(async f => {
+      const cut = f.fresh || !(items[f.id] || []).length ? 0 : lateCut; // a newly added feed stays unread
       try {
-        const r = await gatherFeed(f.url, part => { merge(f.id, part); renderSoon(); });
+        const r = await gatherFeed(f.url, part => { merge(f.id, part, cut); renderSoon(); });
+        delete f.fresh;
         if (r.title && (!f.title || f.title === f.url)) f.title = r.title;
         f.error = "";
       } catch (e) { f.error = e.message; fails++; }
@@ -571,7 +656,7 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
       const r = await loadFeed(url);
       const finalUrl = r.url || url;
       if (feeds.some(f => f.url === finalUrl)) { hint(hintEl, "That feed is already in your list", true); return; }
-      const f = { id: hash(finalUrl), url: finalUrl, title: r.title || new URL(finalUrl).hostname };
+      const f = { id: hash(finalUrl), url: finalUrl, title: r.title || new URL(finalUrl).hostname, fresh: true };
       feeds.push(f); merge(f.id, r.items);
       feedSync[feedKey(f.url)] = { u: f.url, t: f.title, ts: Date.now() };
       store.set("feeds", feeds); store.set("items", items); store.set("feedSync", feedSync); syncSoon(500);
@@ -593,7 +678,16 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
   // ---------- render ----------
   // The same story can come from two feeds (9to5Mac's main feed and its Apple
   // Intelligence feed). Copies share read state, and "All articles" shows one.
-  const linkKey = l => { try { const u = new URL(l); return (u.host.replace(/^www\./, "") + u.pathname).replace(/\/+$/, "").toLowerCase(); } catch { return ""; } };
+  const linkKeys = new Map();
+  const linkKey = l => {
+    let k = linkKeys.get(l);
+    if (k === undefined) {
+      try { const u = new URL(l); k = (u.host.replace(/^www\./, "") + u.pathname).replace(/\/+$/, "").toLowerCase(); } catch { k = ""; }
+      if (linkKeys.size > 5000) linkKeys.clear();
+      linkKeys.set(l, k);
+    }
+    return k;
+  };
   // An article's id can differ between devices (it's built from the feed's
   // address as that device has it). Read marks are also kept under the
   // article's own link, which is the same everywhere; the newer mark wins.
@@ -604,10 +698,70 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
     if (r > u) { if (!read[it.id]) read[it.id] = r; if (!read[k]) read[k] = r; delete tomb[it.id]; delete tomb[k]; }
     else if (u) { delete read[it.id]; delete read[k]; tomb[it.id] = tomb[k] = u; }
   }
-  function allItems(dedupe = false) {
+  // Two sites' stories count as the same one when their headlines share at least
+  // three telling words, two of them not just product names, making up half of
+  // the shorter headline, within 36 hours. push_badge.py has the same rules.
+  const STOP = new Set("a an the and or but of to in on at for from by with as is are was were be been it its this that these those you your we our i he she they his her their not no new now how what when why who will can could would should may might just more most than then over under after before into out up down off about has have had do does did get gets here heres there all some any one two first says say said vs via amid still also".split(" "));
+  const GENERIC = new Set("apple iphone ipad mac macbook ios ipados macos watch airpod siri ai rivian r1 r1s r1t r2 r3 porsche 911 cayenne macan taycan".split(" "));
+  const tokCache = new Map();
+  function tokens(title) {
+    let out = tokCache.get(title);
+    if (out) return out;
+    const t = plain(title).replace(/'s(?![\p{L}\p{N}])/gu, "").replace(/'/g, "");
+    out = new Set();
+    if (!/\bdeals?\b/.test(t)) for (let w of t.match(/[\p{L}\p{N}]+(?:\.\d+)*/gu) || []) {
+      if (STOP.has(w) || (w.length < 2 && !/\d/.test(w))) continue;
+      if (w.length > 4 && w.endsWith("s") && !w.endsWith("ss")) w = w.slice(0, -1);
+      out.add(w);
+    }
+    if (tokCache.size > 3000) tokCache.clear();
+    tokCache.set(title, out);
+    return out;
+  }
+  function sameStory(a, b) {
+    let n = 0, telling = 0;
+    for (const w of a) if (b.has(w)) { n++; if (!GENERIC.has(w)) telling++; }
+    return n >= 3 && telling >= 2 && n / Math.min(a.size, b.size) >= 0.5;
+  }
+  const hostOf = l => linkKey(l).split("/")[0];
+  let groupMemo = { key: null, lead: new Map() };
+  // linkKey -> linkKey of the story's first article (only for grouped ones).
+  function storyLeads(list) {
+    if (!prefs.group) return new Map();
+    const key = [...feeds.map(f => items[f.id]), prefs];
+    if (groupMemo.key && key.length === groupMemo.key.length && key.every((k, i) => k === groupMemo.key[i])) return groupMemo.lead;
+    const seen = new Set(), one = [];
+    for (const it of list) { const k = linkKey(it.link); if (k && !seen.has(k)) { seen.add(k); one.push({ k, ts: it.ts, h: hostOf(it.link), w: tokens(it.title) }); } }
+    one.sort((a, b) => a.ts - b.ts || (a.k < b.k ? -1 : 1));
+    const open = [], lead = new Map();
+    for (const it of one) {
+      const g = open.find(g => it.ts - g.ts <= 36 * 36e5 && !g.hosts.has(it.h) && sameStory(g.w, it.w));
+      if (g) { g.hosts.add(it.h); lead.set(it.k, g.k); lead.set(g.k, g.k); }
+      else open.push({ k: it.k, ts: it.ts, w: it.w, hosts: new Set([it.h]) });
+    }
+    groupMemo = { key, lead };
+    return lead;
+  }
+  // One row per story: its first article, with the others under "also".
+  function grouped(list) {
+    const lead = storyLeads(allItems()), seen = new Map(), out = [];
+    for (const it of list) {
+      const k = linkKey(it.link), g = lead.get(k) || k;
+      if (!g) { out.push(it); continue; }
+      const have = seen.get(g);
+      if (!have) { const row = { ...it, also: [] }; seen.set(g, row); out.push(row); }
+      else if (linkKey(have.link) !== k && !have.also.some(a => linkKey(a.link) === k)) {
+        const other = slim(it);
+        if (it.ts < have.ts) { const was = slim(have), also = have.also; Object.assign(have, it, { also: [was, ...also] }); }
+        else have.also.push(other);
+      }
+    }
+    return out.sort((a, b) => b.ts - a.ts);
+  }
+  function allItems() {
     const names = Object.fromEntries(feeds.map(f => [f.id, f.title || f.url]));
     const out = [];
-    for (const f of feeds) for (const it of (items[f.id] || [])) out.push({ ...it, feedId: f.id, source: names[f.id] });
+    for (const f of feeds) for (const it of (items[f.id] || [])) if (!prefs.mute.length || !hasWord(plain(it.title), prefs.mute)) out.push({ ...it, feedId: f.id, source: names[f.id] });
     const groups = new Map();
     for (const it of out) { const k = linkKey(it.link); if (k) (groups.get(k) || groups.set(k, []).get(k)).push(it); }
     for (const g of groups.values()) if (g.length > 1) {
@@ -615,10 +769,54 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
       if (r) for (const i of g) if (!read[i.id]) read[i.id] = r;
     }
     for (const it of out) shareRead(it);
-    out.sort((a, b) => b.ts - a.ts);
-    if (!dedupe) return out;
+    // Grouped stories share one read mark too; the newest change wins.
+    const lead = storyLeads(out), sets = new Map();
+    for (const it of out) { const g = lead.get(linkKey(it.link)); if (g) (sets.get(g) || sets.set(g, []).get(g)).push(it); }
+    for (const g of sets.values()) {
+      const r = Math.max(...g.map(i => read[i.id] || 0)), u = Math.max(...g.map(i => tomb[i.id] || 0));
+      if (r > u) for (const i of g) { if (!read[i.id]) { read[i.id] = r; delete tomb[i.id]; shareRead(i); } }
+      else if (u) for (const i of g) if (read[i.id]) { const k = readKey(i); for (const c of [i.id, k]) { delete read[c]; tomb[c] = u; } }
+    }
+    return out.sort((a, b) => b.ts - a.ts);
+  }
+  // What a pick in the feeds list covers: everything, one feed, a view, or the digest.
+  const digestEnd = () => { const d = new Date(); d.setHours(prefs.digest.at, 0, 0, 0); return Math.min(+d, Date.now()); };
+  const DIGEST_MS = 12 * 36e5;
+  function scopeRaw(sel = selected) {
+    const all = allItems(), v = viewOf(sel);
+    if (sel === "all") return all;
+    if (v) return all.filter(i => hasWord(plain(i.title + " \n " + i.snippet), v.words));
+    if (sel === "digest") { const end = digestEnd(); return all.filter(i => i.ts > end - DIGEST_MS && i.ts <= end); }
+    return all.filter(i => i.feedId === sel);
+  }
+  function scoped(sel = selected) {
+    const raw = scopeRaw(sel);
+    if (sel === "digest") {
+      // Stories more than one site covered first, then feed by feed.
+      const order = new Map(feeds.map((f, n) => [f.id, n]));
+      return grouped(raw).map(i => ({ ...i, sec: i.also.length ? "Covered by more than one site" : i.source }))
+        .sort((a, b) => !!b.also.length - !!a.also.length || (a.also.length ? 0 : order.get(a.feedId) - order.get(b.feedId)) || b.ts - a.ts);
+    }
+    return sel === "all" || viewOf(sel) ? grouped(raw) : raw;
+  }
+  // Search looks at every article kept in the picked feed (read or not); from
+  // All articles it covers saved stars too. All the words have to be there.
+  const hayCache = new Map();
+  function hay(i) {
+    let h = hayCache.get(i.id);
+    if (!h || h.n !== i.title.length + (i.body || "").length) {
+      h = { n: i.title.length + (i.body || "").length, t: plain([i.title, i.source, i.snippet, String(i.body || "").replace(/<[^>]+>/g, " ")].join(" ")) };
+      if (hayCache.size > 4000) hayCache.clear();
+      hayCache.set(i.id, h);
+    }
+    return h.t;
+  }
+  function found() {
+    const words = plain(query).split(/\s+/).filter(Boolean), base = scopeRaw(), have = new Set(base.map(i => i.id));
+    const pool = selected === "all" ? [...base, ...starredItems().filter(i => !have.has(i.id))] : base;
     const seen = new Set();
-    return out.filter(it => { const k = linkKey(it.link); if (!k) return true; if (seen.has(k)) return false; seen.add(k); return true; });
+    return pool.filter(i => words.every(w => hay(i).includes(w))).sort((a, b) => b.ts - a.ts)
+      .filter(i => { const k = linkKey(i.link) || i.id; return !seen.has(k) && seen.add(k); });
   }
   // Starred articles: the live copy when there is one, else the saved one.
   const slim = i => ({ id: i.id, title: i.title, link: i.link, ts: i.ts, snippet: i.snippet || "", feedId: i.feedId, source: i.source });
@@ -646,6 +844,9 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
   }
   const copiesOf = id => { const all = allItems(), it = all.find(i => i.id === id), k = it && linkKey(it.link);
     return k ? all.filter(i => linkKey(i.link) === k).map(i => i.id) : [id]; };
+  // Every article of the same story, for read marks.
+  const storyOf = id => { const all = allItems(), it = all.find(i => i.id === id), k = it && linkKey(it.link), lead = storyLeads(all), g = lead.get(k);
+    return g ? all.filter(i => lead.get(linkKey(i.link)) === g) : k ? all.filter(i => linkKey(i.link) === k) : it ? [it] : []; };
   function rel(ts) {
     const d = Date.now() - ts, m = Math.round(d / 60000);
     if (m < 1) return "now"; if (m < 60) return m + "m"; const h = Math.round(m / 60); if (h < 24) return h + "h";
@@ -659,21 +860,27 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
 
   function render() {
     const shown = listed();
-    const scoped = filter === "starred" ? shown : selected === "all" ? allItems(true) : allItems().filter(i => i.feedId === selected);
+    const whole = filter === "starred" ? shown : scoped(), view1 = viewOf(selected), digest = selected === "digest" && filter !== "starred" && !searching;
     const keys = starredKeys();
     const f = feeds.find(x => x.id === selected);
-    $("heading").textContent = f ? f.title : "All articles";
+    $("heading").textContent = f ? f.title : view1 ? view1.words.join(", ") : selected === "digest" ? "Morning digest" : "All articles";
+    $("tools").hidden = searching; $("searchBar").hidden = !searching;
+    $("searchBtn").setAttribute("aria-expanded", searching);
+    $("searchNote").hidden = !searching;
+    if (searching) $("searchNote").textContent = query.trim() ? shown.length + (shown.length === 1 ? " match" : " matches") : "Searches the last " + KEEP_PER_FEED + " articles of each feed, and your stars.";
     $("fAll").setAttribute("aria-pressed", filter === "all");
     $("fUnread").setAttribute("aria-pressed", filter === "unread");
     $("fStar").setAttribute("aria-pressed", filter === "starred");
-    $("markAll").hidden = filter === "starred" || !scoped.some(i => !read[i.id]);
-    $("list").innerHTML = shown.map(i => `
-      <li class="item${read[i.id] ? " read" : ""}" data-id="${esc(i.id)}">
+    $("markAll").hidden = filter === "starred" || !whole.some(i => !read[i.id]);
+    let sec = "";
+    const many = digest ? shown.filter(i => i.also && i.also.length).length : 0;
+    $("list").innerHTML = (digest && shown.length ? `<li class="sec lead">${shown.length} ${shown.length === 1 ? "story" : "stories"} overnight${many ? `, ${many} covered by more than one site` : ""}</li>` : "") + shown.map(i => `
+      ${digest && i.sec !== sec ? `<li class="sec">${esc(sec = i.sec)}</li>` : ""}<li class="item${read[i.id] ? " read" : ""}" data-id="${esc(i.id)}">
         <span class="dot" aria-hidden="true"></span>
         <a href="${esc(i.link || "#")}" target="_blank" rel="noopener" data-open="${esc(i.id)}">
-          <div class="meta"><span class="src">${esc(i.source)}</span><span class="time">· ${esc(rel(i.ts))}</span></div>
+          <div class="meta"><span class="src">${esc([i.source, ...(i.also || []).map(a => a.source)].filter((x, n, a) => a.indexOf(x) === n).join(" + "))}</span><span class="time">· ${esc(rel(i.ts))}</span></div>
           <h2>${esc(i.title)}</h2>
-          ${i.snippet ? `<p>${esc(i.snippet)}</p>` : ""}
+          ${i.snippet && !digest ? `<p>${esc(i.snippet)}</p>` : ""}
         </a>
         <div class="acts">
           <button class="star" data-star="${esc(i.id)}" aria-pressed="${isStarred(i, keys)}" aria-label="${isStarred(i, keys) ? "Unstar" : "Star"}"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
@@ -683,8 +890,10 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
     const empty = $("empty");
     if (!feeds.length) { empty.innerHTML = "<strong>No feeds yet</strong>Add a feed's web address to start reading."; empty.hidden = false; }
     else if (!shown.length) {
-      empty.innerHTML = filter === "starred" ? "<strong>Nothing starred</strong>Tap the star on an article to save it for later."
-        : filter === "unread" && scoped.length ? "<strong>All caught up</strong>Nothing unread here." : (busy ? "<strong>Loading articles…</strong>" : "<strong>No articles yet</strong>Pull down or tap refresh.");
+      empty.innerHTML = searching ? (query.trim() ? "<strong>No matches</strong>Try fewer or different words." : "<strong>Search your articles</strong>Type a word from the headline or the story.")
+        : digest && !whole.length ? "<strong>Nothing overnight</strong>No new articles in the last 12 hours before your digest."
+        : filter === "starred" ? "<strong>Nothing starred</strong>Tap the star on an article to save it for later."
+        : filter === "unread" && whole.length ? "<strong>All caught up</strong>Nothing unread here." : (busy ? "<strong>Loading articles…</strong>" : "<strong>No articles yet</strong>Pull down or tap refresh.");
       empty.hidden = false;
     } else empty.hidden = true;
     renderFeeds($("side"), "s");
@@ -698,7 +907,7 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
   // iOS gives web apps no background refresh, so on its own it changes only while Reader is open.
   const badgeApi = () => "setAppBadge" in navigator && "Notification" in window;
   const badgeOn = () => badgeApi() && Notification.permission === "granted" && !store.get("badgeOff", false);
-  const unreadCount = () => allItems(true).filter(i => !read[i.id]).length;
+  const unreadCount = () => scoped("all").filter(i => !read[i.id]).length;
   let lastBadge = -1;
   function updateBadge() {
     if (!badgeApi()) return;
@@ -768,42 +977,84 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
     return `<div class="sync"><h3>Icon badge</h3>${body}</div>`;
   }
 
+  function filtersHtml() {
+    return `<div class="sync"><h3>Filters</h3>
+      <p class="panel-sub">Only show</p>
+      <form class="add" data-view-add novalidate>
+        <input data-k="view" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Words, like R2" aria-label="Words for a new view">
+        <button type="submit">Add</button>
+      </form>
+      <p class="hint">Makes a list of articles with that word. Separate words with commas to match any of them.</p>
+      <p class="panel-sub">Mute</p>
+      ${prefs.mute.length ? `<div class="chips">${prefs.mute.map(w => `<button class="chip" data-unmute="${esc(w)}" aria-label="Unmute ${esc(w)}">${esc(w)}<span aria-hidden="true">✕</span></button>`).join("")}</div>` : ""}
+      <form class="add" data-mute-add novalidate>
+        <input data-k="mute" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Word or phrase" aria-label="Word to mute">
+        <button type="submit">Mute</button>
+      </form>
+      <p class="hint">Hides articles with that word in the headline.</p>
+      <label class="opt"><input type="checkbox" data-pref="group"${prefs.group ? " checked" : ""}><span class="name">Group the same story from different sites</span></label>
+    </div>`;
+  }
+  function hourName(h) { return (h % 12 || 12) + (h < 12 ? " AM" : " PM"); }
+  function hours(name, at) { return `<select data-hour="${name}" aria-label="${{ from: "Quiet from", to: "Quiet until", at: "Digest time" }[name]}">${Array.from({ length: 24 }, (_, h) => `<option value="${h}"${h === at ? " selected" : ""}>${hourName(h)}</option>`).join("")}</select>`; }
+  function alertsHtml() {
+    const q = prefs.quiet, d = prefs.digest;
+    return `<div class="sync"><h3>Notifications</h3>
+      ${pushOn() ? "" : `<p class="hint">These apply to devices with "Update while closed" turned on under Icon badge.</p>`}
+      <label class="opt"><input type="checkbox" data-pref="quiet"${q.on ? " checked" : ""}><span class="name">Quiet hours</span></label>
+      ${q.on ? `<div class="opt opt-sub">${hours("from", q.from)} to ${hours("to", q.to)}</div>` : ""}
+      <label class="opt"><input type="checkbox" data-pref="digest"${d.on ? " checked" : ""}><span class="name">Morning digest</span></label>
+      ${d.on ? `<div class="opt opt-sub">Every day at ${hours("at", d.at)}</div>` : ""}
+      <p class="panel-sub">Alert me about</p>
+      ${feeds.map(f => `<label class="opt"><input type="checkbox" data-alert="${esc(feedKey(f.url))}"${prefs.alertsOff.includes(feedKey(f.url)) ? "" : " checked"}><span class="name">${esc(f.title || f.url)}</span></label>`).join("")}
+    </div>`;
+  }
+
   function renderFeeds(host, k) {
-    const all = allItems();
-    const dd = allItems(true);
-    const unread = id => (id === "all" ? dd : all.filter(i => i.feedId === id)).filter(i => !read[i.id]).length;
-    const keepVal = host.querySelector("input")?.value || "";
-    const keepHint = host.querySelector(".hint");
-    const keepTok = host.querySelector("[data-sync] input")?.value || "";
+    const act = host.contains(document.activeElement) ? document.activeElement : null;
+    if (act && act.localName === "select") return; // don't close an open time picker
+    const unread = id => scoped(id).filter(i => !read[i.id]).length;
+    // What's typed, and where the cursor is, outlives a redraw.
+    const typed = [...host.querySelectorAll("input[data-k]")].map(i => [i.dataset.k, i.value]);
+    const focusK = act && act.dataset.k, sel0 = focusK && act.type !== "url" ? act.selectionStart : null, top = host.scrollTop;
+    const keepHint = host.querySelector("[id^=hint-]");
     host.innerHTML = `
       ${k === "m" ? `<div class="sheet-head"><h3>Feeds</h3><button class="link-btn" data-close>Done</button></div>` : `<h3>Feeds</h3>`}
       <ul class="feed-list">
         <li class="feed-row${selected === "all" ? " active" : ""}"><button class="feed-pick" data-pick="all"><span class="name">All articles</span><span class="count">${unread("all") || ""}</span></button></li>
+        ${prefs.digest.on ? `<li class="feed-row${selected === "digest" ? " active" : ""}"><button class="feed-pick" data-pick="digest"><span class="name">Morning digest</span><span class="count">${unread("digest") || ""}</span></button></li>` : ""}
         ${feeds.map(f => `<li class="feed-row${selected === f.id ? " active" : ""}">
           <button class="feed-pick" data-pick="${esc(f.id)}"><span class="name">${esc(f.title || f.url)}</span>${f.error ? `<span class="err">!</span>` : `<span class="count">${unread(f.id) || ""}</span>`}</button>
           <button class="remove${pendingRemove === f.id ? " confirm" : ""}" data-remove="${esc(f.id)}" aria-label="Remove ${esc(f.title || f.url)}">${pendingRemove === f.id ? "Remove" : "✕"}</button>
         </li>`).join("")}
+        ${prefs.views.map(v => `<li class="feed-row${selected === "v:" + v.id ? " active" : ""}">
+          <button class="feed-pick" data-pick="v:${esc(v.id)}"><span class="name">${esc(v.words.join(", "))}</span><span class="count">${unread("v:" + v.id) || ""}</span></button>
+          <button class="remove${pendingRemove === "v:" + v.id ? " confirm" : ""}" data-view-x="${esc(v.id)}" aria-label="Remove ${esc(v.words.join(", "))}">${pendingRemove === "v:" + v.id ? "Remove" : "✕"}</button>
+        </li>`).join("")}
       </ul>
       <form class="add" data-add novalidate>
-        <input id="add-${k}" type="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Feed or site address" aria-label="Feed or site address">
+        <input data-k="url" id="add-${k}" type="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Feed or site address" aria-label="Feed or site address">
         <button type="submit">Add</button>
       </form>
       <p class="hint" id="hint-${k}">Paste a feed link or a site's address.</p>
       ${feeds.filter(f => f.error).map(f => `<p class="hint bad">${esc(f.title || f.url)}: ${esc(f.error)}</p>`).join("")}
+      ${filtersHtml()}
+      ${alertsHtml()}
       <div class="sync">
         <h3>Sync</h3>
         ${syncToken()
           ? `<p class="hint">Feeds and read articles sync across your devices.</p>${syncMsg ? `<p class="hint bad">${esc(syncMsg)}</p>` : ""}
              <button class="link-btn" data-sync-off>Remove token</button>`
           : `<form class="add" data-sync novalidate>
-               <input type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="GitHub token" aria-label="GitHub token">
+               <input data-k="token" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="GitHub token" aria-label="GitHub token">
                <button type="submit">Save</button>
              </form>
              <p class="hint">Paste a GitHub token that can read and write gists, on each device, to sync feeds and read articles.</p>`}
       </div>
       ${badgeHtml()}`;
-    host.querySelector("input").value = keepVal;
-    const tokIn = host.querySelector("[data-sync] input"); if (tokIn) tokIn.value = keepTok;
+    for (const [key, v] of typed) { const i = host.querySelector(`input[data-k="${key}"]`); if (i) i.value = v; }
+    if (focusK) { const i = host.querySelector(`input[data-k="${focusK}"]`); if (i) { i.focus({ preventScroll: true }); if (sel0 != null) try { i.setSelectionRange(sel0, sel0); } catch {} } }
+    host.scrollTop = top;
     if (keepHint && keepHint.id === "hint-" + k && keepHint.textContent !== "Paste a feed link or a site's address.") {
       const h = host.querySelector("#hint-" + k); h.textContent = keepHint.textContent; h.className = keepHint.className;
     }
@@ -815,7 +1066,7 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
   // ---------- sync read articles across devices ----------
   // Read marks live in a secret gist on Scott's GitHub. The token is pasted into
   // Reader on each device and kept only in that device's storage.
-  const SYNC_FILE = "reader-sync.json", KEY_FILE = "reader-push-key.json", KEEP_MS = 45 * 864e5;
+  const SYNC_FILE = "reader-sync.json", KEY_FILE = "reader-push-key.json", PREFS_FILE = "reader-prefs.json", KEEP_MS = 45 * 864e5;
   function syncToken() { return store.get("syncToken", ""); }
   function syncSoon(ms = 2500) {
     if (syncQuiet || !syncToken()) return;
@@ -845,11 +1096,12 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
   }
   async function readGist(id) {
     const g = await gh("/gists/" + id), f = g.files && g.files[SYNC_FILE];
-    if (!f) return {};
+    let pf = null; try { pf = g.files[PREFS_FILE] && JSON.parse(g.files[PREFS_FILE].content); } catch {}
+    if (!f) return { prefs: pf };
     let text = f.content;
     if (f.truncated) text = await (await fetch(f.raw_url, { cache: "no-store" })).text();
     let key = null; try { key = g.files[KEY_FILE] && JSON.parse(g.files[KEY_FILE].content); } catch {}
-    try { const j = JSON.parse(text || "{}"); return j && typeof j === "object" ? { ...j, pushKey: key } : { pushKey: key }; } catch { return { pushKey: key }; }
+    try { const j = JSON.parse(text || "{}"); return j && typeof j === "object" ? { ...j, pushKey: key, prefs: pf } : { pushKey: key, prefs: pf }; } catch { return { pushKey: key, prefs: pf }; }
   }
   // marks: itemId -> ts read, or -ts when marked unread. The newer mark wins.
   function mergeMarks(remote) {
@@ -880,7 +1132,7 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
       if (r.ts > 0 && !f) {
         let url = r.u; try { url = new URL(r.u).href; } catch { continue; }
         if (!/^https?:/.test(url)) continue;
-        feeds.push({ id: hash(url), url, title: r.t || new URL(url).hostname }); added++;
+        feeds.push({ id: hash(url), url, title: r.t || new URL(url).hostname, fresh: true }); added++;
       } else if (r.ts < 0 && f) {
         feeds = feeds.filter(x => x !== f); delete items[f.id];
         if (selected === f.id) selected = "all";
@@ -962,8 +1214,15 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
         const st = mergeStars(remote.stars && typeof remote.stars === "object" ? remote.stars : {});
         if (st.changed) changed = true;
         syncQuiet = true; store.set("stars", stars); store.set("starTomb", starTomb); syncQuiet = false;
-        const sb = mergeSubs(remote.subs), sn = seenNow(remote.seen);
-        if (!m.same || !fm.same || !st.same || !sb.same || !sn.same) await gh("/gists/" + id, { method: "PATCH", body: JSON.stringify({ files: { [SYNC_FILE]: { content: JSON.stringify({ v: 2, marks: m.out, feeds: fm.out, stars: st.out, subs: sb.out, seen: sn.out }) } } }) });
+        const theirs = remote.prefs && typeof remote.prefs === "object" ? remote.prefs : null;
+        if (theirs && (Number(theirs.ts) || 0) > prefs.ts) {
+          prefs = cleanPrefs(theirs); store.set("prefs", prefs); changed = true;
+          if ((/^v:/.test(selected) && !viewOf(selected)) || (selected === "digest" && !prefs.digest.on)) selected = "all";
+        }
+        const sb = mergeSubs(remote.subs), sn = seenNow(remote.seen), files = {};
+        if (!m.same || !fm.same || !st.same || !sb.same || !sn.same) files[SYNC_FILE] = { content: JSON.stringify({ v: 2, marks: m.out, feeds: fm.out, stars: st.out, subs: sb.out, seen: sn.out }) };
+        if (!theirs || (Number(theirs.ts) || 0) < prefs.ts) files[PREFS_FILE] = { content: JSON.stringify(prefs) };
+        if (Object.keys(files).length) await gh("/gists/" + id, { method: "PATCH", body: JSON.stringify({ files }) });
         syncMsg = "";
       } catch (e) {
         syncQuiet = false;
@@ -986,8 +1245,8 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
 
   // ---------- events ----------
   function markRead(id, on) {
-    const it = allItems().find(i => i.id === id), k = it && readKey(it);
-    for (const c of [...copiesOf(id), ...(k ? [k] : [])]) { if (on) { read[c] = Date.now(); delete tomb[c]; } else { delete read[c]; tomb[c] = Date.now(); } }
+    const story = storyOf(id), ids = new Set([id, ...story.map(i => i.id), ...story.map(readKey).filter(Boolean)]);
+    for (const c of ids) { if (on) { read[c] = Date.now(); delete tomb[c]; } else { delete read[c]; tomb[c] = Date.now(); } }
     store.set("tomb", tomb); store.set("read", read); render();
   }
   document.addEventListener("click", e => {
@@ -999,6 +1258,12 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
     if (sb) { setStar(sb.dataset.star, sb.getAttribute("aria-pressed") !== "true"); render(); return; }
     const pick = e.target.closest("[data-pick]");
     if (pick) { if (view) closeArticle(false); selected = pick.dataset.pick; pendingRemove = null; $("sheetWrap").hidden = true; render(); $("scroller").scrollTop = 0; return; }
+    const also = e.target.closest("[data-also]");
+    if (also && view) { view.ids[view.idx] = also.dataset.also; fillArticle(); return; }
+    const vx = e.target.closest("[data-view-x]");
+    if (vx) { const id = vx.dataset.viewX; if (pendingRemove === "v:" + id) { pendingRemove = null; setPrefs(p => { p.views = p.views.filter(v => v.id !== id); }); } else { pendingRemove = "v:" + id; render(); } return; }
+    const um = e.target.closest("[data-unmute]");
+    if (um) { setPrefs(p => { p.mute = p.mute.filter(w => w !== um.dataset.unmute); }); return; }
     const rm = e.target.closest("[data-remove]");
     if (rm) { const id = rm.dataset.remove; if (pendingRemove === id) removeFeed(id); else { pendingRemove = id; render(); } return; }
     if (e.target.closest("[data-badge-on]")) {
@@ -1013,7 +1278,23 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
     if (e.target.closest("[data-sync-off]")) { disablePush(false); clearTimeout(syncT); store.set("syncToken", ""); store.set("syncGist", ""); syncMsg = ""; render(); toast("Sync is off on this device"); return; }
     if (e.target.closest("[data-close]") || e.target === $("sheetWrap")) { $("sheetWrap").hidden = true; pendingRemove = null; render(); return; }
   });
+  document.addEventListener("change", e => {
+    const t = e.target, d = t.dataset || {};
+    if (d.pref) setPrefs(p => { if (d.pref === "group") p.group = t.checked; else p[d.pref].on = t.checked; });
+    else if (d.alert) setPrefs(p => { p.alertsOff = p.alertsOff.filter(k => k !== d.alert); if (!t.checked) p.alertsOff.push(d.alert); });
+    else if (d.hour) { t.blur(); setPrefs(p => { const h = +t.value; if (d.hour === "at") p.digest.at = h; else p.quiet[d.hour] = h; }); }
+  });
   document.addEventListener("submit", e => {
+    if (e.target.id === "searchBar") { e.preventDefault(); $("searchIn").blur(); return; }
+    const vf = e.target.closest("[data-view-add]"), mf = e.target.closest("[data-mute-add]");
+    if (vf || mf) {
+      e.preventDefault();
+      const inp = (vf || mf).querySelector("input"), words = splitWords(inp.value); if (!words.length) return;
+      inp.value = "";
+      if (vf) { setPrefs(p => { p.views.push({ id: Date.now().toString(36), words }); }); toast("Added to your feeds list"); }
+      else { setPrefs(p => { const low = p.mute.map(plain); for (const w of words) if (!low.includes(plain(w))) p.mute.push(w); }); toast("Muted " + words.join(", ")); }
+      return;
+    }
     const sf = e.target.closest("[data-sync]");
     if (sf) {
       e.preventDefault();
@@ -1024,7 +1305,7 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
     }
     const form = e.target.closest("[data-add]"); if (!form) return;
     e.preventDefault();
-    addFeed(form.querySelector("input"), form.parentElement.querySelector(".hint"), form.querySelector("button"));
+    addFeed(form.querySelector("input"), form.parentElement.querySelector("[id^=hint-]"), form.querySelector("button"));
   });
   $("refreshBtn").onclick = () => refresh(true);
   const setSide = hide => {
@@ -1047,9 +1328,23 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
   };
   $("markAll").onclick = () => {
     const now = Date.now();
-    for (const i of allItems()) if (selected === "all" || i.feedId === selected) { read[i.id] = read[i.id] || now; delete tomb[i.id]; }
+    for (const i of scopeRaw()) { read[i.id] = read[i.id] || now; delete tomb[i.id]; }
     store.set("tomb", tomb); store.set("read", read); render();
   };
+
+  // ---------- search ----------
+  let searchT = 0;
+  function setSearch(on) {
+    searching = on; query = ""; $("searchIn").value = "";
+    if (on && view) closeArticle(false);
+    render(); $("scroller").scrollTop = 0;
+    if (on) $("searchIn").focus(); else $("searchIn").blur();
+  }
+  $("searchBtn").onclick = () => setSearch(!searching);
+  $("searchX").onclick = () => setSearch(false);
+  $("searchIn").addEventListener("input", () => { clearTimeout(searchT); searchT = setTimeout(() => { query = $("searchIn").value; render(); $("scroller").scrollTop = 0; }, 150); });
+  $("searchIn").addEventListener("keydown", e => { if (e.key === "Escape") setSearch(false); });
+  document.addEventListener("keydown", e => { if (e.key === "/" && !view && !e.metaKey && !e.ctrlKey && !e.target.closest("input, select")) { e.preventDefault(); setSearch(true); } });
 
   // ---------- article view ----------
   // The list as it stood when an article was opened, so marking articles read
@@ -1082,9 +1377,14 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
     return doc.body.innerHTML.trim();
   }
   function listed() {
-    if (filter === "starred") { const st = starredItems(); return selected === "all" ? st : st.filter(i => i.feedId === selected); }
-    const scoped = selected === "all" ? allItems(true) : allItems().filter(i => i.feedId === selected);
-    return filter === "unread" ? scoped.filter(i => !read[i.id]) : scoped;
+    if (searching) return query.trim() ? found() : [];
+    if (filter === "starred") {
+      const st = starredItems(), v = viewOf(selected);
+      if (v) return st.filter(i => hasWord(plain(i.title + " \n " + i.snippet), v.words));
+      return selected === "all" || selected === "digest" ? st : st.filter(i => i.feedId === selected);
+    }
+    const list = scoped();
+    return filter === "unread" ? list.filter(i => !read[i.id]) : list;
   }
   const shownIds = () => listed().map(i => i.id);
   function fillArticle() {
@@ -1093,13 +1393,16 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
     if (!it) { card.innerHTML = `<div class="empty"><strong>Article gone</strong>It dropped out of its feed.</div>`; }
     else {
       const body = it.body ? cleanHtml(it.body, it.link || location.href) : "";
+      const mine = linkKey(it.link), dup = new Set([mine]);
+      const others = storyOf(id).filter(o => { const k = linkKey(o.link); return !dup.has(k) && dup.add(k); });
       card.innerHTML = `
         <div class="meta"><span class="src">${esc(it.source)}</span><span class="time">· ${esc(rel(it.ts))}</span></div>
         <h1>${it.link ? `<a class="art-title" href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.title)}</a>` : esc(it.title)}</h1>
         <div class="art-body" id="artBody">${full[id] && full[id].html || body || (it.snippet ? `<p>${esc(it.snippet)}</p>` : "")}</div>
         ${it.link ? `<div class="art-acts"><button class="art-open" id="artReader">${full[id] ? "Show feed text" : "Reader View"}</button><a class="art-open" href="${esc(it.link)}" target="_blank" rel="noopener">Open website</a></div>` : ""}
+        ${others.length ? `<div class="also"><h3>Same story</h3>${others.map(o => `<button data-also="${esc(o.id)}"><small>${esc(o.source)} · ${esc(rel(o.ts))}</small>${esc(o.title)}</button>`).join("")}</div>` : ""}
         ${view.idx === 0 && view.ids.length > 1 ? `<p class="art-hint">Swipe left for the next article.</p>` : ""}`;
-      if (!read[id]) { read[id] = Date.now(); delete tomb[id]; store.set("tomb", tomb); store.set("read", read); }
+      if (!read[id]) { const now = Date.now(); for (const c of [id, ...storyOf(id).map(i => i.id)]) { read[c] = now; delete tomb[c]; } store.set("tomb", tomb); store.set("read", read); }
       const rb = $("artReader"); if (rb) rb.onclick = () => toggleReader(it, body);
     }
     const on = !!it && isStarred(it);
@@ -1265,10 +1568,18 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
     if (Date.now() - lastRefresh > STALE_MS || !Object.keys(items).length || await pushedSince()) refresh(false);
   }
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshIfStale(); });
-  if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", e => { if (e.data && e.data.type === "refresh") refresh(false); });
+  if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", e => { if (!e.data || e.data.type !== "refresh") return; if (e.data.digest) openDigest(); refresh(false); });
   setInterval(() => { if (!busy) statusLine(); }, 60000);
 
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+
+  function openDigest() {
+    if (!prefs.digest.on) return;
+    if (view) closeArticle(false);
+    searching = false; query = ""; selected = "digest"; filter = "all"; $("sheetWrap").hidden = true;
+    render(); $("scroller").scrollTop = 0;
+  }
+  if (location.hash === "#digest") { history.replaceState(null, "", location.pathname + location.search); openDigest(); }
 
   render();
   if (syncToken()) syncNow();

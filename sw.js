@@ -1,5 +1,5 @@
 // Keeps the app shell available offline. Feeds are always fetched live.
-const CACHE = "reader-v25";
+const CACHE = "reader-v26";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "favicon-32.png", "readability.js"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: "reload" }))))); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== "reader-flags").map(k => caches.delete(k))))); self.clients.claim(); });
@@ -13,7 +13,7 @@ self.addEventListener("fetch", e => {
 // show the notification iOS requires with every push.
 self.addEventListener("push", e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch {}
-  const jobs = [self.registration.showNotification(d.title || "Reader", { body: d.body || "New articles", tag: "reader-new", icon: "icon-192.png" })];
+  const jobs = [self.registration.showNotification(d.title || "Reader", { body: d.body || "New articles", tag: d.digest ? "reader-digest" : "reader-new", icon: "icon-192.png", data: { digest: !!d.digest } })];
   const nav = self.navigator;
   // Tell Reader new articles came, so it refreshes when opened even if it did
   // a few minutes ago.
@@ -23,6 +23,7 @@ self.addEventListener("push", e => {
 });
 self.addEventListener("notificationclick", e => {
   e.notification.close();
+  const digest = !!(e.notification.data && e.notification.data.digest);
   e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true })
-    .then(ws => { if (!ws.length) return self.clients.openWindow("./"); ws[0].postMessage({ type: "refresh" }); return ws[0].focus(); }));
+    .then(ws => { if (!ws.length) return self.clients.openWindow(digest ? "./#digest" : "./"); ws[0].postMessage({ type: "refresh", digest }); return ws[0].focus(); }));
 });
