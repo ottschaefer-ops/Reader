@@ -88,6 +88,19 @@ def link_key(link):
         return ""
 
 
+# Sponsored posts and shopping deals: the same rules as the app.
+AD = re.compile(r"^\W*(sponsored|sponsor|advertorial|advertisement|paid post|paid content|promoted)\b", re.I)
+AD_TEXT = re.compile(r"^\W*(sponsored (post|content|article)|this (post|article|story) is sponsored|paid post|advertisement\b)", re.I)
+DEAL = re.compile(r"^\W*deals?:|\bdeals:|(\$\d[\d,.]*|\b\d+%) off\b|\bsave (up to )?(\$\d|\d+%)|\bbest\b.*\bdeals\b|\bdeals (right now|still|from|today|of the (day|week)|this week|under|you can)\b|\b(lowest|record[- ]low|all-time low) (price\b|\$\d)|\b(holiday|massive|big|steep)\b.*\bdiscounts\b|^(grab|get|snag|score)\b.*\$\d", re.I)
+CAR = re.compile(r"\b(rivian|porsche|r[123][st]?|tesla|lucid|ev|evs)\b", re.I)
+
+
+def is_hidden(it, prefs):
+    t = it["title"]
+    return bool((prefs.get("ads", True) and it.get("ad")) or (prefs.get("deals", True) and DEAL.search(t) and not CAR.search(t))
+                or has_word(plain(t), prefs.get("mute") or []))
+
+
 def plain_text(h):
     h = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", h[:20000])
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h))).strip()
@@ -124,6 +137,9 @@ def items_of(body):
         if ts and (link or title):
             out.append({"k": link_key(link) or title.lower(), "ts": ts, "title": html.unescape(re.sub(r"<[^>]+>", "", title)), "link": link,
                         "text": max((plain_text(kid(e, n)) for n in ("description", "encoded", "summary", "content")), key=len)[:1200]})
+            marks = [" ".join(c.itertext()).strip() or c.get("term") or "" for c in e if name(c) in ("creator", "author", "category")]
+            last = out[-1]
+            last["ad"] = bool(any(AD.search(m) for m in marks) or AD.search(last["title"]) or AD_TEXT.search(last["text"]) or re.search(r"/sponsored\b", link, re.I))
     return out
 
 
@@ -324,7 +340,7 @@ def main():
             print("push: skipped a feed:", str(err)[:100])
             continue
         for it in got:
-            if it["ts"] >= now + 864e5 or has_word(plain(it["title"]), prefs.get("mute") or []):
+            if it["ts"] >= now + 864e5 or is_hidden(it, prefs):
                 continue
             it["feed"], it["source"] = k, f.get("t") or k.split("/")[0]
             everything.append(it)

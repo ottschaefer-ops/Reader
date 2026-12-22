@@ -419,7 +419,7 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
     const words = (a, n) => (Array.isArray(a) ? a : []).map(w => String(w).trim().slice(0, 60)).filter(Boolean).slice(0, n);
     const q = p.quiet || {}, d = p.digest || {};
     return {
-      ts: Number(p.ts) || 0, group: p.group !== false, ai: p.ai !== false, mute: words(p.mute, 100),
+      ts: Number(p.ts) || 0, group: p.group !== false, ai: p.ai !== false, ads: p.ads !== false, deals: p.deals !== false, mute: words(p.mute, 100),
       views: (Array.isArray(p.views) ? p.views : []).filter(v => v && v.id).map(v => ({ id: String(v.id), words: words(v.words, 20) })).filter(v => v.words.length).slice(0, 20),
       alertsOff: (Array.isArray(p.alertsOff) ? p.alertsOff : []).map(String).slice(0, 200),
       quiet: { on: q.on !== false, from: hour(q.from, 22), to: hour(q.to, 7) },
@@ -454,6 +454,17 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
       return re.test(text);
     });
   }
+
+  // Sponsored posts are the ones a site labels so, in the author, a category, the
+  // headline or the first words. Shopping deals go by the headline; car makers'
+  // offers are news here. push_badge.py has the same rules.
+  const AD = /^\W*(sponsored|sponsor|advertorial|advertisement|paid post|paid content|promoted)\b/i;
+  const AD_TEXT = /^\W*(sponsored (post|content|article)|this (post|article|story) is sponsored|paid post|advertisement\b)/i;
+  const adMark = e => ["creator", "author", "category"].some(n => [...e.children].some(c => c.localName === n && AD.test((c.textContent || c.getAttribute("term") || "").trim())));
+  const DEAL = /^\W*deals?:|\bdeals:|(\$\d[\d,.]*|\b\d+%) off\b|\bsave (up to )?(\$\d|\d+%)|\bbest\b.*\bdeals\b|\bdeals (right now|still|from|today|of the (day|week)|this week|under|you can)\b|\b(lowest|record[- ]low|all-time low) (price\b|\$\d)|\b(holiday|massive|big|steep)\b.*\bdiscounts\b|^(grab|get|snag|score)\b.*\$\d/i;
+  const CAR = /\b(rivian|porsche|r[123][st]?|tesla|lucid|ev|evs)\b/i;
+  const isDeal = t => DEAL.test(t) && !CAR.test(t);
+  const hidden = i => (prefs.ads && i.ad) || (prefs.deals && isDeal(i.title)) || (prefs.mute.length && hasWord(plain(i.title), prefs.mute));
 
   // ---------- fetching ----------
   function withTimeout(ms) { const c = new AbortController(); const t = setTimeout(() => c.abort(), ms); return { signal: c.signal, done: () => clearTimeout(t) }; }
@@ -531,7 +542,7 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
         for (const l of e.children) if (l.localName === "link" && (l.getAttribute("rel") || "alternate") === "alternate") { link = l.getAttribute("href") || ""; break; }
         raw.push({ guid: kidText(e, "id"), title: kidText(e, "title"), link,
           ts: parseDate(kidText(e, "published") || kidText(e, "updated")),
-          body: kidText(e, "summary") || kidText(e, "content"), full: kidText(e, "content"), pic: picOf(e) });
+          body: kidText(e, "summary") || kidText(e, "content"), full: kidText(e, "content"), pic: picOf(e), ad: adMark(e) });
       }
     } else if (kind === "rss" || kind === "rdf") {
       const ch = kid(root, "channel");
@@ -543,7 +554,7 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
         if (!link && /^https?:/.test(guid)) link = guid;
         raw.push({ guid, title: kidText(e, "title"), link,
           ts: parseDate(kidText(e, "pubDate", "date", "published", "updated")),
-          body: kidText(e, "description", "encoded", "summary"), full: kidText(e, "encoded"), pic: picOf(e) });
+          body: kidText(e, "description", "encoded", "summary"), full: kidText(e, "encoded"), pic: picOf(e), ad: adMark(e) });
       }
     } else throw new Error("not a feed");
     return { title: textOf(title) || title, items: normalize(raw, feedUrl) };
@@ -554,7 +565,7 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
     return raw.filter(r => r.title || r.link).map((r, i) => {
       const snip = clip(textOf(r.body), 200), t = textOf(r.title) || r.title;
       return { id: hash(feedUrl + "|" + (canon(r.link) || r.guid || r.title)), title: clip(t || snip || "Untitled", 220),
-        link: /^https?:\/\//.test(r.link) ? r.link : "", ts: r.ts || (now - i * 60000), img: goodPic(r.pic) || bodyPic(r.full) || bodyPic(r.body), snippet: snip === t ? "" : snip,
+        link: /^https?:\/\//.test(r.link) ? r.link : "", ts: r.ts || (now - i * 60000), ...(r.ad || AD.test(t) || AD_TEXT.test(snip) || /\/sponsored\b/i.test(r.link || "") ? { ad: 1 } : {}), img: goodPic(r.pic) || bodyPic(r.full) || bodyPic(r.body), snippet: snip === t ? "" : snip,
         body: (() => { const b = String((r.full && r.full.length > (r.body || "").length ? r.full : r.body) || ""); return textOf(b).length > snip.length ? b.slice(0, 8000) : ""; })() };
     }).filter(it => !seen.has(it.id) && seen.add(it.id));
   }
@@ -570,7 +581,7 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
     const j = JSON.parse(txt);
     if (j.status !== "ok") throw new Error(j.message || "not a feed");
     const raw = (j.items || []).map(x => ({ guid: x.guid, title: x.title, link: x.link,
-      ts: x.pubDate ? Date.parse(x.pubDate.replace(" ", "T") + "Z") : null, body: x.description || x.content, full: x.content, pic: x.thumbnail || (x.enclosure && /^image/.test(x.enclosure.type || "") && x.enclosure.link) || "" }));
+      ts: x.pubDate ? Date.parse(x.pubDate.replace(" ", "T") + "Z") : null, body: x.description || x.content, full: x.content, pic: x.thumbnail || (x.enclosure && /^image/.test(x.enclosure.type || "") && x.enclosure.link) || "", ad: AD.test(x.author || "") || (x.categories || []).some(c => AD.test(c)) }));
     return { title: j.feed?.title || "", items: normalize(raw, url), via: "rss2json" };
   }
 
@@ -678,7 +689,7 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
         }
       }
     }
-    for (const it of fresh) { const was = byId.get(it.id); byId.set(it.id, !it.img && was && was.img ? { ...it, img: was.img } : it); }
+    for (const it of fresh) { const was = byId.get(it.id); byId.set(it.id, was && ((!it.img && was.img) || (!it.ad && was.ad)) ? { ...it, img: it.img || was.img, ...(it.ad || was.ad ? { ad: 1 } : {}) } : it); }
     // Also drop repeats of the same story saved under an older id.
     const seen = new Set(), key = i => { try { const u = new URL(i.link); return u.origin + u.pathname; } catch { return i.title; } };
     items[feedId] = [...byId.values()].sort((a, b) => b.ts - a.ts)
@@ -848,7 +859,7 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
   function allItems() {
     const names = Object.fromEntries(feeds.map(f => [f.id, f.title || f.url]));
     const out = [];
-    for (const f of feeds) for (const it of (items[f.id] || [])) if (!prefs.mute.length || !hasWord(plain(it.title), prefs.mute)) out.push({ ...it, feedId: f.id, source: names[f.id] });
+    for (const f of feeds) for (const it of (items[f.id] || [])) if (!hidden(it)) out.push({ ...it, feedId: f.id, source: names[f.id] });
     const groups = new Map();
     for (const it of out) { const k = linkKey(it.link); if (k) (groups.get(k) || groups.set(k, []).get(k)).push(it); }
     for (const g of groups.values()) if (g.length > 1) {
@@ -1127,6 +1138,8 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
         <button type="submit">Mute</button>
       </form>
       <p class="hint">Hides articles with that word in the headline.</p>
+      <label class="opt"><input type="checkbox" data-pref="ads"${prefs.ads ? " checked" : ""}><span class="name">Hide sponsored posts</span></label>
+      <label class="opt"><input type="checkbox" data-pref="deals"${prefs.deals ? " checked" : ""}><span class="name">Hide shopping deals</span></label>
       <label class="opt"><input type="checkbox" data-pref="group"${prefs.group ? " checked" : ""}><span class="name">Group duplicate stories</span></label>
       ${prefs.group ? `<label class="opt"><input type="checkbox" data-pref="ai"${prefs.ai ? " checked" : ""}><span class="name">Use AI to find more duplicates</span></label>` : ""}`);
   }
@@ -1416,7 +1429,7 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
   });
   document.addEventListener("change", e => {
     const t = e.target, d = t.dataset || {};
-    if (d.pref) setPrefs(p => { if (d.pref === "group" || d.pref === "ai") p[d.pref] = t.checked; else p[d.pref].on = t.checked; });
+    if (d.pref) setPrefs(p => { if (["group", "ai", "ads", "deals"].includes(d.pref)) p[d.pref] = t.checked; else p[d.pref].on = t.checked; });
     else if (d.alert) setPrefs(p => { p.alertsOff = p.alertsOff.filter(k => k !== d.alert); if (!t.checked) p.alertsOff.push(d.alert); });
     else if (d.hour) { t.blur(); setPrefs(p => { const h = +t.value; if (d.hour === "at") p.digest.at = h; else p.quiet[d.hour] = h; }); }
   });
