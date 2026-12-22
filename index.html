@@ -394,6 +394,7 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
   let starTomb = store.get("starTomb", {});    // itemId -> ts it was unstarred
   let feedSync = store.get("feedSync", {});    // feedKey -> { u, t, ts }: ts > 0 added, < 0 removed
   let prefs = cleanPrefs(store.get("prefs", null)); // mute words, views, alerts, quiet hours, digest
+  let aiGroups = cleanGroups(store.get("aiGroups", null)); // same stories the feed job's AI found: lists of linkKeys
   let aiDigest = cleanDigest(store.get("aiDigest", null)); // the morning summary the feed job wrote
   let query = "", searching = false;
   let syncMsg = "", syncT = null, syncing = null, syncQuiet = false, syncAgain = false;
@@ -415,7 +416,7 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
     const words = (a, n) => (Array.isArray(a) ? a : []).map(w => String(w).trim().slice(0, 60)).filter(Boolean).slice(0, n);
     const q = p.quiet || {}, d = p.digest || {};
     return {
-      ts: Number(p.ts) || 0, group: p.group !== false, mute: words(p.mute, 100),
+      ts: Number(p.ts) || 0, group: p.group !== false, ai: p.ai !== false, mute: words(p.mute, 100),
       views: (Array.isArray(p.views) ? p.views : []).filter(v => v && v.id).map(v => ({ id: String(v.id), words: words(v.words, 20) })).filter(v => v.words.length).slice(0, 20),
       alertsOff: (Array.isArray(p.alertsOff) ? p.alertsOff : []).map(String).slice(0, 200),
       quiet: { on: q.on !== false, from: hour(q.from, 22), to: hour(q.to, 7) },
@@ -423,6 +424,7 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
       tz: String(p.tz || "") || localTz(),
     };
   }
+  function cleanGroups(g) { return (g && Array.isArray(g.groups) ? g.groups : []).map(x => x && Array.isArray(x.k) ? x.k.filter(k => typeof k === "string") : []).filter(k => k.length > 1); }
   function cleanDigest(d) {
     if (!d || !Number(d.end) || !Array.isArray(d.points)) return null;
     const points = d.points.filter(p => p && p.head && p.text).slice(0, 8).map(p => ({ head: String(p.head), text: String(p.text),
@@ -799,7 +801,7 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
   // linkKey -> linkKey of the story's first article (only for grouped ones).
   function storyLeads(list) {
     if (!prefs.group) return new Map();
-    const key = [...feeds.map(f => items[f.id]), prefs];
+    const key = [...feeds.map(f => items[f.id]), prefs, aiGroups];
     if (groupMemo.key && key.length === groupMemo.key.length && key.every((k, i) => k === groupMemo.key[i])) return groupMemo.lead;
     const seen = new Set(), one = [];
     for (const it of list) { const k = linkKey(it.link); if (k && !seen.has(k)) { seen.add(k); one.push({ k, ts: it.ts, h: hostOf(it.link), w: tokens(it.title) }); } }
@@ -809,6 +811,17 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
       const g = open.find(g => it.ts - g.ts <= 36 * 36e5 && !g.hosts.has(it.h) && sameStory(g.w, it.w));
       if (g) { g.hosts.add(it.h); lead.set(it.k, g.k); lead.set(g.k, g.k); }
       else open.push({ k: it.k, ts: it.ts, w: it.w, hosts: new Set([it.h]) });
+    }
+    // The AI's finds are added on top; groups that overlap become one.
+    if (prefs.ai && aiGroups.length) {
+      const rank = new Map(one.map((o, i) => [o.k, i])), top = k => lead.get(k) || k;
+      for (const g of aiGroups) {
+        const tops = [...new Set(g.filter(k => rank.has(k)).map(top))];
+        if (tops.length < 2) continue;
+        const first = tops.reduce((a, b) => rank.get(a) < rank.get(b) ? a : b);
+        for (const [k, v] of lead) if (tops.includes(v)) lead.set(k, first);
+        for (const t of tops) lead.set(t, first);
+      }
     }
     groupMemo = { key, lead };
     return lead;
@@ -865,8 +878,8 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
     if (sel === "digest") {
       // Stories more than one site covered first, then feed by feed.
       const order = new Map(feeds.map((f, n) => [f.id, n]));
-      return grouped(raw).map(i => ({ ...i, sec: i.also.length ? "Covered by more than one site" : i.source }))
-        .sort((a, b) => !!b.also.length - !!a.also.length || (a.also.length ? 0 : order.get(a.feedId) - order.get(b.feedId)) || b.ts - a.ts);
+      return grouped(raw).map(i => ({ ...i, wide: new Set([i, ...i.also].map(a => hostOf(a.link))).size > 1 })).map(i => ({ ...i, sec: i.wide ? "Covered by more than one site" : i.source }))
+        .sort((a, b) => b.wide - a.wide || (a.wide ? 0 : order.get(a.feedId) - order.get(b.feedId)) || b.ts - a.ts);
     }
     return sel === "all" || viewOf(sel) ? grouped(raw) : raw;
   }
@@ -966,7 +979,7 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
     $("fUnread").setAttribute("aria-pressed", filter === "unread");
     $("fStar").setAttribute("aria-pressed", filter === "starred");
     $("markAll").hidden = filter === "starred" || !whole.some(i => !read[i.id]);
-    const many = digest ? shown.filter(i => i.also && i.also.length).length : 0, rows = [];
+    const many = digest ? shown.filter(i => i.wide).length : 0, rows = [];
     // Days divide a list in time order; the digest is divided by site instead.
     const days = !digest && !searching && filter !== "starred";
     let sec = days ? dayName(Date.now()) : "";
@@ -1111,7 +1124,8 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
         <button type="submit">Mute</button>
       </form>
       <p class="hint">Hides articles with that word in the headline.</p>
-      <label class="opt"><input type="checkbox" data-pref="group"${prefs.group ? " checked" : ""}><span class="name">Group duplicate stories</span></label>`);
+      <label class="opt"><input type="checkbox" data-pref="group"${prefs.group ? " checked" : ""}><span class="name">Group duplicate stories</span></label>
+      ${prefs.group ? `<label class="opt"><input type="checkbox" data-pref="ai"${prefs.ai ? " checked" : ""}><span class="name">Use AI to find more duplicates</span></label>` : ""}`);
   }
   function hourName(h) { return (h % 12 || 12) + (h < 12 ? " AM" : " PM"); }
   function hours(name, at) { return `<select data-hour="${name}" aria-label="${{ from: "Quiet from", to: "Quiet until", at: "Digest time" }[name]}">${Array.from({ length: 24 }, (_, h) => `<option value="${h}"${h === at ? " selected" : ""}>${hourName(h)}</option>`).join("")}</select>`; }
@@ -1181,7 +1195,7 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
   // ---------- sync read articles across devices ----------
   // Read marks live in a secret gist on Scott's GitHub. The token is pasted into
   // Reader on each device and kept only in that device's storage.
-  const SYNC_FILE = "reader-sync.json", KEY_FILE = "reader-push-key.json", PREFS_FILE = "reader-prefs.json", DIGEST_FILE = "reader-digest.json", KEEP_MS = 45 * 864e5;
+  const SYNC_FILE = "reader-sync.json", KEY_FILE = "reader-push-key.json", PREFS_FILE = "reader-prefs.json", DIGEST_FILE = "reader-digest.json", GROUPS_FILE = "reader-groups.json", KEEP_MS = 45 * 864e5;
   function syncToken() { return store.get("syncToken", ""); }
   function syncSoon(ms = 2500) {
     if (syncQuiet || !syncToken()) return;
@@ -1213,6 +1227,8 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
     const g = await gh("/gists/" + id), f = g.files && g.files[SYNC_FILE];
     let pf = null; try { pf = g.files[PREFS_FILE] && JSON.parse(g.files[PREFS_FILE].content); } catch {}
     try { const d = g.files[DIGEST_FILE] && cleanDigest(JSON.parse(g.files[DIGEST_FILE].content)); if (d && (!aiDigest || d.end > aiDigest.end)) { aiDigest = d; store.set("aiDigest", d); renderSoon(); } } catch {}
+    try { const c = g.files[GROUPS_FILE] && cleanGroups(JSON.parse(g.files[GROUPS_FILE].content));
+      if (c && JSON.stringify(c) !== JSON.stringify(aiGroups)) { aiGroups = c; store.set("aiGroups", { groups: c.map(k => ({ k })) }); renderSoon(); } } catch {}
     if (!f) return { prefs: pf };
     let text = f.content;
     if (f.truncated) text = await (await fetch(f.raw_url, { cache: "no-store" })).text();
@@ -1397,7 +1413,7 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
   });
   document.addEventListener("change", e => {
     const t = e.target, d = t.dataset || {};
-    if (d.pref) setPrefs(p => { if (d.pref === "group") p.group = t.checked; else p[d.pref].on = t.checked; });
+    if (d.pref) setPrefs(p => { if (d.pref === "group" || d.pref === "ai") p[d.pref] = t.checked; else p[d.pref].on = t.checked; });
     else if (d.alert) setPrefs(p => { p.alertsOff = p.alertsOff.filter(k => k !== d.alert); if (!t.checked) p.alertsOff.push(d.alert); });
     else if (d.hour) { t.blur(); setPrefs(p => { const h = +t.value; if (d.hour === "at") p.digest.at = h; else p.quiet[d.hour] = h; }); }
   });

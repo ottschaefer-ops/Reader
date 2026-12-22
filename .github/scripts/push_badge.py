@@ -11,7 +11,9 @@ reader-prefs.json holds the choices made in the app: muted words, feeds that
 don't alert, quiet hours (new articles wait until they end) and the morning
 digest, one notification a day with the night's top headlines. With an
 ANTHROPIC_API_KEY secret, Claude writes its summary (ai_digest.py), which the
-app reads from reader-digest.json.
+app reads from reader-digest.json. Once an hour in the daytime, when there are
+new articles, it also looks for the same story under different headlines
+(reader-groups.json), on top of the headline rules below.
 The push key pair is made by Reader and kept in the gist (reader-push-key.json).
 Nothing is sent without GIST_TOKEN, a repo secret.
 """
@@ -21,11 +23,11 @@ from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(__file__))
-from ai_digest import summarize  # noqa: E402
+from ai_digest import find_groups, summarize  # noqa: E402
 from fetch_feeds import fetch, key  # noqa: E402
 
 SYNC_FILE, KEY_FILE, STATE_FILE = "reader-sync.json", "reader-push-key.json", "reader-push-state.json"
-PREFS_FILE, DIGEST_FILE = "reader-prefs.json", "reader-digest.json"
+PREFS_FILE, DIGEST_FILE, GROUPS_FILE = "reader-prefs.json", "reader-digest.json", "reader-groups.json"
 DIGEST_MS, HOUR = 12 * 3600_000, 3600_000
 SUBJECT = "https://ottschaefer-ops.github.io/Reader/"
 
@@ -157,8 +159,9 @@ def same_story(a, b):
     return len(c) >= 3 and len(c - GENERIC) >= 2 and len(c) / min(len(a), len(b)) >= 0.5
 
 
-def story_leads(items):
-    """{article key: key of its story's first article}"""
+def story_leads(items, extra=()):
+    """{article key: key of its story's first article}. extra: lists of keys
+    Claude found to be one story; groups that overlap become one."""
     groups, lead, done = [], {}, set()
     for it in sorted(items, key=lambda i: (i["ts"], i["k"])):
         if it["k"] in done:
@@ -173,7 +176,45 @@ def story_leads(items):
         else:
             groups.append({"k": it["k"], "ts": it["ts"], "w": w, "hosts": {host}})
             lead[it["k"]] = it["k"]
+    first = {}
+    for it in items:
+        first[it["k"]] = min(first.get(it["k"], (it["ts"], it["k"])), (it["ts"], it["k"]))
+    for g in extra:
+        tops = {lead[k] for k in g if k in lead}
+        if len(tops) > 1:
+            top = min(tops, key=lambda k: first[k])
+            for k, v in lead.items():
+                if v in tops:
+                    lead[k] = top
     return lead
+
+
+def local_time(now, prefs):
+    try:
+        return datetime.fromtimestamp(now / 1000, ZoneInfo(prefs.get("tz") or "UTC"))
+    except Exception:
+        return datetime.fromtimestamp(now / 1000, timezone.utc)
+
+
+def ai_groups(old, everything, prefs, now):
+    """reader-groups.json after this round, or None when it stays as it is.
+    t: last check, done: articles already checked, groups: [{t, k: keys}]."""
+    if not prefs.get("group", bool(prefs)) or not prefs.get("ai", True):
+        return None
+    if now - (old.get("t") or 0) < 55 * 60_000 or not 6 <= local_time(now, prefs).hour < 22:
+        return None
+    recent, done = {}, set(old.get("done") or [])
+    for i in sorted(everything, key=lambda i: -i["ts"]):
+        if now - 36 * HOUR < i["ts"] <= now + HOUR:
+            recent.setdefault(i["k"], i)
+    arts = [{**i, "new": app_hash(i["k"]) not in done} for i in list(recent.values())[:250]]
+    if not any(a["new"] for a in arts):
+        return None
+    found = find_groups(arts)
+    if found is None:
+        return {**old, "t": now} if os.environ.get("ANTHROPIC_API_KEY", "").strip() else None
+    keep = [g for g in old.get("groups") or [] if now - g["t"] < 10 * 24 * HOUR]
+    return {"t": now, "done": [app_hash(a["k"]) for a in arts], "groups": keep + [{"t": now, "k": [arts[i]["k"] for i in g]} for g in found]}
 
 
 def app_hash(s):
@@ -194,22 +235,19 @@ def is_quiet(q, hour):
     return bool(q.get("on")) and (a <= hour < b if a < b else a != b and (hour >= a or hour < b))
 
 
-def plan(new, unread, everything, marks, prefs, state, seen_t, now):
+def plan(new, unread, everything, marks, prefs, state, seen_t, now, extra=()):
     """What to send now: (payload or None, state to keep, the digest's stories)."""
     base = state.get("n", 0) if state.get("t") == seen_t else 0
     off = set(prefs.get("alertsOff") or [])
     alert = [i for i in new if i["feed"] not in off]
-    try:
-        local = datetime.fromtimestamp(now / 1000, ZoneInfo(prefs.get("tz") or "UTC"))
-    except Exception:
-        local = datetime.fromtimestamp(now / 1000, timezone.utc)
+    local = local_time(now, prefs)
     today, count = local.strftime("%Y-%m-%d"), unread + len(new)
     keep = {**state, "t": seen_t, "n": max(base, len(alert))}
     d = prefs.get("digest") or {}
     at = d.get("at", 7)
     if d.get("on") and at <= local.hour < at + 3 and state.get("digest") != today:
         end = int(local.replace(hour=at, minute=0, second=0, microsecond=0).timestamp() * 1000)
-        lead, groups = story_leads(everything), {}
+        lead, groups = story_leads(everything, extra), {}
         for i in everything:
             if end - DIGEST_MS < i["ts"] <= end:
                 groups.setdefault(lead[i["k"]], []).append(i)
@@ -218,7 +256,7 @@ def plan(new, unread, everything, marks, prefs, state, seen_t, now):
         keep["digest"] = today
         if left:
             # Stories several sites ran first, then one per feed, then the newest.
-            wide = lambda g: len({i["k"] for i in g})
+            wide = lambda g: len({i["k"].split("/")[0] for i in g})
             left.sort(key=lambda g: (-wide(g), -g[0]["ts"]))
             used, top, rest = set(), [], []
             for g in left:
@@ -295,7 +333,16 @@ def main():
             else:
                 fresh.setdefault(it["k"], it)
     # A story counts once, and not at all if a site already seen ran it.
-    lead = story_leads(everything) if prefs.get("group", bool(prefs)) else {}
+    try:
+        groups = json.loads(file_text(files.get(GROUPS_FILE), token) or "{}")
+    except Exception:
+        groups = {}
+    fresh_groups = ai_groups(groups, everything, prefs, now)
+    if fresh_groups:
+        groups = fresh_groups
+        gh("/gists/" + gid, token, {"files": {GROUPS_FILE: {"content": json.dumps(groups)}}})
+    extra = [g["k"] for g in groups.get("groups") or []] if prefs.get("group", bool(prefs)) and prefs.get("ai", True) else []
+    lead = story_leads(everything, extra) if prefs.get("group", bool(prefs)) else {}
     told = {lead.get(k, k) for k in known}
     new = []
     for it in sorted((it for k, it in fresh.items() if k not in known), key=lambda i: i["ts"]):
@@ -304,7 +351,7 @@ def main():
             told.add(g)
             new.append(it)
     new.reverse()
-    payload, keep, stories = plan(new, int(seen.get("n") or 0), everything, data.get("marks") or {}, prefs, state, seen.get("t"), now)
+    payload, keep, stories = plan(new, int(seen.get("n") or 0), everything, data.get("marks") or {}, prefs, state, seen.get("t"), now, extra)
     print("push: %d new since last open, %d at last push, %d devices, %s" % (
         len(new), state.get("n", 0) if state.get("t") == seen.get("t") else 0, len(subs),
         "digest" if payload and payload.get("digest") else "alert" if payload else "nothing to send"))
