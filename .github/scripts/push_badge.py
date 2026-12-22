@@ -9,7 +9,9 @@ new; when there are more new ones than at the last push, each device gets the
 count (unread then + new since) and a notification, sent by webpush.mjs.
 reader-prefs.json holds the choices made in the app: muted words, feeds that
 don't alert, quiet hours (new articles wait until they end) and the morning
-digest, one notification a day with the night's top headlines.
+digest, one notification a day with the night's top headlines. With an
+ANTHROPIC_API_KEY secret, Claude writes its summary (ai_digest.py), which the
+app reads from reader-digest.json.
 The push key pair is made by Reader and kept in the gist (reader-push-key.json).
 Nothing is sent without GIST_TOKEN, a repo secret.
 """
@@ -19,10 +21,11 @@ from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(__file__))
+from ai_digest import summarize  # noqa: E402
 from fetch_feeds import fetch, key  # noqa: E402
 
 SYNC_FILE, KEY_FILE, STATE_FILE = "reader-sync.json", "reader-push-key.json", "reader-push-state.json"
-PREFS_FILE = "reader-prefs.json"
+PREFS_FILE, DIGEST_FILE = "reader-prefs.json", "reader-digest.json"
 DIGEST_MS, HOUR = 12 * 3600_000, 3600_000
 SUBJECT = "https://ottschaefer-ops.github.io/Reader/"
 
@@ -83,6 +86,11 @@ def link_key(link):
         return ""
 
 
+def plain_text(h):
+    h = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", h[:20000])
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h))).strip()
+
+
 def items_of(body):
     root = ET.fromstring(body)
     name = lambda e: e.tag.rsplit("}", 1)[-1].lower()
@@ -112,7 +120,8 @@ def items_of(body):
             continue
         title = kid(e, "title")
         if ts and (link or title):
-            out.append({"k": link_key(link) or title.lower(), "ts": ts, "title": html.unescape(re.sub(r"<[^>]+>", "", title))})
+            out.append({"k": link_key(link) or title.lower(), "ts": ts, "title": html.unescape(re.sub(r"<[^>]+>", "", title)), "link": link,
+                        "text": max((plain_text(kid(e, n)) for n in ("description", "encoded", "summary", "content")), key=len)[:1200]})
     return out
 
 
@@ -186,7 +195,7 @@ def is_quiet(q, hour):
 
 
 def plan(new, unread, everything, marks, prefs, state, seen_t, now):
-    """What to send now: (payload or None, state to keep)."""
+    """What to send now: (payload or None, state to keep, the digest's stories)."""
     base = state.get("n", 0) if state.get("t") == seen_t else 0
     off = set(prefs.get("alertsOff") or [])
     alert = [i for i in new if i["feed"] not in off]
@@ -218,11 +227,11 @@ def plan(new, unread, everything, marks, prefs, state, seen_t, now):
             top += rest
             body = "\n".join("• " + g[0]["title"][:90] for g in top[:3])
             n = len(left)
-            return {"badge": count, "title": "Morning digest: %d %s" % (n, "story" if n == 1 else "stories"), "body": body, "digest": True}, keep
+            return {"badge": count, "title": "Morning digest: %d %s" % (n, "story" if n == 1 else "stories"), "body": body, "digest": True, "end": end}, keep, top
     if len(alert) <= base or is_quiet(prefs.get("quiet") or {}, local.hour):
-        return None, {**keep, "n": base}
+        return None, {**keep, "n": base}, []
     title = "1 new article" if len(alert) == 1 else "%d new articles" % len(alert)
-    return {"badge": count, "title": title, "body": alert[0]["title"][:180]}, keep
+    return {"badge": count, "title": title, "body": alert[0]["title"][:180]}, keep, []
 
 
 def main():
@@ -249,8 +258,8 @@ def main():
             if isinstance(v, dict) and v.get("ts", 0) > 0 and isinstance(v.get("s"), dict) and v["s"].get("endpoint")]
     seen = data.get("seen") or {}
     at = seen.get("at") or {}
-    if not subs or not at or not vapid:
-        print("push: %d devices, nothing seen yet" % len(subs))
+    if not at:
+        print("push: nothing seen yet")
         return
 
     try:
@@ -279,7 +288,7 @@ def main():
         for it in got:
             if it["ts"] >= now + 864e5 or has_word(plain(it["title"]), prefs.get("mute") or []):
                 continue
-            it["feed"] = k
+            it["feed"], it["source"] = k, f.get("t") or k.split("/")[0]
             everything.append(it)
             if it["ts"] <= at[k]:
                 known.add(it["k"])
@@ -295,16 +304,25 @@ def main():
             told.add(g)
             new.append(it)
     new.reverse()
-    payload, keep = plan(new, int(seen.get("n") or 0), everything, data.get("marks") or {}, prefs, state, seen.get("t"), now)
+    payload, keep, stories = plan(new, int(seen.get("n") or 0), everything, data.get("marks") or {}, prefs, state, seen.get("t"), now)
     print("push: %d new since last open, %d at last push, %d devices, %s" % (
         len(new), state.get("n", 0) if state.get("t") == seen.get("t") else 0, len(subs),
         "digest" if payload and payload.get("digest") else "alert" if payload else "nothing to send"))
-    if payload:
+    send = bool(subs and vapid)
+    save = {}
+    if payload and payload.get("digest"):
+        end, points = payload.pop("end"), summarize(stories)
+        if points:
+            payload["body"] = "\n".join("• " + p["head"] for p in points[:4])
+            save[DIGEST_FILE] = {"content": json.dumps({"end": end, "points": points})}
+    if (payload and (send or payload.get("digest"))) or keep.get("digest") != state.get("digest"):
+        save[STATE_FILE] = {"content": json.dumps(keep)}
+        gh("/gists/" + gid, token, {"files": save})
+    if payload and send:
         job = json.dumps({"subs": subs, "payload": json.dumps(payload), "subject": SUBJECT})
+        env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "GIST_TOKEN", "GH_TOKEN")}
         subprocess.run(["node", os.path.join(os.path.dirname(__file__), "webpush.mjs")], input=job.encode(), check=False,
-                       env={**os.environ, "VAPID_PRIVATE_KEY": vapid})
-    if payload or keep.get("digest") != state.get("digest"):
-        gh("/gists/" + gid, token, {"files": {STATE_FILE: {"content": json.dumps(keep)}}})
+                       env={**env, "VAPID_PRIVATE_KEY": vapid})
 
 
 if __name__ == "__main__":

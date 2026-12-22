@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [feeds.txt, .github/scripts/fetch_feeds.py, .github/scripts/push_badge.py, .github/scripts/webpush.mjs, .github/workflows/feeds.yml]
+    paths: [feeds.txt, .github/scripts/fetch_feeds.py, .github/scripts/push_badge.py, .github/scripts/ai_digest.py, .github/scripts/webpush.mjs, .github/workflows/feeds.yml]
 
 permissions:
   contents: write
@@ -30,6 +30,7 @@ jobs:
       - name: Fetch feeds every 20 minutes
         env:
           GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           ME: ${{ github.run_number }}

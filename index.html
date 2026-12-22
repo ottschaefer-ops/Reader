@@ -158,6 +158,14 @@ button { cursor: pointer; }
 .also h3 { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
 .also button { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line); background: none; padding: 10px 0; color: var(--accent); }
 .also small { display: block; color: var(--muted); font-size: 12px; }
+.ai { padding: 16px max(16px, var(--sar)) 14px max(16px, var(--sal)); border-bottom: 1px solid var(--line); }
+:root.cover .ai { padding-right: calc(16px + var(--col)); }
+.ai > div { padding: 12px 0; }
+.ai > div + div { border-top: 1px solid var(--line); }
+.ai h2 { margin: 0; font: 700 17px/1.3 var(--f-title); letter-spacing: -0.01em; }
+.ai p { margin: 3px 0 0; font-size: 15.5px; line-height: 1.45; }
+.ai a { display: inline-block; margin-right: 14px; padding: 7px 0 3px; color: var(--accent); font-size: 13.5px; font-weight: 600; text-decoration: none; }
+.ai .hint { margin: 4px 0 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 4px 10px; }
 .chip { border: 0; border-radius: 9px; background: var(--accent-soft); color: var(--fg); padding: 6px 10px; font-size: 13px; }
 .chip span { color: var(--muted); margin-left: 6px; }
@@ -386,6 +394,7 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
   let starTomb = store.get("starTomb", {});    // itemId -> ts it was unstarred
   let feedSync = store.get("feedSync", {});    // feedKey -> { u, t, ts }: ts > 0 added, < 0 removed
   let prefs = cleanPrefs(store.get("prefs", null)); // mute words, views, alerts, quiet hours, digest
+  let aiDigest = cleanDigest(store.get("aiDigest", null)); // the morning summary the feed job wrote
   let query = "", searching = false;
   let syncMsg = "", syncT = null, syncing = null, syncQuiet = false, syncAgain = false;
   let lastRefresh = store.get("lastRefresh", 0);
@@ -413,6 +422,12 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
       digest: { on: d.on !== false, at: hour(d.at, 7) },
       tz: String(p.tz || "") || localTz(),
     };
+  }
+  function cleanDigest(d) {
+    if (!d || !Number(d.end) || !Array.isArray(d.points)) return null;
+    const points = d.points.filter(p => p && p.head && p.text).slice(0, 8).map(p => ({ head: String(p.head), text: String(p.text),
+      links: (Array.isArray(p.links) ? p.links : []).filter(l => l && /^https?:\/\//.test(l.link)).slice(0, 4).map(l => ({ link: String(l.link), source: String(l.source || "Article") })) }));
+    return points.length ? { end: Number(d.end), points } : null;
   }
   function localTz() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch { return "UTC"; } }
   function setPrefs(change) {
@@ -974,6 +989,13 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
         </div>
       </li>`]);
     });
+    const ai = digest && aiDigest && new Date(aiDigest.end).toDateString() === new Date(digestEnd()).toDateString() ? aiDigest : null;
+    if (ai) {
+      const here = new Map(allItems().map(i => [linkKey(i.link), i.id]));
+      rows.splice(shown.length ? 1 : 0, 0, ["ai", `<li class="ai">${ai.points.map(p => `<div><h2>${esc(p.head)}</h2><p>${esc(p.text)}</p>${p.links.map(l => {
+        const id = here.get(linkKey(l.link));
+        return `<a href="${esc(l.link)}" target="_blank" rel="noopener"${id ? ` data-open="${esc(id)}"` : ""}>${esc(l.source)}</a>`; }).join("")}</div>`).join("")}<p class="hint">Written by AI from these articles. Open a story to check the details.</p></li>`]);
+    }
     drawList(rows);
     const empty = $("empty");
     if (!feeds.length) { empty.innerHTML = "<strong>No feeds yet</strong>Add a feed's web address to start reading."; empty.hidden = false; }
@@ -984,6 +1006,7 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
         : filter === "unread" && whole.length ? "<strong>All caught up</strong>Nothing unread here." : (busy ? "<strong>Loading articles…</strong>" : "<strong>No articles yet</strong>Pull down or tap refresh.");
       empty.hidden = false;
     } else empty.hidden = true;
+    if (ai) empty.hidden = true;
     renderFeeds($("side"), "s");
     if (!$("sheetWrap").hidden) renderFeeds($("sheet"), "m");
     if (!busy) statusLine();
@@ -1158,7 +1181,7 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
   // ---------- sync read articles across devices ----------
   // Read marks live in a secret gist on Scott's GitHub. The token is pasted into
   // Reader on each device and kept only in that device's storage.
-  const SYNC_FILE = "reader-sync.json", KEY_FILE = "reader-push-key.json", PREFS_FILE = "reader-prefs.json", KEEP_MS = 45 * 864e5;
+  const SYNC_FILE = "reader-sync.json", KEY_FILE = "reader-push-key.json", PREFS_FILE = "reader-prefs.json", DIGEST_FILE = "reader-digest.json", KEEP_MS = 45 * 864e5;
   function syncToken() { return store.get("syncToken", ""); }
   function syncSoon(ms = 2500) {
     if (syncQuiet || !syncToken()) return;
@@ -1189,6 +1212,7 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
   async function readGist(id) {
     const g = await gh("/gists/" + id), f = g.files && g.files[SYNC_FILE];
     let pf = null; try { pf = g.files[PREFS_FILE] && JSON.parse(g.files[PREFS_FILE].content); } catch {}
+    try { const d = g.files[DIGEST_FILE] && cleanDigest(JSON.parse(g.files[DIGEST_FILE].content)); if (d && (!aiDigest || d.end > aiDigest.end)) { aiDigest = d; store.set("aiDigest", d); renderSoon(); } } catch {}
     if (!f) return { prefs: pf };
     let text = f.content;
     if (f.truncated) text = await (await fetch(f.raw_url, { cache: "no-store" })).text();
@@ -1548,7 +1572,8 @@ button.art-open { width: 100%; border: 0; font: inherit; cursor: pointer; }
     if (view && view.ids[view.idx] === id && $("artReader")) { $("artReader").disabled = false; $("artReader").textContent = full[id] ? "Show feed text" : "Reader View"; }
   }
   function openArticle(id) {
-    const ids = shownIds(); const idx = Math.max(0, ids.indexOf(id));
+    let ids = shownIds(), idx = ids.indexOf(id);
+    if (idx < 0) { ids = [id]; idx = 0; } // from the summary, and not a row of its own
     view = { ids, idx }; document.documentElement.classList.add("reading");
     $("art").hidden = false; fillArticle();
     // A history entry, so Safari's back swipe (or the Back button) closes the article.
