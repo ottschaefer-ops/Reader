@@ -11,3 +11,8 @@ https://appleinsider.com/rss/news/ https://appleinsider.com/rss/news | AppleInsi
 https://www.motor1.com/rss/make/porsche/ | Porsche - Automotive News and Trends
 https://newsroom.porsche.com/rss/EN/index.rss page=https://newsroom.porsche.com/en.html | Porsche Newsroom
 https://www.rivianwave.com/rss https://rivianwave.com/ | Rivian Wave
+https://insideevs.com/rss/make/rivian/ | InsideEVs - Rivian
+https://electrek.co/guides/rivian/feed/ | Electrek - Rivian
+https://all3dp.com/feed/newsfeed | All3DP
+https://www.oneusefulthing.org/feed https://www.oneusefulthing.org/ | One Useful Thing
+https://github.com/homebridge/homebridge/releases.atom | Homebridge updates
