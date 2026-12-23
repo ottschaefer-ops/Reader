@@ -143,13 +143,22 @@ button { cursor: pointer; }
 .page > .head { color: inherit; text-decoration: none; display: block; }
 .page-web { position: fixed; left: 50%; bottom: calc(var(--sab) + 18px); transform: translateX(-50%); z-index: 30; margin: 0; padding: 10px 14px; background: var(--fg); color: var(--bg); font-size: 13.5px; white-space: nowrap; }
 .page-web a { color: inherit; }
-/* On an iPad on its side the script turns the pages (see "one touch"); the browser
-   only scrolls down. */
+/* On an iPad the script turns the pages (see "one touch"); the browser only scrolls down. */
 :root.onetouch .pages { overflow-x: hidden; } :root.onetouch .page { touch-action: pan-y pinch-zoom; }
+/* The next story's edge fades out under an arrow, so it reads as "there's more"
+   and not as part of this story. */
+.strip { position: relative; } .paged > .strip { height: 100%; }
+.edge { display: none; position: absolute; inset: 0 0 0 auto; width: 9%; z-index: 2; pointer-events: none; place-items: center; color: var(--fg);
+  background: linear-gradient(to right, color-mix(in srgb, var(--bg) 45%, transparent), var(--bg) 82%); }
+.edge svg { width: 20px; height: 20px; }
+.strip.more > .edge { display: grid; }
+:root.cover .edge { width: var(--col); }
+@container pane (min-width: 420px) { .edge svg { width: 18px; height: 18px; box-sizing: content-box; padding: 7px 6px 7px 8px; border: 1px solid var(--line); border-radius: 50%; background: var(--bg); } }
+@media (min-width: 720px) and (min-height: 540px) { @container pane (min-width: 640px) { .edge { width: 11%; } .edge svg { width: 22px; height: 22px; padding: 11px 10px 11px 12px; } } }
 /* A tall iPad: two rows of pages, each with its own feed, swiped separately. */
 .row-head { display: none; }
 .rows { display: flex; flex-direction: column; }
-.rows > .pages { flex: 1 1 0; min-height: 0; height: auto; width: 100%; }
+.rows > .strip { flex: 1 1 0; min-height: 0; height: auto; width: 100%; }
 .rows > .row-head { flex: none; display: flex; align-items: center; padding: 8px max(12px, var(--sar)) 6px var(--pl); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .row-pick { position: relative; display: flex; align-items: center; gap: 6px; min-width: 0; margin-right: auto; }
 .row-pick h2 { margin: 0; font: var(--w) calc(30px * var(--ts))/1.25 var(--f-title); letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -388,14 +397,13 @@ button { cursor: pointer; }
     </div>
     <div class="scroller" id="scroller">
       <div class="pull" id="pull">Pull to refresh</div>
-      <ul class="list" id="list"></ul>
+      <div class="strip"><ul class="list" id="list"></ul><div class="empty" id="empty" hidden></div><div class="edge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg></div></div>
       <div class="row-head" id="rowHead">
         <div class="row-pick"><h2 id="rowName"></h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg><select id="rowSel" aria-label="Feed for the second row"></select></div>
         <span class="page-pos" id="pagePos2"></span>
         <a class="icon-btn" id="askBtn2" href="claude://claude.ai/new" aria-label="Ask Claude about this story" title="Ask Claude about this story"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v11h-8.5L7 20.5v-4H4z"/><path d="M8.5 9.5h7M8.5 12.7h4.5"/></svg></a>
       </div>
-      <ul class="list" id="list2" hidden></ul>
-      <div class="empty" id="empty" hidden></div>
+      <div class="strip" hidden><ul class="list" id="list2"></ul><div class="edge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg></div></div>
     </div>
     <section class="art" id="art" hidden aria-label="Article">
       <div class="art-bar">
@@ -1084,7 +1092,7 @@ button { cursor: pointer; }
   // ---------- pages ----------
   // A strip of pages, swiped sideways. A tall iPad shows two of them: the picked
   // feed, and a second one with a pick of its own.
-  const strips = [["list", "pagePos", "askBtn"], ["list2", "pagePos2", "askBtn2"]].map(([a, b, c]) => ({ host: $(a), pos: $(b), ask: $(c), id: null, no: 0, items: new Map(), near: 0 }));
+  const strips = [["list", "pagePos", "askBtn"], ["list2", "pagePos2", "askBtn2"]].map(([a, b, c]) => ({ host: $(a), box: $(a).parentElement, pos: $(b), ask: $(c), id: null, no: 0, items: new Map(), near: 0 }));
   const [S1, S2] = strips;
   let row2 = store.get("row2", ""), lastStrip = S1;
   const tall = matchMedia("(orientation: portrait) and (min-width: 720px) and (min-height: 900px)");
@@ -1099,7 +1107,7 @@ button { cursor: pointer; }
   function pagePos(s) {
     const n = s.host.children.length, on = paged() && n && (s === S1 || rowsOn());
     s.pos.textContent = on ? (s.no + 1) + " of " + n : "";
-    s.ask.hidden = !on;
+    s.ask.hidden = !on; s.box.classList.toggle("more", !!on && s.no < n - 1);
     if (!on) return;
     nearPages(s);
     // Load the pictures just ahead, so a page has its own by the time it's turned to.
@@ -1138,8 +1146,10 @@ button { cursor: pointer; }
     const all = [...s.host.children]; if (!all.length) { s.no = 0; s.id = null; return; }
     let n = s.id && (s.no || force) ? all.findIndex(e => e.dataset.id === s.id) : s.no;
     if (n < 0) n = Math.min(s.no, all.length - 1);
-    if (n !== pageAt(s) && !(s.busy && s.busy())) toPage(s, n);
+    const busy = s.busy && s.busy();
+    if (n !== pageAt(s) && !busy) toPage(s, n);
     s.no = n; s.id = all[n].dataset.id;
+    if (!busy) { s.w = s.host.clientWidth; if (s.square) s.square(); }
   }
   function firstPage() { held.clear(); for (const s of strips) { s.no = 0; s.id = null; s.host.scrollLeft = 0; } $("scroller").scrollTop = 0; }
   function pageRow(i, keys) {
@@ -1156,7 +1166,7 @@ button { cursor: pointer; }
   // The second row, on a tall iPad.
   function drawRow2(keys) {
     const on = rowsOn(), host = S2.host, sel = rowPick();
-    $("scroller").classList.toggle("rows", on); host.hidden = !on; host.classList.toggle("pages", on);
+    $("scroller").classList.toggle("rows", on); S2.box.hidden = !on; host.classList.toggle("pages", on);
     if (!on) { host.textContent = ""; S2.no = 0; S2.id = null; pagePos(S2); return; }
     const shown = listed(sel); S2.items = new Map(shown.map(i => [i.id, i]));
     if (filter === "unread") for (const i of shown) held.add(i.id);
@@ -1166,7 +1176,7 @@ button { cursor: pointer; }
     if ($("rowSel").html !== html) { $("rowSel").innerHTML = html; $("rowSel").html = html; }
     if (!shown.length) host.innerHTML = `<li class="row-none">${filter === "starred" ? "Nothing starred here." : "All caught up."}</li>`;
     else { for (const e of host.querySelectorAll(".row-none")) e.remove(); drawList(shown.map(i => pageRow(i, keys)), host); keepPage(S2); }
-    if (shown.length) pagePos(S2); else { S2.pos.textContent = ""; S2.ask.hidden = true; }
+    if (shown.length) pagePos(S2); else { S2.pos.textContent = ""; S2.ask.hidden = true; S2.box.classList.remove("more"); }
   }
 
   function render() {
@@ -1690,7 +1700,9 @@ button { cursor: pointer; }
       // Down a page: read far enough, it counts as read.
       const p = e.target; if (p !== s.host) { if (p.dataset && p.dataset.id === s.id && (p.scrollTop > p.clientHeight * 0.4 || (p.scrollTop > 40 && p.scrollTop + p.clientHeight > p.scrollHeight - 20))) pass(s.id); return; }
       if (raf || !paged()) return;
-      raf = requestAnimationFrame(() => { raf = 0; if (!paged()) return; const n = pageAt(s), el = s.host.children[n]; if (el && el.dataset.id && n !== s.no) { if (n === s.no + 1) pass(s.id); s.no = n; s.id = el.dataset.id; lastStrip = s; $("pageWeb").hidden = true; pagePos(s); } });
+      // Pages that just changed width (turned, or the sidebar opened) sit off their
+      // places for a moment: that's not a page being turned.
+      raf = requestAnimationFrame(() => { raf = 0; if (!paged() || (s.w && s.host.clientWidth !== s.w)) return; const n = pageAt(s), el = s.host.children[n]; if (el && el.dataset.id && n !== s.no) { if (n === s.no + 1) pass(s.id); s.no = n; s.id = el.dataset.id; lastStrip = s; $("pageWeb").hidden = true; pagePos(s); } });
     }, { capture: true, passive: true });
     s.host.addEventListener("pointerdown", () => { lastStrip = s; }, { passive: true });
     // A tap on the next page showing at the edge turns to it.
@@ -1702,22 +1714,29 @@ button { cursor: pointer; }
     s.ask.onclick = () => { const it = itemIn(s, s.id), e = s.host.children[s.no]; if (it && e) askClaude(it, e.querySelector(".text"), s.ask); };
   }
   $("rowSel").onchange = () => { row2 = $("rowSel").value; store.set("row2", row2); S2.no = 0; S2.id = null; S2.host.scrollLeft = 0; $("rowSel").blur(); render(); };
-  addEventListener("resize", () => { if (paged()) for (const s of strips) if (s.id) keepPage(s, true); });
+  const refit = s => { if (paged() && s.id && s.host.clientWidth && s.host.clientWidth !== s.w) { if (s.stop) s.stop(); keepPage(s, true); pagePos(s); } };
+  addEventListener("resize", () => { for (const s of strips) refit(s); });
+  if ("ResizeObserver" in window) for (const s of strips) new ResizeObserver(() => refit(s)).observe(s.host);
   // One touch: with the browser turning wide pages, a touch while the strip was
   // still settling went to the strip, so the story under it didn't scroll until
-  // the next touch; and a thumb's arc could count as sideways. On an iPad on its
-  // side the pages are turned here instead, and scrolling down is all that's left
-  // to the browser. A turn has to be clearly sideways.
+  // the next touch; and a thumb's arc could count as sideways. On an iPad the
+  // pages are turned here instead, and scrolling down is all that's left to the
+  // browser. A turn has to be clearly sideways.
   const oneTouch = { matches: false };
   let fingers = 0;
   {
     const side = matchMedia("(orientation: landscape) and (min-width: 900px) and (min-height: 600px)"), coarse = matchMedia("(pointer: coarse)");
-    const set = () => { oneTouch.matches = side.matches && coarse.matches && !/iPhone|iPod/.test(navigator.userAgent); document.documentElement.classList.toggle("onetouch", oneTouch.matches); };
-    for (const m of [side, coarse]) m.addEventListener("change", set);
+    const phone = /iPhone|iPod/.test(navigator.userAgent), root = document.documentElement;
+    const set = () => { oneTouch.matches = (side.matches || tall.matches) && coarse.matches && !phone; root.classList.toggle("onetouch", oneTouch.matches); };
+    for (const m of [side, tall, coarse]) m.addEventListener("change", set);
     set();
-    for (const t of ["touchstart", "touchend", "touchcancel"]) document.addEventListener(t, e => { fingers = e.touches.length; }, { passive: true, capture: true });
-    const s = S1, host = s.host;
-    let id = null, el = null, x0 = 0, y0 = 0, left0 = 0, from = 0, mode = "", moved = false, slide = 0, glide = 0, top0 = 0, trail = [];
+    for (const t of ["touchstart", "touchend", "touchcancel"]) document.addEventListener(t, e => { fingers = e.touches.length; if (!fingers) tidy(450); }, { passive: true, capture: true });
+    // Turning the iPad, or anything else that leaves a page between two places: put it right.
+    const tidy = ms => setTimeout(() => { if (paged() && oneTouch.matches && !fingers) for (const s of strips) if (s.host.firstChild && !s.busy()) s.square(); }, ms);
+    addEventListener("resize", () => { for (const ms of [60, 350, 900]) tidy(ms); });
+    addEventListener("pageshow", () => tidy(60)); document.addEventListener("visibilitychange", () => { if (!document.hidden) tidy(60); });
+    for (const s of strips) { const host = s.host;
+    let id = null, el = null, sx = 0, sy = 0, x0 = 0, y0 = 0, left0 = 0, from = 0, mode = "", moved = false, slide = 0, glide = 0, top0 = 0, trail = [];
     const wide = () => host.firstChild ? host.firstChild.offsetWidth : 1;
     const spot = n => { const e = host.children[n]; return e ? e.offsetLeft - host.firstChild.offsetLeft : 0; };
     // Slide to a page. Touching meanwhile scrolls that page; it doesn't stop the slide.
@@ -1733,14 +1752,20 @@ button { cursor: pointer; }
     };
     // While the script drags, the browser is told so; otherwise it can swallow the next tap.
     const mine = e => { if (e.cancelable) e.preventDefault(); };
-    s.slideTo = settle; s.busy = () => !!slide || mode === "x"; // a redraw leaves these alone
+    s.slideTo = settle; s.busy = () => !!slide || (id !== null && mode === "x"); // a redraw leaves these alone
+    s.stop = () => { cancelAnimationFrame(slide); cancelAnimationFrame(glide); slide = 0; id = null; mode = ""; host.style.scrollSnapType = ""; };
+    s.square = () => {
+      if (!oneTouch.matches || !paged()) return;
+      const n = Math.max(0, [...host.children].findIndex(e => e.dataset.id === s.id)), at = spot(n);
+      if (Math.abs(host.scrollLeft - at) > 1) { host.style.scrollSnapType = "none"; host.scrollLeft = at; host.style.scrollSnapType = ""; }
+    };
     const speed = k => { const b = trail[trail.length - 1], a = trail.find(p => b.t - p.t < 90); return b.t > a.t ? (b[k] - a[k]) / (b.t - a.t) : 0; };
     host.addEventListener("pointerdown", e => {
       cancelAnimationFrame(glide); moved = false; id = null;
       if (!paged() || !oneTouch.matches || !e.isPrimary || e.pointerType === "mouse") return;
       if (!slide) from = pageAt(s);
       el = slide ? host.children[from] : e.target.closest(".page"); if (!el) return;
-      id = e.pointerId; x0 = e.clientX; y0 = e.clientY; mode = ""; trail = [{ x: x0, y: y0, t: e.timeStamp }];
+      id = e.pointerId; sx = x0 = e.clientX; sy = y0 = e.clientY; mode = ""; trail = [{ x: x0, y: y0, t: e.timeStamp }];
     });
     host.addEventListener("pointermove", e => {
       if (e.pointerId !== id) return;
@@ -1765,13 +1790,17 @@ button { cursor: pointer; }
       if (e.pointerId !== id) return;
       id = null; const page = el, up = e.type === "pointerup";
       host.removeEventListener("touchmove", mine);
+      // Go by the finger from where it landed, not by the strip, which may still
+      // have been sliding. A fast flick can reach here with hardly a point between.
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      const last = trail[trail.length - 1], held = e.timeStamp - last.t > 250; // stopped before letting go: no flick
+      if (up) { if (last.x !== e.clientX || last.y !== e.clientY) trail.push({ x: e.clientX, y: e.clientY, t: e.timeStamp }); if (!mode && Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(dy) * 1.8) { mode = "x"; moved = true; } }
       if (mode === "x") {
-        // Go by the finger, not the strip, which may still have been sliding.
-        const v = speed("x"), dx = e.clientX - x0, go = up && Math.abs(dx) > Math.abs(e.clientY - y0) * 1.1 && v * dx > -0.1 * Math.abs(dx) && (Math.abs(dx) > Math.min(180, wide() * 0.25) || Math.abs(v) > 0.3);
+        const v = held ? 0 : speed("x"), go = up && Math.abs(dx) > Math.abs(dy) * 1.1 && v * dx > -0.1 * Math.abs(dx) && (Math.abs(dx) > Math.min(180, wide() * 0.25) || Math.abs(v) > 0.3);
         settle(Math.max(0, Math.min(host.children.length - 1, from - (go ? Math.sign(dx) : 0))));
       } else if (mode === "y" && up) {
         // Carry on a little, as a scroll does.
-        let v = -speed("y"), t0 = performance.now();
+        let v = held ? 0 : -speed("y"), t0 = performance.now();
         const run = t => { const dt = Math.min(40, Math.max(0, t - t0)); t0 = t; page.scrollTop += v * dt; v *= Math.pow(0.9975, dt); if (Math.abs(v) > 0.03) glide = requestAnimationFrame(run); };
         if (Math.abs(v) > 0.1 && !reduceMotion()) glide = requestAnimationFrame(run);
       }
@@ -1781,6 +1810,7 @@ button { cursor: pointer; }
     // A drag isn't a tap.
     host.addEventListener("click", e => { if (moved) { e.preventDefault(); e.stopImmediatePropagation(); moved = false; } }, true);
     host.addEventListener("dragstart", e => { if (oneTouch.matches) e.preventDefault(); });
+    }
   }
   // Left and right turn pages, up, down and Space scroll one, Return opens its website.
   document.addEventListener("keydown", e => {
