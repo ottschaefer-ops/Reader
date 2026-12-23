@@ -64,10 +64,8 @@ button { cursor: pointer; }
 :root.cover .art-bar { padding-right: calc(8px + var(--col)); }
 :root.cover .sheet { padding-right: calc(16px + var(--col)); }
 /* Buttons under a story stay clear of the column; a photo may run into it. */
-:root.cover .item.alt.pic { grid-template-columns: 43fr 57fr; }
-:root.cover .item.alt.pic .thumb { grid-column: 2; }
-:root.cover .item.alt.pic .blurb { grid-column: 1; padding: 24px 16px 0 var(--pl); }
-:root.cover .item:not(.pic) .blurb, :root.cover .item.small .foot { padding-right: var(--col); }
+:root.cover .list:not(.pages) .foot { padding-right: var(--col); }
+:root.cover .pages > .item { flex-basis: calc(100% - var(--col)); }
 
 .app { display: flex; height: 100%; }
 
@@ -81,11 +79,12 @@ button { cursor: pointer; }
 .main { flex: 1; min-width: 0; display: flex; flex-direction: column; height: 100%; }
 
 .bar {
-  display: flex; align-items: center; gap: 8px;
+  display: flex; align-items: center; gap: 0;
   padding: calc(var(--sat) + 10px) max(12px, var(--sar)) 8px var(--pl);
   background: var(--bg);
 }
-.bar-title { flex: 1; min-width: 0; }
+.bar-title { flex: 1; min-width: 0; margin-right: 4px; }
+.bar h1.long { font-size: 22px; line-height: 1.6; }
 .bar h1 { margin: 0; padding-bottom: 3px; font: 400 clamp(27px, 7.6vw, 36px)/1.2 var(--f-title); letter-spacing: -0.025em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .icon-btn {
   width: 40px; height: 40px; border: 0; background: transparent;
@@ -108,31 +107,47 @@ button { cursor: pointer; }
 .link-btn { border: 0; background: none; color: var(--accent); font-size: 14px; padding: 6px 2px; }
 .status { display: block; min-height: 17px; margin-top: 1px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-.scroller { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; position: relative; }
+.scroller { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; position: relative; container: pane / inline-size; }
 .pull { height: 0; overflow: hidden; display: grid; place-items: center; color: var(--muted); font-size: 13px; transition: height 0.2s; }
 
 .list { list-style: none; margin: 0 auto; padding: 0 0 calc(var(--sab) + 24px); max-width: 780px; }
-/* A story: a big title, its picture off to one side, and a small block of text
-   set apart from both. Sides swap from one story to the next. */
-.item { display: grid; grid-template-columns: 43fr 57fr; padding: 34px 0 30px; border-bottom: 1px solid var(--line); }
 .item a { color: inherit; text-decoration: none; min-width: 0; display: block; }
-.item > .meta { grid-column: 1 / -1; padding: 0 var(--pr) 0 var(--pl); }
-.item > .head { grid-column: 1 / -1; padding: 10px var(--pr) 0 var(--pl); }
-.item h2 { margin: 0; font: 400 31px/1.08 var(--f-title); letter-spacing: -0.022em; text-wrap: balance; overflow-wrap: break-word; }
-.item h2.short { font-size: 40px; line-height: 1.02; letter-spacing: -0.03em; }
-.item h2.long { font-size: 27px; line-height: 1.12; }
-.thumb { grid-column: 2; grid-row: 3; margin-top: 24px; aspect-ratio: 1; overflow: hidden; background: var(--accent-soft); }
+.item h2 { margin: 0; font: 400 34px/1.06 var(--f-title); letter-spacing: -0.024em; text-wrap: balance; overflow-wrap: break-word; }
+.thumb { overflow: hidden; background: var(--accent-soft); }
 .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.blurb { grid-column: 1; grid-row: 3; align-self: end; padding: 24px 16px 0 var(--pl); }
-.item.alt { grid-template-columns: 57fr 43fr; }
-.item.alt .thumb { grid-column: 1; }
-.item.alt .blurb { grid-column: 2; padding: 24px var(--pr) 0 16px; }
-.item:not(.pic) .blurb, .item.alt:not(.pic) .blurb { grid-column: 1 / -1; padding: 18px var(--pr) 0 34%; }
-.item p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; cursor: pointer;
-  display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.item p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; cursor: pointer;
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* Pages: one story to a page, swiped sideways, with the next one showing at the
+   edge. A big title, its picture off to one side, a small block of text apart. */
+.scroller.paged { overflow: hidden; }
+.pages { display: flex; height: 100%; max-width: none; padding: 0; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.pages::-webkit-scrollbar { display: none; }
+.pages:empty { display: none; }
+.pages::after { content: ""; flex: 0 0 9%; }
+.pages > .item { flex: 0 0 91%; min-width: 0; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; border-right: 1px solid var(--line);
+  display: flex; flex-direction: column; padding: 24px 0 max(16px, var(--sab)); }
+.pages .item > .meta { padding: 0 20px 0 var(--pl); }
+.pages .item > .head { padding: 10px 20px 0 var(--pl); }
+.pages .item h2 { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; padding-bottom: 4px; }
+.pages .item h2.short { font-size: 46px; line-height: 1.02; letter-spacing: -0.03em; }
+.pages .item h2.long { font-size: 30px; line-height: 1.1; }
+.pages .thumb { align-self: flex-end; width: 80%; flex: 1 1 0; min-height: 0; margin-top: 22px; }
+.pages .blurb { flex: none; padding: 20px 20px 0 20%; }
+.pages .item:not(.pic) .blurb { margin-top: auto; }
+
+/* The list: compact rows, for skimming. The digest and search always use it. */
+.small { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 16px 0 6px; border-bottom: 1px solid var(--line); }
+.small > .head { grid-column: 1 / -1; padding: 0 var(--pr) 0 var(--pl); }
+.small.pic > .head { grid-column: 1; padding-right: 16px; }
+.small > .thumb { grid-column: 2; grid-row: 1; width: 80px; height: 80px; margin-right: var(--pr); }
+.small > .meta { grid-column: 1; grid-row: 2; align-self: center; padding: 0 8px 0 var(--pl); }
+.small h2 { font-weight: 500; font-size: 20px; line-height: 1.18; letter-spacing: -0.012em; }
+.small .blurb { grid-column: 2; grid-row: 2; justify-self: end; padding: 0 calc(var(--pr) - 10px) 0 0; }
 .item.read h2 { color: var(--read); }
 .item.read .thumb img { opacity: 0.6; }
-.foot { display: flex; align-items: center; margin: 8px 0 -10px -10px; }
+.foot { display: flex; align-items: center; }
+.pages .foot { margin: 8px 0 -4px -10px; }
 .meta { font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 8px; min-width: 0; }
 .meta .src { color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .meta .time { flex: none; font-variant-numeric: tabular-nums; }
@@ -142,16 +157,22 @@ button { cursor: pointer; }
 .toggle svg { width: 20px; height: 20px; }
 .item.read .toggle { color: var(--accent); }
 /* The digest's headlines and search results stay compact. */
+/* Wide but short (the Duo's outer screen, a phone on its side): side by side. */
 @media (min-width: 480px) and (max-height: 539px) {
-  .item, .item.alt, :root.cover .item.alt.pic { grid-template-columns: 58fr 42fr; }
-  .item.alt .thumb { grid-column: 2; } .item.alt .blurb { grid-column: 1; padding: 24px 16px 0 var(--pl); }
+  .pages > .item { display: grid; grid-template-columns: 58fr 42fr; grid-template-rows: auto auto 1fr; padding-top: 18px; }
+  .pages .item:not(.pic) > .head { grid-column: 1 / -1; }
+  .pages .item h2 { font-size: 24px; line-height: 1.1; -webkit-line-clamp: 4; } .pages .item h2.long { font-size: 20px; line-height: 1.14; -webkit-line-clamp: 5; } .pages .item h2.short { font-size: 32px; }
+  .pages .thumb { grid-column: 2; grid-row: 1 / 4; width: auto; height: 100%; margin: 0; align-self: stretch; }
+  .pages .blurb { align-self: end; padding: 10px 20px 0 var(--pl); }
+  .pages .item p { font-size: 13px; -webkit-line-clamp: 2; }
 }
-.item.small, .item.small.alt { grid-template-columns: minmax(0, 1fr) auto; padding: 16px 0 6px; }
-.item.small > .meta { grid-column: 1; grid-row: 2; align-self: center; padding-right: 8px; }
-.item.small > .head { padding-top: 0; }
-.item.small h2 { font-weight: 500; font-size: 19px; line-height: 1.2; letter-spacing: -0.012em; }
-.item.small .blurb { grid-column: 2; grid-row: 2; padding: 0 calc(var(--pr) - 10px) 0 0; }
-.item.small .foot { margin: 0; }
+/* A small phone. */
+@media (max-width: 479px) and (max-height: 640px) {
+  .pages .item h2, .pages .item h2.long { font-size: 25px; line-height: 1.1; -webkit-line-clamp: 5; } .pages .item h2.short { font-size: 34px; }
+  .pages .item p { font-size: 13px; -webkit-line-clamp: 2; }
+  .pages > .item { padding-top: 14px; } .pages .thumb { margin-top: 12px; } .pages .blurb { padding-top: 10px; }
+}
+.page-pos { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 8px; white-space: nowrap; }
 .star { border: 0; background: none; color: var(--muted); display: inline-grid; }
 .star svg { width: 20px; height: 20px; fill: none; }
 .star[aria-pressed="true"], .foot .star[aria-pressed="true"] { color: var(--star); }
@@ -282,25 +303,31 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
 .art-hint { margin-top: 14px; text-align: center; font-size: 12px; color: var(--muted); }
 .art-edge { position: absolute; top: 50%; transform: translateY(-50%); font-size: 13px; color: var(--muted); pointer-events: none; opacity: 0; transition: opacity 0.15s; }
 
-#sideBtn { display: none; margin-left: -8px; }
+#sideBtn { display: none; margin: 0 8px 0 -8px; }
 @media (min-width: 720px) and (min-height: 540px) {
   .side { display: flex; }
   #sideBtn { display: inline-grid; }
   :root.noside .side { display: none; }
   #feedsBtn { display: none; }
   .sheet-wrap { display: none !important; }
-  .list { border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+  .list:not(.pages) { border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
   .art-card { max-width: 860px; padding-top: 40px; } .art-card h1 { font-size: 56px; } .art-card h1.short { font-size: 76px; }
   .art-hero { width: 62%; margin: 0 0 40px auto; }
   .art-body, .art-acts, .art-ask, .also { margin-left: 24%; }
-  .list { max-width: 980px; }
-  .item:not(.small), .item.alt:not(.small) { grid-template-columns: 58fr 42fr; grid-template-rows: auto auto 1fr; padding: 52px 40px 48px 0; }
-  .item:not(.small) > .meta, .item:not(.small) > .head { grid-column: 1; padding-left: 40px; padding-right: 32px; }
-  .item:not(.small):not(.pic) > .head { grid-column: 1 / -1; }
-  .item:not(.small) h2 { font-size: 40px; } .item:not(.small) h2.short { font-size: 56px; } .item:not(.small) h2.long { font-size: 35px; }
-  .item:not(.small) .thumb { grid-column: 2; grid-row: 1 / 4; margin: 0; align-self: start; }
-  .item.pic:not(.small) .blurb { grid-column: 1; grid-row: 3; padding: 34px 32px 0 42%; }
-  .item:not(.small) p { font-size: 14px; }
+  .small h2 { font-size: 23px; } .small > .thumb { width: 104px; }
+  /* Pages go by the pane's own width, since the sidebar takes its share. */
+  .pages .item h2 { font-size: clamp(34px, 9cqw, 52px); -webkit-line-clamp: 8; } .pages .item h2.short { font-size: clamp(44px, 12cqw, 70px); } .pages .item h2.long { font-size: clamp(30px, 7.4cqw, 44px); }
+  .pages > .item { padding: 32px 0 28px; }
+  .pages .item p { -webkit-line-clamp: 5; }
+  @container pane (min-width: 640px) {
+    .pages > .item { flex-basis: 89%; display: grid; grid-template-columns: 52fr 48fr; grid-template-rows: auto auto 1fr; padding: 48px 0 44px; }
+    .pages .item > .meta, .pages .item > .head { padding-left: 40px; padding-right: 32px; }
+    .pages .item:not(.pic) > .head { grid-column: 1 / -1; }
+    .pages .item h2 { font-size: clamp(32px, 5.4cqw, 58px); } .pages .item h2.short { font-size: clamp(42px, 7.4cqw, 78px); } .pages .item h2.long { font-size: clamp(28px, 4.3cqw, 46px); }
+    .pages .thumb { grid-column: 2; grid-row: 1 / 4; width: auto; height: 100%; margin: 0; align-self: stretch; }
+    .pages .blurb { align-self: end; padding: 28px 34px 0 38%; }
+    .pages .item p { font-size: 14.5px; }
+  }
 }
 @media (min-width: 1000px) and (min-height: 540px) { .side { width: 330px; } }
 @media (prefers-reduced-motion: reduce) { .spin svg, .sheet-wrap:not([hidden]) .sheet { animation: none; } .pull, .art-card { transition: none !important; } }
@@ -318,6 +345,7 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
       <button class="icon-btn" id="searchBtn" aria-label="Search" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
       </button>
+      <button class="icon-btn" id="layoutBtn"></button>
       <button class="icon-btn" id="refreshBtn" aria-label="Refresh">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
       </button>
@@ -337,6 +365,7 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
         <button id="fStar" class="seg-star" aria-pressed="false" aria-label="Starred"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
       </div>
       <span class="spacer"></span>
+      <span class="page-pos" id="pagePos"></span>
       <button class="link-btn" id="markAll">Mark all read</button>
     </div>
     <div class="scroller" id="scroller">
@@ -426,6 +455,14 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
   let query = "", searching = false;
   let syncMsg = "", syncT = null, syncing = null, syncQuiet = false, syncAgain = false;
   let lastRefresh = store.get("lastRefresh", 0);
+  // How this device shows stories: "pages" swiped sideways, or a "list" to skim.
+  // Pages start on what's unread.
+  if (!store.get("layout", "")) { store.set("layout", "pages"); store.set("filter", "unread"); }
+  let layout = store.get("layout", "pages") === "list" ? "list" : "pages";
+  // Stories shown since the feed, filter or layout was picked: under Unread they
+  // keep their page after being read, so nothing moves while swiping back.
+  const held = new Set();
+  let pageId = null, pageNo = 0; // the story on screen, and its place
   let filter = store.get("filter", "all");
   let selected = "all";                        // feed id or "all"
   let busy = false;
@@ -722,6 +759,7 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
 
   async function refresh(manual) {
     if (busy) return;
+    if (!view) held.clear();
     busy = true; indexPromise = null; $("refreshBtn").classList.add("spin"); setStatus("Updating…");
     adoptServerFeeds(await serverIndex());
     if (!feeds.length) { busy = false; $("refreshBtn").classList.remove("spin"); render(); return; }
@@ -994,7 +1032,7 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
       if (!n || n.html !== html) {
         const t = document.createElement("template"); t.innerHTML = html.trim();
         const m = t.content.firstChild, was = n && n.querySelector(".thumb img"), img = m.querySelector(".thumb img");
-        if (was && img && was.closest(".top") === null && !m.classList.contains("top")) img.replaceWith(was);
+        if (was && img && n.classList.contains("small") === m.classList.contains("small")) img.replaceWith(was);
         m.dataset.key = k; m.html = html;
         if (n) { if (at === n) at = m; n.replaceWith(m); }
         n = m;
@@ -1003,12 +1041,36 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
     }
   }
 
+  // ---------- pages ----------
+  const pageAt = () => { const p = $("list"), w = p.firstChild ? p.firstChild.offsetWidth : 0; return w ? Math.min(p.children.length - 1, Math.max(0, Math.round(p.scrollLeft / w))) : 0; };
+  function pagePos() {
+    const n = $("list").children.length;
+    $("pagePos").textContent = paged() && n ? (pageNo + 1) + " of " + n : "";
+    // Load the pictures just ahead, so a page has its own by the time it's turned to.
+    if (paged()) for (let k = pageNo - 1; k <= pageNo + 3; k++) { const i = $("list").children[k] && $("list").children[k].querySelector(".thumb img"); if (i && i.loading === "lazy") i.loading = "eager"; }
+  }
+  function toPage(n, smooth) {
+    const p = $("list"), el = p.children[Math.max(0, Math.min(p.children.length - 1, n))]; if (!el) return;
+    p.scrollTo({ left: el.offsetLeft - p.firstChild.offsetLeft, behavior: smooth && !reduceMotion() ? "smooth" : "auto" });
+  }
+  // After a redraw, stay on the same story wherever it is now. On the first page,
+  // or when that story is gone, the place stays instead.
+  function keepPage(force) {
+    const all = [...$("list").children]; if (!all.length) { pageNo = 0; pageId = null; return; }
+    let n = pageId && (pageNo || force) ? all.findIndex(e => e.dataset.id === pageId) : pageNo;
+    if (n < 0) n = Math.min(pageNo, all.length - 1);
+    if (n !== pageAt()) toPage(n);
+    pageNo = n; pageId = all[n].dataset.id;
+  }
+  function firstPage() { held.clear(); pageNo = 0; pageId = null; $("list").scrollLeft = 0; $("scroller").scrollTop = 0; }
+
   function render() {
     const shown = listed();
     const whole = filter === "starred" ? shown : scoped(), view1 = viewOf(selected), digest = selected === "digest" && filter !== "starred" && !searching;
     const keys = starredKeys();
     const f = feeds.find(x => x.id === selected);
     $("heading").textContent = f ? f.title : view1 ? view1.words.join(", ") : selected === "digest" ? "Morning digest" : "All articles";
+    $("heading").classList.toggle("long", $("heading").textContent.length > 14 && innerWidth < 720);
     $("tools").hidden = searching; $("searchBar").hidden = !searching;
     $("searchBtn").setAttribute("aria-expanded", searching);
     $("searchNote").hidden = !searching;
@@ -1017,20 +1079,29 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
     $("fUnread").setAttribute("aria-pressed", filter === "unread");
     $("fStar").setAttribute("aria-pressed", filter === "starred");
     $("markAll").hidden = filter === "starred" || !whole.some(i => !read[i.id]);
+    const pages = paged(), LIST_ICON = "M4 5h5v5H4zM4 14h5v5H4zM13 6.5h7M13 15.5h7", PAGE_ICON = "M4 4h11v16H4zM19 6v12";
+    $("list").classList.toggle("pages", pages); $("scroller").classList.toggle("paged", pages);
+    $("layoutBtn").hidden = searching || digest;
+    if ($("layoutBtn").dataset.to !== (layout === "pages" ? "list" : "pages")) {
+      const to = $("layoutBtn").dataset.to = layout === "pages" ? "list" : "pages", name = to === "list" ? "Show as a list" : "Show as pages";
+      $("layoutBtn").setAttribute("aria-label", name); $("layoutBtn").title = name;
+      $("layoutBtn").innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="${to === "list" ? LIST_ICON : PAGE_ICON}"/></svg>`;
+    }
+    if (pages && filter === "unread") for (const i of shown) held.add(i.id);
     const many = digest ? shown.filter(i => i.wide).length : 0, rows = [];
     // Days divide a list in time order; the digest is divided by site instead.
-    const days = !digest && !searching && filter !== "starred";
+    const days = !digest && !searching && !pages && filter !== "starred";
     let sec = days ? dayName(Date.now()) : "";
     if (digest && shown.length) rows.push(["lead", `<li class="sec lead">${shown.length} ${shown.length === 1 ? "story" : "stories"} overnight${many ? `, ${many} covered by more than one site` : ""}</li>`]);
-    shown.forEach((i, n) => {
+    shown.forEach(i => {
       const s = digest ? i.sec : days ? dayName(i.ts) : "";
       if (s !== sec) { sec = s; rows.push(["sec:" + s, `<li class="sec">${esc(s)}</li>`]); }
-      const isRead = !!read[i.id], star = isStarred(i, keys), small = digest || searching, pic = !small && i.img && !badPics.has(i.id);
+      const isRead = !!read[i.id], star = isStarred(i, keys), small = !pages, pic = !digest && i.img && !badPics.has(i.id);
       const src = [i.source, ...(i.also || []).map(a => a.source)].filter((x, n, a) => a.indexOf(x) === n).join(" + "), len = i.title.length;
-      rows.push([i.id, `<li class="item${isRead ? " read" : ""}${pic ? " pic" : ""}${small ? " small" : n % 2 ? " alt" : ""}" data-id="${esc(i.id)}">
+      rows.push([i.id, `<li class="item${isRead ? " read" : ""}${pic ? " pic" : ""}${small ? " small" : ""}" data-id="${esc(i.id)}">
         <div class="meta"><span class="dot" role="img" aria-label="Unread"></span><span class="src">${esc(src)}</span><span class="time">${esc(rel(i.ts))}</span></div>
         <a class="head" href="${esc(i.link || "#")}" target="_blank" rel="noopener" data-open="${esc(i.id)}"><h2${len < 42 ? ' class="short"' : len > 78 ? ' class="long"' : ""}>${esc(i.title)}</h2></a>
-        ${pic ? `<a class="thumb" href="${esc(i.link || "#")}" data-open="${esc(i.id)}" tabindex="-1" aria-hidden="true">${picHtml(i.img, 900)}</a>` : ""}
+        ${pic ? `<a class="thumb" href="${esc(i.link || "#")}" data-open="${esc(i.id)}" tabindex="-1" aria-hidden="true">${picHtml(i.img, pages ? 1200 : 450)}</a>` : ""}
         <div class="blurb">
           ${i.snippet && !small ? `<p data-open="${esc(i.id)}">${esc(i.snippet)}</p>` : ""}
           <div class="foot">
@@ -1048,6 +1119,8 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
         return `<a href="${esc(l.link)}" target="_blank" rel="noopener"${id ? ` data-open="${esc(id)}"` : ""}>${esc(l.source)}</a>`; }).join("")}</div>`).join("")}<p class="hint">Written by AI from these articles. Open a story to check the details.</p></li>`]);
     }
     drawList(rows);
+    if (pages) keepPage(); else pageNo = 0;
+    pagePos();
     const empty = $("empty");
     if (!feeds.length) { empty.innerHTML = "<strong>No feeds yet</strong>Add a feed's web address to start reading."; empty.hidden = false; }
     else if (!shown.length) {
@@ -1429,7 +1502,7 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
     const sb = e.target.closest("[data-star]");
     if (sb) { setStar(sb.dataset.star, sb.getAttribute("aria-pressed") !== "true"); render(); return; }
     const pick = e.target.closest("[data-pick]");
-    if (pick) { if (view) closeArticle(false); selected = pick.dataset.pick; pendingRemove = null; $("sheetWrap").hidden = true; render(); $("scroller").scrollTop = 0; return; }
+    if (pick) { if (view) closeArticle(false); selected = pick.dataset.pick; pendingRemove = null; $("sheetWrap").hidden = true; firstPage(); render(); return; }
     if (e.target.closest("[data-edit]")) { editing = !editing; pendingRemove = null; render(); return; }
     const also = e.target.closest("[data-also]");
     if (also && view) { view.ids[view.idx] = also.dataset.also; fillArticle(); return; }
@@ -1489,9 +1562,45 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
   setSide(!!store.get("sideHidden", false));
   $("sideBtn").onclick = () => { const hide = !document.documentElement.classList.contains("noside"); store.set("sideHidden", hide); setSide(hide); };
   $("feedsBtn").onclick = () => { $("sheetWrap").hidden = false; renderFeeds($("sheet"), "m"); };
-  $("fAll").onclick = () => { filter = "all"; store.set("filter", filter); render(); };
-  $("fUnread").onclick = () => { filter = "unread"; store.set("filter", filter); render(); };
-  $("fStar").onclick = () => { filter = "starred"; store.set("filter", filter); render(); $("scroller").scrollTop = 0; };
+  $("fAll").onclick = () => { filter = "all"; store.set("filter", filter); firstPage(); render(); };
+  $("fUnread").onclick = () => { filter = "unread"; store.set("filter", filter); firstPage(); render(); };
+  $("fStar").onclick = () => { filter = "starred"; store.set("filter", filter); firstPage(); render(); };
+  $("layoutBtn").onclick = () => {
+    // The story on screen stays on screen.
+    const box = $("scroller").getBoundingClientRect(); let was = paged() ? pageId : ([...$("list").querySelectorAll(".item")].find(e => e.getBoundingClientRect().bottom > box.top + 40) || { dataset: {} }).dataset.id;
+    const order = [...$("list").children].map(e => e.dataset.id).filter(Boolean), rest = order.slice(order.indexOf(was));
+    layout = layout === "pages" ? "list" : "pages"; store.set("layout", layout); firstPage(); render();
+    // One that's been read may be gone from the list: the next one along, then.
+    const now = new Set([...$("list").children].map(e => e.dataset.id)); was = rest.find(id => now.has(id));
+    if (!was) return;
+    if (paged()) { pageId = was; keepPage(true); pagePos(); }
+    else { const el = [...$("list").children].find(e => e.dataset.id === was); if (el && el !== $("list").querySelector(".item")) $("scroller").scrollTop = el.offsetTop; }
+  };
+  let pageRaf = 0;
+  $("list").addEventListener("scroll", () => {
+    if (pageRaf || !paged()) return;
+    pageRaf = requestAnimationFrame(() => { pageRaf = 0; if (!paged()) return; const n = pageAt(), el = $("list").children[n]; if (el && n !== pageNo) { pageNo = n; pageId = el.dataset.id; pagePos(); } });
+  }, { passive: true });
+  addEventListener("resize", () => { if (paged()) keepPage(true); });
+  // A tap on the next page showing at the edge turns to it.
+  $("list").addEventListener("click", e => {
+    const it = paged() && e.target.closest(".item"); if (!it) return;
+    const n = [...$("list").children].indexOf(it);
+    if (n !== pageAt()) { e.preventDefault(); e.stopPropagation(); toPage(n, true); }
+  }, true);
+  // Arrow keys turn pages and Return opens one; a mouse wheel turns them too.
+  document.addEventListener("keydown", e => {
+    if (!paged() || view || e.metaKey || e.ctrlKey || e.altKey || !$("sheetWrap").hidden || e.target.closest("input, select, summary")) return;
+    const step = { ArrowRight: 1, j: 1, ArrowLeft: -1, k: -1 }[e.key];
+    if (step) { e.preventDefault(); toPage(pageAt() + step, true); }
+    else if (e.key === "Enter" && !e.target.closest("button, a") && pageId) { e.preventDefault(); e.stopImmediatePropagation(); openArticle(pageId); }
+  });
+  let wheelAt = 0;
+  $("list").addEventListener("wheel", e => {
+    if (!paged() || Math.abs(e.deltaY) < 12 || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+    e.preventDefault(); const now = Date.now(); if (now - wheelAt < 450) return;
+    wheelAt = now; toPage(pageAt() + (e.deltaY > 0 ? 1 : -1), true);
+  }, { passive: false });
   $("artStar").onclick = () => {
     if (!view) return;
     const id = view.ids[view.idx];
@@ -1502,7 +1611,7 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
   $("markAll").onclick = () => {
     const now = Date.now();
     for (const i of scopeRaw()) { read[i.id] = read[i.id] || now; delete tomb[i.id]; }
-    store.set("tomb", tomb); store.set("read", read); render();
+    store.set("tomb", tomb); store.set("read", read); firstPage(); render();
   };
 
   // ---------- search ----------
@@ -1510,7 +1619,7 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
   function setSearch(on) {
     searching = on; query = ""; $("searchIn").value = "";
     if (on && view) closeArticle(false);
-    render(); $("scroller").scrollTop = 0;
+    firstPage(); render();
     if (on) $("searchIn").focus(); else $("searchIn").blur();
   }
   $("searchBtn").onclick = () => setSearch(!searching);
@@ -1557,8 +1666,9 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
       return selected === "all" || selected === "digest" ? st : st.filter(i => i.feedId === selected);
     }
     const list = scoped();
-    return filter === "unread" ? list.filter(i => !read[i.id]) : list;
+    return filter === "unread" ? list.filter(i => !read[i.id] || (paged() && held.has(i.id))) : list;
   }
+  const paged = () => layout === "pages" && !searching && !(selected === "digest" && filter !== "starred");
   const shownIds = () => listed().map(i => i.id);
   function fillArticle() {
     const id = view.ids[view.idx], it = allItems().find(i => i.id === id) || (stars[id] && stars[id].it && { body: "", ...stars[id].it, id });
@@ -1671,7 +1781,9 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
   }
   function closeArticle(fromPop) {
     if (!view) return;
+    const last = view.ids[view.idx];
     view = null; document.documentElement.classList.remove("reading"); $("art").hidden = true; render();
+    if (paged() && last !== pageId) { pageId = last; keepPage(true); pagePos(); }
     if (!fromPop && history.state && history.state.art) history.back();
   }
   const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1753,10 +1865,11 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
 
   // pull to refresh
   const sc = $("scroller"), pull = $("pull");
-  let startY = null, dist = 0;
-  sc.addEventListener("touchstart", e => { startY = sc.scrollTop <= 0 ? e.touches[0].clientY : null; dist = 0; }, { passive: true });
+  let startX = 0, startY = null, dist = 0;
+  sc.addEventListener("touchstart", e => { startY = sc.scrollTop <= 0 ? e.touches[0].clientY : null; startX = e.touches[0].clientX; dist = 0; }, { passive: true });
   sc.addEventListener("touchmove", e => {
     if (startY == null) return;
+    if (!dist && Math.abs(e.touches[0].clientX - startX) > Math.abs(e.touches[0].clientY - startY)) { startY = null; return; }
     dist = Math.max(0, e.touches[0].clientY - startY);
     const h = Math.min(70, dist * 0.5);
     pull.style.transition = "none"; pull.style.height = h + "px";
@@ -1786,7 +1899,7 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
     if (!prefs.digest.on) return;
     if (view) closeArticle(false);
     searching = false; query = ""; selected = "digest"; filter = "all"; $("sheetWrap").hidden = true;
-    render(); $("scroller").scrollTop = 0;
+    firstPage(); render();
   }
   if (location.hash === "#digest") { history.replaceState(null, "", location.pathname + location.search); openDigest(); }
 
