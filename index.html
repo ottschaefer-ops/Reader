@@ -618,8 +618,11 @@ button { cursor: pointer; }
   document.addEventListener("error", e => {
     const i = e.target; if (i.localName !== "img") return;
     if (i.dataset.raw) { i.src = i.dataset.raw; delete i.dataset.raw; return; }
-    const row = i.closest(".item");
-    if (row) { badPics.add(row.dataset.id); row.classList.remove("pic", "top"); i.closest(".thumb").remove(); } else if (i.matches(".art-hero")) i.remove();
+    const row = i.closest(".item"), thumb = i.closest(".thumb");
+    if (row && thumb) { badPics.add(row.dataset.id); row.classList.remove("pic", "top"); thumb.remove(); }
+    else if (i.matches(".art-hero")) i.remove();
+    // One inside a story's text goes by itself, with its caption; the story's own photo stays.
+    else if (i.closest(".art-body")) { const f = i.closest("figure"); i.remove(); if (f && !f.querySelector("img")) f.remove(); }
   }, true);
   const badPics = new Set();
 
@@ -1075,7 +1078,7 @@ button { cursor: pointer; }
         if (n && n.classList.contains("page") && m.classList.contains("page")) {
           m.classList.toggle("near", n.classList.contains("near")); n.className = m.className;
           for (const q of [".meta", ".head"]) n.querySelector(q).replaceWith(m.querySelector(q));
-          const pic = m.querySelector(".thumb"); if (pic && !n.querySelector(".thumb")) n.querySelector(".head").after(pic);
+          const pic = m.querySelector(".thumb"), had = n.querySelector(".thumb"); if (pic && !had) n.querySelector(".head").after(pic); else if (had && !pic) had.remove();
           n.html = html; if (n === at) at = at.nextSibling; else host.insertBefore(n, at);
           continue;
         }
