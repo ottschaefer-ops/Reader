@@ -24,7 +24,7 @@
   --bg: #fdfcfa; --side: #f6f4ef; --surface: #fdfcfa; --fg: #161513; --muted: #67635b; --line: #cfcabf;
   --accent: #161513; --on-accent: #fbfaf7; --accent-soft: #e6e2d8; --star: #161513; --danger: #a32a22; --read: #625e56;
   --f-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif;
-  --f-title: "Saira", -apple-system, system-ui, sans-serif; --w: 400; --ts: 0.92; /* title font, its weight, and a size that suits it */
+  --f-title: "Saira", -apple-system, system-ui, sans-serif; --w: 200; --w-s: 400; --ts: 0.92; /* title font; its weight, large and small; and a size that suits it */
   --pl: max(20px, var(--sal)); --pr: max(20px, var(--sar));
   --sat: env(safe-area-inset-top, 0px);
   --sab: env(safe-area-inset-bottom, 0px);
@@ -161,7 +161,7 @@ button { cursor: pointer; }
 .small.pic > .head { grid-column: 1; padding-right: 16px; }
 .small > .thumb { grid-column: 2; grid-row: 1; width: 80px; height: 80px; margin-right: var(--pr); }
 .small > .meta { grid-column: 1; grid-row: 2; align-self: center; padding: 0 8px 0 var(--pl); }
-.small h2 { font-size: calc(20px * var(--ts)); line-height: 1.18; letter-spacing: -0.012em; }
+.small h2 { font-weight: var(--w-s); font-size: calc(20px * var(--ts)); line-height: 1.18; letter-spacing: -0.012em; }
 .small .blurb { grid-column: 2; grid-row: 2; justify-self: end; padding: 0 calc(var(--pr) - 10px) 0 0; }
 .small.read h2 { color: var(--read); }
 .small.read .thumb img { opacity: 0.6; }
@@ -214,7 +214,7 @@ button { cursor: pointer; }
 :root.cover .ai { padding-right: calc(16px + var(--col)); }
 .ai > div { padding: 18px 0 14px; }
 .ai > div + div { border-top: 1px solid var(--line); }
-.ai h2 { margin: 0; font: var(--w) calc(22px * var(--ts))/1.16 var(--f-title); letter-spacing: -0.015em; }
+.ai h2 { margin: 0; font: var(--w-s) calc(22px * var(--ts))/1.16 var(--f-title); letter-spacing: -0.015em; }
 .ai p { margin: 7px 0 0; font-size: 15.5px; line-height: 1.45; }
 .ai a { display: inline-block; margin-right: 14px; padding: 7px 0 3px; color: var(--accent); font-size: 13.5px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .ai .hint { margin: 4px 0 0; }
@@ -237,7 +237,7 @@ button { cursor: pointer; }
 .feed-list { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; border-top: 1px solid var(--line); }
 .feed-row { display: flex; align-items: center; gap: 6px; border-bottom: 1px solid var(--line); }
 .feed-row.active { background: var(--accent-soft); }
-.tile { width: 26px; flex: none; display: inline-grid; place-items: center; font: var(--w) calc(19px * var(--ts))/1 var(--f-title); }
+.tile { width: 26px; flex: none; display: inline-grid; place-items: center; font: var(--w-s) calc(19px * var(--ts))/1 var(--f-title); }
 .tile.glyph { color: var(--accent); }
 .tile svg { width: 21px; height: 21px; }
 .feed-pick { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; border: 0; background: none; text-align: left; padding: 7px 8px; min-height: 44px; }
