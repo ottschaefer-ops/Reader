@@ -1109,7 +1109,7 @@ button { cursor: pointer; }
     s.pos.textContent = on ? (s.no + 1) + " of " + n : "";
     s.ask.hidden = !on; s.box.classList.toggle("more", !!on && s.no < n - 1);
     if (!on) return;
-    nearPages(s);
+    nearPages(s); lastStory(s);
     // Load the pictures just ahead, so a page has its own by the time it's turned to.
     for (let k = s.no - 1; k <= s.no + 3; k++) { const i = s.host.children[k] && s.host.children[k].querySelector(".thumb img"); if (i && i.loading === "lazy") i.loading = "eager"; }
   }
@@ -1133,8 +1133,24 @@ button { cursor: pointer; }
   function pass(id) {
     if (!id || read[id] || keepUnread.has(id)) return;
     passed.add(id); clearTimeout(passT);
-    passT = setTimeout(function mark() { if (fingers && oneTouch.matches) { passT = setTimeout(mark, 400); return; } const ids = [...passed]; passed.clear(); markRead(ids, true); }, 700);
+    passT = setTimeout(function mark() { if (fingers && oneTouch.matches) { passT = setTimeout(mark, 400); return; } flushPassed(); }, 700);
   }
+  function flushPassed() { clearTimeout(passT); const ids = [...passed]; passed.clear(); if (ids.length) markRead(ids, true); }
+  // The last story has no next one to swipe to, and a short one nothing to scroll,
+  // so staying on it a few seconds counts as reading it. With two rows that goes
+  // for the row in use, or for the only one with anything left.
+  function lastStory(s) {
+    const id = s.id, on = () => {
+      const all = s.host.children, other = s === S1 ? S2 : S1;
+      return paged() && !view && !document.hidden && $("sheetWrap").hidden && s.id === id && all.length > 0 && s.no === all.length - 1 && (s === S1 || rowsOn())
+        && (!rowsOn() || lastStrip === s || !other.host.querySelector(".page:not(.read)"));
+    };
+    if (s.endT && s.endId === id) return;
+    clearTimeout(s.endT); s.endT = 0; s.endId = id;
+    if (!id || read[id] || keepUnread.has(id) || !on()) return;
+    s.endT = setTimeout(() => { s.endT = 0; if (on()) pass(id); }, 3000);
+  }
+  document.addEventListener("visibilitychange", () => { if (document.hidden) flushPassed(); else for (const s of strips) lastStory(s); });
   function toPage(s, n, smooth) {
     const p = s.host, el = p.children[Math.max(0, Math.min(p.children.length - 1, n))]; if (!el) return;
     if (smooth && s.slideTo && oneTouch.matches) { s.slideTo([].indexOf.call(p.children, el)); return; }
@@ -1698,13 +1714,13 @@ button { cursor: pointer; }
     let raf = 0;
     s.host.addEventListener("scroll", e => {
       // Down a page: read far enough, it counts as read.
-      const p = e.target; if (p !== s.host) { if (p.dataset && p.dataset.id === s.id && (p.scrollTop > p.clientHeight * 0.4 || (p.scrollTop > 40 && p.scrollTop + p.clientHeight > p.scrollHeight - 20))) pass(s.id); return; }
+      const p = e.target; if (p !== s.host) { if (p.dataset && p.dataset.id === s.id && (p.scrollTop > p.clientHeight * 0.4 || (p.scrollTop > Math.min(40, (p.scrollHeight - p.clientHeight) * 0.8) && p.scrollTop + p.clientHeight > p.scrollHeight - 20))) pass(s.id); return; }
       if (raf || !paged()) return;
       // Pages that just changed width (turned, or the sidebar opened) sit off their
       // places for a moment: that's not a page being turned.
       raf = requestAnimationFrame(() => { raf = 0; if (!paged() || (s.w && s.host.clientWidth !== s.w)) return; const n = pageAt(s), el = s.host.children[n]; if (el && el.dataset.id && n !== s.no) { if (n === s.no + 1) pass(s.id); s.no = n; s.id = el.dataset.id; lastStrip = s; $("pageWeb").hidden = true; pagePos(s); } });
     }, { capture: true, passive: true });
-    s.host.addEventListener("pointerdown", () => { lastStrip = s; }, { passive: true });
+    s.host.addEventListener("pointerdown", () => { lastStrip = s; lastStory(s); }, { passive: true });
     // A tap on the next page showing at the edge turns to it.
     s.host.addEventListener("click", e => {
       const it = paged() && e.target.closest(".page"); if (!it) return;
