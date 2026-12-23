@@ -8,24 +8,23 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Reader">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#fdfcfa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-@font-face { font-family: "Instrument Serif"; src: url("fonts/instrument-serif-normal.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Instrument Serif"; src: url("fonts/instrument-serif-italic.woff2") format("woff2"); font-style: italic; font-display: swap; }
+@font-face { font-family: "Bodoni Moda"; src: url("fonts/bodoni-moda.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
 /* Ink on paper: serif titles, hairlines, square pictures, no color of its own. */
 /* Layout: one column on the outer screen, in portrait or landscape; on the
    unfolded inner screen (720px wide and 540px tall or more) a feed sidebar
    sits beside the article list. */
 :root {
-  --bg: #f7f5f0; --side: #f0ede5; --surface: #fbfaf7; --fg: #161513; --muted: #67635b; --line: #cfcabf;
+  --bg: #fdfcfa; --side: #f6f4ef; --surface: #fdfcfa; --fg: #161513; --muted: #67635b; --line: #cfcabf;
   --accent: #161513; --on-accent: #fbfaf7; --accent-soft: #e6e2d8; --star: #161513; --danger: #a32a22; --read: #77736a;
   --f-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif;
-  --f-title: "Instrument Serif", ui-serif, "New York", Georgia, serif;
+  --f-title: "Bodoni Moda", "Didot", ui-serif, Georgia, serif;
   --pl: max(20px, var(--sal)); --pr: max(20px, var(--sar));
   --sat: env(safe-area-inset-top, 0px);
   --sab: env(safe-area-inset-bottom, 0px);
@@ -65,8 +64,10 @@ button { cursor: pointer; }
 :root.cover .art-bar { padding-right: calc(8px + var(--col)); }
 :root.cover .sheet { padding-right: calc(16px + var(--col)); }
 /* Buttons under a story stay clear of the column; a photo may run into it. */
-:root.cover .item:not(.pic) .foot { padding-right: var(--col); }
-:root.cover .item.top .foot { padding-right: calc(20px + var(--col)); }
+:root.cover .item.alt.pic { grid-template-columns: 43fr 57fr; }
+:root.cover .item.alt.pic .thumb { grid-column: 2; }
+:root.cover .item.alt.pic .blurb { grid-column: 1; padding: 24px 16px 0 var(--pl); }
+:root.cover .item:not(.pic) .blurb, :root.cover .item.small .foot { padding-right: var(--col); }
 
 .app { display: flex; height: 100%; }
 
@@ -85,7 +86,7 @@ button { cursor: pointer; }
   background: var(--bg);
 }
 .bar-title { flex: 1; min-width: 0; }
-.bar h1 { margin: 0; padding-bottom: 3px; font: 400 42px/1.15 var(--f-title); letter-spacing: -0.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar h1 { margin: 0; padding-bottom: 3px; font: 400 clamp(27px, 7.6vw, 36px)/1.2 var(--f-title); letter-spacing: -0.025em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .icon-btn {
   width: 40px; height: 40px; border: 0; background: transparent;
   display: inline-grid; place-items: center; color: var(--accent);
@@ -111,37 +112,46 @@ button { cursor: pointer; }
 .pull { height: 0; overflow: hidden; display: grid; place-items: center; color: var(--muted); font-size: 13px; transition: height 0.2s; }
 
 .list { list-style: none; margin: 0 auto; padding: 0 0 calc(var(--sab) + 24px); max-width: 780px; }
-.item { display: grid; grid-template-columns: minmax(0, 1fr); padding: 16px var(--pr) 4px var(--pl); border-bottom: 1px solid var(--line); }
-/* The picture fills its own cell, edge to edge. */
-.item.pic { grid-template-columns: minmax(0, 1fr) 122px; column-gap: 16px; padding: 0 0 0 var(--pl); }
-.item.pic > a:not(.thumb) { padding-top: 16px; }
+/* A story: a big title, its picture off to one side, and a small block of text
+   set apart from both. Sides swap from one story to the next. */
+.item { display: grid; grid-template-columns: 43fr 57fr; padding: 34px 0 30px; border-bottom: 1px solid var(--line); }
 .item a { color: inherit; text-decoration: none; min-width: 0; display: block; }
-.item h2 { margin: 0; font: 400 21px/1.14 var(--f-title); letter-spacing: -0.005em; text-wrap: pretty; }
-.item p { margin: 5px 0 0; color: var(--muted); font-size: 14px; line-height: 1.4;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.item > .meta { grid-column: 1 / -1; padding: 0 var(--pr) 0 var(--pl); }
+.item > .head { grid-column: 1 / -1; padding: 10px var(--pr) 0 var(--pl); }
+.item h2 { margin: 0; font: 400 31px/1.08 var(--f-title); letter-spacing: -0.022em; text-wrap: balance; overflow-wrap: break-word; }
+.item h2.short { font-size: 40px; line-height: 1.02; letter-spacing: -0.03em; }
+.item h2.long { font-size: 27px; line-height: 1.12; }
+.thumb { grid-column: 2; grid-row: 3; margin-top: 24px; aspect-ratio: 1; overflow: hidden; background: var(--accent-soft); }
+.thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.blurb { grid-column: 1; grid-row: 3; align-self: end; padding: 24px 16px 0 var(--pl); }
+.item.alt { grid-template-columns: 57fr 43fr; }
+.item.alt .thumb { grid-column: 1; }
+.item.alt .blurb { grid-column: 2; padding: 24px var(--pr) 0 16px; }
+.item:not(.pic) .blurb, .item.alt:not(.pic) .blurb { grid-column: 1 / -1; padding: 18px var(--pr) 0 34%; }
+.item p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; cursor: pointer;
+  display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
 .item.read h2 { color: var(--read); }
 .item.read .thumb img { opacity: 0.6; }
-.thumb { grid-column: 2; grid-row: 1 / 3; position: relative; min-height: 132px; overflow: hidden; background: var(--accent-soft); border-left: 1px solid var(--line); }
-.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.foot { display: flex; align-items: center; gap: 2px; min-height: 44px; }
-.item.pic:not(.top) .foot { grid-column: 1; }
+.foot { display: flex; align-items: center; margin: 8px 0 -10px -10px; }
 .meta { font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 8px; min-width: 0; }
-.foot .meta { flex: 1; }
 .meta .src { color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .meta .time { flex: none; font-variant-numeric: tabular-nums; }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
 .item.read .dot { display: none; }
 .foot .star, .toggle { border: 0; background: none; color: var(--muted); width: 40px; height: 40px; padding: 0; display: inline-grid; place-items: center; flex: none; }
-.toggle { margin-right: -9px; }
 .toggle svg { width: 20px; height: 20px; }
 .item.read .toggle { color: var(--accent); }
-/* The newest story leads with its photo. */
-.item.top { grid-template-columns: minmax(0, 1fr); padding: 0; }
-.item.top .thumb { grid-column: 1; grid-row: 1; aspect-ratio: 4 / 3; border: 0; border-bottom: 1px solid var(--line); }
-.item.top > a:not(.thumb) { padding: 20px var(--pr) 0 var(--pl); }
-.item.top .foot { padding: 4px var(--pr) 4px var(--pl); }
-.item.top h2 { font-size: 36px; line-height: 1.03; letter-spacing: -0.015em; }
-.item.top p { margin-top: 10px; font-size: 15px; }
+/* The digest's headlines and search results stay compact. */
+@media (min-width: 480px) and (max-height: 539px) {
+  .item, .item.alt, :root.cover .item.alt.pic { grid-template-columns: 58fr 42fr; }
+  .item.alt .thumb { grid-column: 2; } .item.alt .blurb { grid-column: 1; padding: 24px 16px 0 var(--pl); }
+}
+.item.small, .item.small.alt { grid-template-columns: minmax(0, 1fr) auto; padding: 16px 0 6px; }
+.item.small > .meta { grid-column: 1; grid-row: 2; align-self: center; padding-right: 8px; }
+.item.small > .head { padding-top: 0; }
+.item.small h2 { font-weight: 500; font-size: 19px; line-height: 1.2; letter-spacing: -0.012em; }
+.item.small .blurb { grid-column: 2; grid-row: 2; padding: 0 calc(var(--pr) - 10px) 0 0; }
+.item.small .foot { margin: 0; }
 .star { border: 0; background: none; color: var(--muted); display: inline-grid; }
 .star svg { width: 20px; height: 20px; fill: none; }
 .star[aria-pressed="true"], .foot .star[aria-pressed="true"] { color: var(--star); }
@@ -158,7 +168,7 @@ button { cursor: pointer; }
 .search input { flex: 1; min-width: 0; height: 40px; padding: 0 12px; border: 1px solid var(--line); background: var(--surface); font-size: 16px; }
 :root.cover .search { padding-right: calc(16px + var(--col)); }
 .search-note { margin: 0; padding: 0 max(16px, var(--sar)) 8px max(16px, var(--sal)); font-size: 12px; color: var(--muted); }
-.sec { padding: 34px var(--pr) 10px var(--pl); font: italic 400 30px/1.1 var(--f-title); border-bottom: 1px solid var(--line); }
+.sec { padding: 34px var(--pr) 10px var(--pl); font: 400 26px/1.15 var(--f-title); border-bottom: 1px solid var(--line); }
 .sec.lead { padding-top: 14px; color: var(--muted); font: 400 14px/1.4 var(--f-ui); }
 .also { margin-top: 22px; }
 .also h3 { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
@@ -168,7 +178,7 @@ button { cursor: pointer; }
 :root.cover .ai { padding-right: calc(16px + var(--col)); }
 .ai > div { padding: 18px 0 14px; }
 .ai > div + div { border-top: 1px solid var(--line); }
-.ai h2 { margin: 0; font: 400 25px/1.1 var(--f-title); letter-spacing: -0.01em; }
+.ai h2 { margin: 0; font: 500 22px/1.16 var(--f-title); letter-spacing: -0.015em; }
 .ai p { margin: 7px 0 0; font-size: 15.5px; line-height: 1.45; }
 .ai a { display: inline-block; margin-right: 14px; padding: 7px 0 3px; color: var(--accent); font-size: 13.5px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .ai .hint { margin: 4px 0 0; }
@@ -186,12 +196,12 @@ button { cursor: pointer; }
 .panel-sub { margin: 14px 4px 2px; font-size: 13px; font-weight: 600; color: var(--muted); }
 
 /* Feeds panel: sheet on narrow screens, sidebar on wide ones */
-.feeds h3 { margin: 4px 4px 10px; font: 400 36px/1.1 var(--f-title); letter-spacing: -0.015em; }
+.feeds h3 { margin: 4px 4px 10px; font: 400 31px/1.15 var(--f-title); letter-spacing: -0.02em; }
 .side .sheet-head { padding-right: 4px; }
 .feed-list { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; border-top: 1px solid var(--line); }
 .feed-row { display: flex; align-items: center; gap: 6px; border-bottom: 1px solid var(--line); }
 .feed-row.active { background: var(--accent-soft); }
-.tile { width: 26px; flex: none; display: inline-grid; place-items: center; font: 400 22px/1 var(--f-title); }
+.tile { width: 26px; flex: none; display: inline-grid; place-items: center; font: 500 19px/1 var(--f-title); }
 .tile.glyph { color: var(--accent); }
 .tile svg { width: 21px; height: 21px; }
 .feed-pick { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; border: 0; background: none; text-align: left; padding: 7px 8px; min-height: 44px; }
@@ -248,13 +258,14 @@ button { cursor: pointer; }
 .art-card .meta { font-size: 13px; }
 .art-title { color: inherit; text-decoration: none; }
 .art-title:hover { text-decoration: underline; }
-.art-card h1 { margin: 10px 0 20px; font: 400 42px/1.02 var(--f-title); letter-spacing: -0.018em; text-wrap: pretty; }
+.art-card h1 { margin: 12px 0 28px; font: 400 37px/1.06 var(--f-title); letter-spacing: -0.026em; text-wrap: pretty; overflow-wrap: break-word; }
+.art-card h1.short { font-size: 48px; line-height: 1; }
 .art-body { font: 400 17px/1.6 var(--f-ui); overflow-wrap: anywhere; }
 .art-body img, .art-body video, .art-body iframe { max-width: 100%; height: auto; }
 .art-body a { text-underline-offset: 2px; text-decoration-thickness: 1px; }
 .art-body figure { margin: 1.2em 0; }
 .art-body figcaption { margin-top: 6px; font: 13px/1.4 var(--f-ui); color: var(--muted); }
-.art-body img.art-hero { display: block; width: calc(100% + 40px); max-width: none; aspect-ratio: 4 / 3; object-fit: cover; margin: 0 -20px 22px; }
+.art-hero { display: block; width: calc(78% + var(--pr)); margin: 0 calc(-1 * var(--pr)) 34px auto; aspect-ratio: 1; object-fit: cover; }
 .art-body a { color: var(--accent); }
 .art-body blockquote { margin: 1em 0; padding-left: 14px; border-left: 3px solid var(--line); color: var(--muted); }
 .art-body pre { overflow-x: auto; font-size: 14px; }
@@ -279,10 +290,17 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
   #feedsBtn { display: none; }
   .sheet-wrap { display: none !important; }
   .list { border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
-  .art-body img.art-hero { width: 100%; margin: 0 0 22px; }
-  .art-card h1 { font-size: 54px; }
-  .item.pic:not(.top) { grid-template-columns: minmax(0, 1fr) 200px; column-gap: 24px; }
-  .item h2 { font-size: 25px; } .item.top h2 { font-size: 52px; line-height: 1; } .item.top .thumb { aspect-ratio: 2 / 1; }
+  .art-card { max-width: 860px; padding-top: 40px; } .art-card h1 { font-size: 56px; } .art-card h1.short { font-size: 76px; }
+  .art-hero { width: 62%; margin: 0 0 40px auto; }
+  .art-body, .art-acts, .art-ask, .also { margin-left: 24%; }
+  .list { max-width: 980px; }
+  .item:not(.small), .item.alt:not(.small) { grid-template-columns: 58fr 42fr; grid-template-rows: auto auto 1fr; padding: 52px 40px 48px 0; }
+  .item:not(.small) > .meta, .item:not(.small) > .head { grid-column: 1; padding-left: 40px; padding-right: 32px; }
+  .item:not(.small):not(.pic) > .head { grid-column: 1 / -1; }
+  .item:not(.small) h2 { font-size: 40px; } .item:not(.small) h2.short { font-size: 56px; } .item:not(.small) h2.long { font-size: 35px; }
+  .item:not(.small) .thumb { grid-column: 2; grid-row: 1 / 4; margin: 0; align-self: start; }
+  .item.pic:not(.small) .blurb { grid-column: 1; grid-row: 3; padding: 34px 32px 0 42%; }
+  .item:not(.small) p { font-size: 14px; }
 }
 @media (min-width: 1000px) and (min-height: 540px) { .side { width: 330px; } }
 @media (prefers-reduced-motion: reduce) { .spin svg, .sheet-wrap:not([hidden]) .sheet { animation: none; } .pull, .art-card { transition: none !important; } }
@@ -1007,18 +1025,18 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
     shown.forEach((i, n) => {
       const s = digest ? i.sec : days ? dayName(i.ts) : "";
       if (s !== sec) { sec = s; rows.push(["sec:" + s, `<li class="sec">${esc(s)}</li>`]); }
-      const isRead = !!read[i.id], star = isStarred(i, keys), pic = i.img && !badPics.has(i.id), top = pic && days && !n;
-      const src = [i.source, ...(i.also || []).map(a => a.source)].filter((x, n, a) => a.indexOf(x) === n).join(" + ");
-      rows.push([i.id, `<li class="item${isRead ? " read" : ""}${pic ? " pic" : ""}${top ? " top" : ""}" data-id="${esc(i.id)}">
-        <a href="${esc(i.link || "#")}" target="_blank" rel="noopener" data-open="${esc(i.id)}">
-          <h2>${esc(i.title)}</h2>
-          ${i.snippet && !digest ? `<p>${esc(i.snippet)}</p>` : ""}
-        </a>
-        ${pic ? `<a class="thumb" href="${esc(i.link || "#")}" data-open="${esc(i.id)}" tabindex="-1" aria-hidden="true">${picHtml(i.img, top ? 1200 : 450)}</a>` : ""}
-        <div class="foot">
-          <div class="meta"><span class="dot" role="img" aria-label="Unread"></span><span class="src">${esc(src)}</span><span class="time">${esc(rel(i.ts))}</span></div>
-          <button class="star" data-star="${esc(i.id)}" aria-pressed="${star}" aria-label="${star ? "Unstar" : "Star"}"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
-          <button class="toggle" data-toggle="${esc(i.id)}" aria-label="${isRead ? "Mark unread" : "Mark read"}" title="${isRead ? "Mark unread" : "Mark read"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/>${isRead ? '<path d="M8.4 12.3l2.5 2.5 4.8-5.2"/>' : ""}</svg></button>
+      const isRead = !!read[i.id], star = isStarred(i, keys), small = digest || searching, pic = !small && i.img && !badPics.has(i.id);
+      const src = [i.source, ...(i.also || []).map(a => a.source)].filter((x, n, a) => a.indexOf(x) === n).join(" + "), len = i.title.length;
+      rows.push([i.id, `<li class="item${isRead ? " read" : ""}${pic ? " pic" : ""}${small ? " small" : n % 2 ? " alt" : ""}" data-id="${esc(i.id)}">
+        <div class="meta"><span class="dot" role="img" aria-label="Unread"></span><span class="src">${esc(src)}</span><span class="time">${esc(rel(i.ts))}</span></div>
+        <a class="head" href="${esc(i.link || "#")}" target="_blank" rel="noopener" data-open="${esc(i.id)}"><h2${len < 42 ? ' class="short"' : len > 78 ? ' class="long"' : ""}>${esc(i.title)}</h2></a>
+        ${pic ? `<a class="thumb" href="${esc(i.link || "#")}" data-open="${esc(i.id)}" tabindex="-1" aria-hidden="true">${picHtml(i.img, 900)}</a>` : ""}
+        <div class="blurb">
+          ${i.snippet && !small ? `<p data-open="${esc(i.id)}">${esc(i.snippet)}</p>` : ""}
+          <div class="foot">
+            <button class="star" data-star="${esc(i.id)}" aria-pressed="${star}" aria-label="${star ? "Unstar" : "Star"}"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
+            <button class="toggle" data-toggle="${esc(i.id)}" aria-label="${isRead ? "Mark unread" : "Mark read"}" title="${isRead ? "Mark unread" : "Mark read"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/>${isRead ? '<path d="M8.4 12.3l2.5 2.5 4.8-5.2"/>' : ""}</svg></button>
+          </div>
         </div>
       </li>`]);
     });
@@ -1548,12 +1566,15 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
     if (!it) { card.innerHTML = `<div class="empty"><strong>Article gone</strong>It dropped out of its feed.</div>`; }
     else {
       let body = it.body ? cleanHtml(it.body, it.link || location.href) : "";
-      if (it.img && !/<img/i.test(body)) body = picHtml(it.img, 1200, "art-hero") + (body || (it.snippet ? `<p>${esc(it.snippet)}</p>` : ""));
+      // The story's picture stands on its own above the text, so it leaves the text.
+      const hero = it.img && !badPics.has(id) ? it.img : "", lift = h => hero ? dropPic(h, hero) : h;
+      body = lift(body);
       const mine = linkKey(it.link), dup = new Set([mine]);
       const others = storyOf(id).filter(o => { const k = linkKey(o.link); return !dup.has(k) && dup.add(k); });
       card.innerHTML = `
         <div class="meta"><span class="src">${esc(it.source)}</span><span class="time">${esc(new Date(it.ts).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }))}</span></div>
-        <h1>${it.link ? `<a class="art-title" href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.title)}</a>` : esc(it.title)}</h1>
+        <h1${it.title.length < 42 ? ' class="short"' : ""}>${it.link ? `<a class="art-title" href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.title)}</a>` : esc(it.title)}</h1>
+        ${hero ? picHtml(hero, 1200, "art-hero") : ""}
         <div class="art-body" id="artBody">${full[id] && full[id].html || body || (it.snippet ? `<p>${esc(it.snippet)}</p>` : "")}</div>
         ${it.link ? `<div class="art-acts"><button class="art-open" id="artReader">${full[id] ? "Show feed text" : "Reader View"}</button><a class="art-open" href="${esc(it.link)}" target="_blank" rel="noopener">Open website</a></div>` : ""}
         <a class="art-open art-ask" id="artAsk" href="claude://claude.ai/new">Ask Claude</a>
@@ -1574,6 +1595,19 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
     $("artPrev").disabled = view.idx <= 0;
     $("artNext").disabled = view.idx >= view.ids.length - 1;
     $("artScroll").scrollTop = 0;
+  }
+  // The text without the picture shown above it: the same file, or one that
+  // comes before any words.
+  function dropPic(html, pic) {
+    if (!/<img/i.test(html)) return html;
+    const d = new DOMParser().parseFromString(html, "text/html"), name = u => String(u || "").split(/[?#]/)[0].split("/").pop();
+    const imgs = [...d.images], same = imgs.find(i => name(i.getAttribute("src")) === name(pic));
+    const first = imgs[0], r = d.createRange(); r.setStart(d.body, 0); r.setEndBefore(first);
+    const out = same || (r.toString().trim() ? null : first);
+    if (!out) return html;
+    let box = out; while (box.parentElement !== d.body && !box.parentElement.textContent.trim() && box.parentElement.querySelectorAll("img").length === 1) box = box.parentElement;
+    box.remove();
+    return d.body.innerHTML.trim();
   }
   // Ask Claude: opens a new chat with the article on screen filled in, ready for
   // a question. Nothing is sent until the person sends it. Claude's link holds
@@ -1620,8 +1654,8 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
     btn.disabled = true; btn.textContent = "Loading…";
     try {
       const html = await readerHtml(it.link, it.title);
-      full[id] = { html };
-      if (view && view.ids[view.idx] === id) { area.innerHTML = html; $("artScroll").scrollTop = 0; }
+      full[id] = { html: it.img && !badPics.has(id) ? dropPic(html, it.img) : html };
+      if (view && view.ids[view.idx] === id) { area.innerHTML = full[id].html; $("artScroll").scrollTop = 0; }
     } catch {
       if (view && view.ids[view.idx] === id) area.insertAdjacentHTML("afterbegin", `<p class="art-note">Couldn't load the full article. Try Open website.</p>`);
     }
