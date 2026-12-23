@@ -143,6 +143,9 @@ button { cursor: pointer; }
 .page > .head { color: inherit; text-decoration: none; display: block; }
 .page-web { position: fixed; left: 50%; bottom: calc(var(--sab) + 18px); transform: translateX(-50%); z-index: 30; margin: 0; padding: 10px 14px; background: var(--fg); color: var(--bg); font-size: 13.5px; white-space: nowrap; }
 .page-web a { color: inherit; }
+/* On an iPad on its side the script turns the pages (see "one touch"); the browser
+   only scrolls down. */
+:root.onetouch .pages { overflow-x: hidden; } :root.onetouch .page { touch-action: pan-y pinch-zoom; }
 /* A tall iPad: two rows of pages, each with its own feed, swiped separately. */
 .row-head { display: none; }
 .rows { display: flex; flex-direction: column; }
@@ -1122,10 +1125,11 @@ button { cursor: pointer; }
   function pass(id) {
     if (!id || read[id] || keepUnread.has(id)) return;
     passed.add(id); clearTimeout(passT);
-    passT = setTimeout(() => { const ids = [...passed]; passed.clear(); markRead(ids, true); }, 700);
+    passT = setTimeout(function mark() { if (fingers && oneTouch.matches) { passT = setTimeout(mark, 400); return; } const ids = [...passed]; passed.clear(); markRead(ids, true); }, 700);
   }
   function toPage(s, n, smooth) {
     const p = s.host, el = p.children[Math.max(0, Math.min(p.children.length - 1, n))]; if (!el) return;
+    if (smooth && s.slideTo && oneTouch.matches) { s.slideTo([].indexOf.call(p.children, el)); return; }
     p.scrollTo({ left: el.offsetLeft - p.firstChild.offsetLeft, behavior: smooth && !reduceMotion() ? "smooth" : "auto" });
   }
   // After a redraw, stay on the same story wherever it is now. On the first page,
@@ -1134,7 +1138,7 @@ button { cursor: pointer; }
     const all = [...s.host.children]; if (!all.length) { s.no = 0; s.id = null; return; }
     let n = s.id && (s.no || force) ? all.findIndex(e => e.dataset.id === s.id) : s.no;
     if (n < 0) n = Math.min(s.no, all.length - 1);
-    if (n !== pageAt(s)) toPage(s, n);
+    if (n !== pageAt(s) && !(s.busy && s.busy())) toPage(s, n);
     s.no = n; s.id = all[n].dataset.id;
   }
   function firstPage() { held.clear(); for (const s of strips) { s.no = 0; s.id = null; s.host.scrollLeft = 0; } $("scroller").scrollTop = 0; }
@@ -1699,6 +1703,85 @@ button { cursor: pointer; }
   }
   $("rowSel").onchange = () => { row2 = $("rowSel").value; store.set("row2", row2); S2.no = 0; S2.id = null; S2.host.scrollLeft = 0; $("rowSel").blur(); render(); };
   addEventListener("resize", () => { if (paged()) for (const s of strips) if (s.id) keepPage(s, true); });
+  // One touch: with the browser turning wide pages, a touch while the strip was
+  // still settling went to the strip, so the story under it didn't scroll until
+  // the next touch; and a thumb's arc could count as sideways. On an iPad on its
+  // side the pages are turned here instead, and scrolling down is all that's left
+  // to the browser. A turn has to be clearly sideways.
+  const oneTouch = { matches: false };
+  let fingers = 0;
+  {
+    const side = matchMedia("(orientation: landscape) and (min-width: 900px) and (min-height: 600px)"), coarse = matchMedia("(pointer: coarse)");
+    const set = () => { oneTouch.matches = side.matches && coarse.matches && !/iPhone|iPod/.test(navigator.userAgent); document.documentElement.classList.toggle("onetouch", oneTouch.matches); };
+    for (const m of [side, coarse]) m.addEventListener("change", set);
+    set();
+    for (const t of ["touchstart", "touchend", "touchcancel"]) document.addEventListener(t, e => { fingers = e.touches.length; }, { passive: true, capture: true });
+    const s = S1, host = s.host;
+    let id = null, el = null, x0 = 0, y0 = 0, left0 = 0, from = 0, mode = "", moved = false, slide = 0, glide = 0, top0 = 0, trail = [];
+    const wide = () => host.firstChild ? host.firstChild.offsetWidth : 1;
+    const spot = n => { const e = host.children[n]; return e ? e.offsetLeft - host.firstChild.offsetLeft : 0; };
+    // Slide to a page. Touching meanwhile scrolls that page; it doesn't stop the slide.
+    const settle = n => {
+      cancelAnimationFrame(slide);
+      const a = host.scrollLeft, b = spot(n), t0 = performance.now(), ms = reduceMotion() ? 0 : Math.min(340, 160 + Math.abs(b - a) * 0.3);
+      host.style.scrollSnapType = "none"; from = n;
+      const step = t => {
+        const k = ms ? Math.min(1, Math.max(0, (t - t0) / ms)) : 1; host.scrollLeft = a + (b - a) * (1 - Math.pow(1 - k, 3));
+        if (k < 1) slide = requestAnimationFrame(step); else { slide = 0; host.style.scrollSnapType = ""; }
+      };
+      slide = requestAnimationFrame(step);
+    };
+    // While the script drags, the browser is told so; otherwise it can swallow the next tap.
+    const mine = e => { if (e.cancelable) e.preventDefault(); };
+    s.slideTo = settle; s.busy = () => !!slide || mode === "x"; // a redraw leaves these alone
+    const speed = k => { const b = trail[trail.length - 1], a = trail.find(p => b.t - p.t < 90); return b.t > a.t ? (b[k] - a[k]) / (b.t - a.t) : 0; };
+    host.addEventListener("pointerdown", e => {
+      cancelAnimationFrame(glide); moved = false; id = null;
+      if (!paged() || !oneTouch.matches || !e.isPrimary || e.pointerType === "mouse") return;
+      if (!slide) from = pageAt(s);
+      el = slide ? host.children[from] : e.target.closest(".page"); if (!el) return;
+      id = e.pointerId; x0 = e.clientX; y0 = e.clientY; mode = ""; trail = [{ x: x0, y: y0, t: e.timeStamp }];
+    });
+    host.addEventListener("pointermove", e => {
+      if (e.pointerId !== id) return;
+      let dx = e.clientX - x0, dy = e.clientY - y0; const ax = Math.abs(dx), ay = Math.abs(dy);
+      trail.push({ x: e.clientX, y: e.clientY, t: e.timeStamp }); if (trail.length > 12) trail.shift();
+      if (!mode) {
+        if (Math.max(ax, ay) < 10) return;
+        if (ay > ax * 0.55) mode = "y"; else if (ax > 20) mode = "x"; else return;
+        moved = true; try { host.setPointerCapture(id); } catch {}
+        // Drag from here on, so nothing jumps.
+        x0 = e.clientX; y0 = e.clientY; dx = dy = 0; top0 = el.scrollTop; left0 = host.scrollLeft;
+        if (mode === "x") { cancelAnimationFrame(slide); slide = 0; host.style.scrollSnapType = "none"; }
+        if (mode === "x") host.addEventListener("touchmove", mine, { passive: false });
+      }
+      // Bending up or down early on: it was a scroll after all.
+      if (mode === "x" && ay > ax * 0.85 && ay > 8 && ax < 260) { mode = "y"; y0 = e.clientY; dy = 0; top0 = el.scrollTop; settle(from); }
+      if (mode === "x") { const n = host.children.length; host.scrollLeft = Math.max(spot(Math.max(0, from - 1)), Math.min(spot(Math.min(n - 1, from + 1)), left0 - dx)); }
+      // The browser leaves a swipe that began sideways alone, so scroll it here.
+      else el.scrollTop = top0 - dy;
+    });
+    const done = e => {
+      if (e.pointerId !== id) return;
+      id = null; const page = el, up = e.type === "pointerup";
+      host.removeEventListener("touchmove", mine);
+      if (mode === "x") {
+        // Go by the finger, not the strip, which may still have been sliding.
+        const v = speed("x"), dx = e.clientX - x0, go = up && Math.abs(dx) > Math.abs(e.clientY - y0) * 1.1 && v * dx > -0.1 * Math.abs(dx) && (Math.abs(dx) > Math.min(180, wide() * 0.25) || Math.abs(v) > 0.3);
+        settle(Math.max(0, Math.min(host.children.length - 1, from - (go ? Math.sign(dx) : 0))));
+      } else if (mode === "y" && up) {
+        // Carry on a little, as a scroll does.
+        let v = -speed("y"), t0 = performance.now();
+        const run = t => { const dt = Math.min(40, Math.max(0, t - t0)); t0 = t; page.scrollTop += v * dt; v *= Math.pow(0.9975, dt); if (Math.abs(v) > 0.03) glide = requestAnimationFrame(run); };
+        if (Math.abs(v) > 0.1 && !reduceMotion()) glide = requestAnimationFrame(run);
+      }
+      mode = "";
+    };
+    host.addEventListener("pointerup", done); host.addEventListener("pointercancel", done);
+    // A drag isn't a tap.
+    host.addEventListener("click", e => { if (moved) { e.preventDefault(); e.stopImmediatePropagation(); moved = false; } }, true);
+    host.addEventListener("dragstart", e => { if (oneTouch.matches) e.preventDefault(); });
+  }
   // Left and right turn pages, up, down and Space scroll one, Return opens its website.
   document.addEventListener("keydown", e => {
     if (!paged() || view || e.metaKey || e.ctrlKey || e.altKey || !$("sheetWrap").hidden || e.target.closest("input, select, summary")) return;
