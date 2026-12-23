@@ -15,16 +15,16 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-@font-face { font-family: "Bodoni Moda"; src: url("fonts/bodoni-moda.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
-/* Ink on paper: serif titles, hairlines, square pictures, no color of its own. */
+@font-face { font-family: "Saira"; src: url("fonts/saira.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+/* Ink on paper: big light titles, hairlines, square pictures, no color of its own. */
 /* Layout: one column on the outer screen, in portrait or landscape; on the
    unfolded inner screen (720px wide and 540px tall or more) a feed sidebar
    sits beside the article list. */
 :root {
   --bg: #fdfcfa; --side: #f6f4ef; --surface: #fdfcfa; --fg: #161513; --muted: #67635b; --line: #cfcabf;
-  --accent: #161513; --on-accent: #fbfaf7; --accent-soft: #e6e2d8; --star: #161513; --danger: #a32a22; --read: #77736a;
+  --accent: #161513; --on-accent: #fbfaf7; --accent-soft: #e6e2d8; --star: #161513; --danger: #a32a22; --read: #625e56;
   --f-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif;
-  --f-title: "Bodoni Moda", "Didot", ui-serif, Georgia, serif;
+  --f-title: "Saira", -apple-system, system-ui, sans-serif; --w: 400; --ts: 0.92; /* title font, its weight, and a size that suits it */
   --pl: max(20px, var(--sal)); --pr: max(20px, var(--sar));
   --sat: env(safe-area-inset-top, 0px);
   --sab: env(safe-area-inset-bottom, 0px);
@@ -35,13 +35,13 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0f0f0f; --side: #141414; --surface: #171717; --fg: #f3f1ec; --muted: #a3a099; --line: #333230;
-    --accent: #f3f1ec; --on-accent: #0f0f0f; --accent-soft: #262523; --star: #f3f1ec; --danger: #ff8f86; --read: #8b8881;
+    --accent: #f3f1ec; --on-accent: #0f0f0f; --accent-soft: #262523; --star: #f3f1ec; --danger: #ff8f86; --read: #b3afa7;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0f0f0f; --side: #141414; --surface: #171717; --fg: #f3f1ec; --muted: #a3a099; --line: #333230;
-    --accent: #f3f1ec; --on-accent: #0f0f0f; --accent-soft: #262523; --star: #f3f1ec; --danger: #ff8f86; --read: #8b8881;
+    --accent: #f3f1ec; --on-accent: #0f0f0f; --accent-soft: #262523; --star: #f3f1ec; --danger: #ff8f86; --read: #b3afa7;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -65,7 +65,7 @@ button { cursor: pointer; }
 :root.cover .sheet { padding-right: calc(16px + var(--col)); }
 /* Buttons under a story stay clear of the column; a photo may run into it. */
 :root.cover .list:not(.pages) .foot { padding-right: var(--col); }
-:root.cover .pages > .item { flex-basis: calc(100% - var(--col)); }
+:root.cover .page { flex-basis: calc(100% - var(--col)); }
 
 .app { display: flex; height: 100%; }
 
@@ -85,11 +85,14 @@ button { cursor: pointer; }
 }
 .bar-title { flex: 1; min-width: 0; margin-right: 4px; }
 .bar h1.long { font-size: 22px; line-height: 1.6; }
-.bar h1 { margin: 0; padding-bottom: 3px; font: 400 clamp(27px, 7.6vw, 36px)/1.2 var(--f-title); letter-spacing: -0.025em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar h1 { margin: 0; padding-bottom: 3px; font: var(--w) calc(clamp(27px, 7.6vw, 36px) * var(--ts))/1.2 var(--f-title); letter-spacing: -0.025em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .icon-btn {
   width: 40px; height: 40px; border: 0; background: transparent;
   display: inline-grid; place-items: center; color: var(--accent);
 }
+@media (max-width: 430px) { .bar .icon-btn { width: 36px; } }
+/* The smallest phones: pulling down refreshes. */
+@media (max-width: 359px) { .bar #refreshBtn { display: none; } }
 .icon-btn:active { background: var(--accent-soft); }
 .icon-btn svg, .back svg, .foot svg, .art-bar .star svg { stroke-width: 1.5; }
 .icon-btn svg { width: 23px; height: 23px; }
@@ -107,34 +110,50 @@ button { cursor: pointer; }
 .link-btn { border: 0; background: none; color: var(--accent); font-size: 14px; padding: 6px 2px; }
 .status { display: block; min-height: 17px; margin-top: 1px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-.scroller { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; position: relative; container: pane / inline-size; }
+.scroller { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; position: relative; container: pane / size; }
 .pull { height: 0; overflow: hidden; display: grid; place-items: center; color: var(--muted); font-size: 13px; transition: height 0.2s; }
 
 .list { list-style: none; margin: 0 auto; padding: 0 0 calc(var(--sab) + 24px); max-width: 780px; }
-.item a { color: inherit; text-decoration: none; min-width: 0; display: block; }
-.item h2 { margin: 0; font: 400 34px/1.06 var(--f-title); letter-spacing: -0.024em; text-wrap: balance; overflow-wrap: break-word; }
+.small a { color: inherit; text-decoration: none; min-width: 0; display: block; }
+.head h2 { margin: 0; font: var(--w) calc(34px * var(--ts))/1.14 var(--f-title); letter-spacing: -0.018em; text-wrap: balance; overflow-wrap: break-word; }
 .thumb { overflow: hidden; background: var(--accent-soft); }
 .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.item p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; cursor: pointer;
-  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 
-/* Pages: one story to a page, swiped sideways, with the next one showing at the
-   edge. A big title, its picture off to one side, a small block of text apart. */
+/* Pages: one whole story to a page. Swipe sideways for the next one, which shows
+   at the edge; scroll down to read; the headline opens its website. */
 .scroller.paged { overflow: hidden; }
 .pages { display: flex; height: 100%; max-width: none; padding: 0; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
-.pages::-webkit-scrollbar { display: none; }
+.pages::-webkit-scrollbar, .page::-webkit-scrollbar { display: none; }
 .pages:empty { display: none; }
 .pages::after { content: ""; flex: 0 0 9%; }
-.pages > .item { flex: 0 0 91%; min-width: 0; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; border-right: 1px solid var(--line);
-  display: flex; flex-direction: column; padding: 24px 0 max(16px, var(--sab)); }
-.pages .item > .meta { padding: 0 20px 0 var(--pl); }
-.pages .item > .head { padding: 10px 20px 0 var(--pl); }
-.pages .item h2 { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; padding-bottom: 4px; }
-.pages .item h2.short { font-size: 46px; line-height: 1.02; letter-spacing: -0.03em; }
-.pages .item h2.long { font-size: 30px; line-height: 1.1; }
-.pages .thumb { align-self: flex-end; width: 80%; flex: 1 1 0; min-height: 0; margin-top: 22px; }
-.pages .blurb { flex: none; padding: 20px 20px 0 20%; }
-.pages .item:not(.pic) .blurb { margin-top: auto; }
+.page { flex: 0 0 91%; min-width: 0; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; border-right: 1px solid var(--line); padding: 22px 0 36px; }
+/* Only the pages around the one on screen scroll: hundreds would weigh a phone down. */
+.page.near { overflow-y: auto; overscroll-behavior-y: none; scrollbar-width: none; }
+.page > .meta, .page > .head { padding: 0 20px 0 var(--pl); }
+.page > .head { padding-top: 10px; }
+.page > .head h2.short { font-size: calc(44px * var(--ts)); line-height: 1.04; }
+.page > .head h2.long { font-size: calc(30px * var(--ts)); line-height: 1.12; }
+/* A photo is never cropped: it keeps its own shape. */
+.page .thumb { width: 88%; margin: 22px 0 0 auto; background: none; }
+.page .thumb img { height: auto; aspect-ratio: auto 16 / 9; max-height: 70vh; object-fit: contain; object-position: right top; }
+.page .text { padding: 24px 20px 0 var(--pl); }
+.page .tail { padding: 0 20px 0 var(--pl); }
+.art-body > :first-child, .art-body > div:first-child > :first-child { margin-top: 0; }
+.page > .meta .star { margin: -11px -10px -11px auto; width: 40px; height: 40px; place-items: center; }
+.page > .head { color: inherit; text-decoration: none; display: block; }
+.page-web { position: fixed; left: 50%; bottom: calc(var(--sab) + 18px); transform: translateX(-50%); z-index: 30; margin: 0; padding: 10px 14px; background: var(--fg); color: var(--bg); font-size: 13.5px; white-space: nowrap; }
+.page-web a { color: inherit; }
+/* A tall iPad: two rows of pages, each with its own feed, swiped separately. */
+.row-head { display: none; }
+.rows { display: flex; flex-direction: column; }
+.rows > .pages { flex: 1 1 0; min-height: 0; height: auto; width: 100%; }
+.rows > .row-head { flex: none; display: flex; align-items: center; padding: 8px max(12px, var(--sar)) 6px var(--pl); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.row-pick { position: relative; display: flex; align-items: center; gap: 6px; min-width: 0; margin-right: auto; }
+.row-pick h2 { margin: 0; font: var(--w) calc(30px * var(--ts))/1.25 var(--f-title); letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row-pick svg { width: 18px; height: 18px; flex: none; color: var(--muted); }
+.row-pick select { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: 16px; cursor: pointer; }
+.row-pick:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.row-none { margin: auto; color: var(--muted); }
 
 /* The list: compact rows, for skimming. The digest and search always use it. */
 .small { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 16px 0 6px; border-bottom: 1px solid var(--line); }
@@ -142,12 +161,11 @@ button { cursor: pointer; }
 .small.pic > .head { grid-column: 1; padding-right: 16px; }
 .small > .thumb { grid-column: 2; grid-row: 1; width: 80px; height: 80px; margin-right: var(--pr); }
 .small > .meta { grid-column: 1; grid-row: 2; align-self: center; padding: 0 8px 0 var(--pl); }
-.small h2 { font-weight: 500; font-size: 20px; line-height: 1.18; letter-spacing: -0.012em; }
+.small h2 { font-size: calc(20px * var(--ts)); line-height: 1.18; letter-spacing: -0.012em; }
 .small .blurb { grid-column: 2; grid-row: 2; justify-self: end; padding: 0 calc(var(--pr) - 10px) 0 0; }
-.item.read h2 { color: var(--read); }
-.item.read .thumb img { opacity: 0.6; }
+.small.read h2 { color: var(--read); }
+.small.read .thumb img { opacity: 0.6; }
 .foot { display: flex; align-items: center; }
-.pages .foot { margin: 8px 0 -4px -10px; }
 .meta { font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 8px; min-width: 0; }
 .meta .src { color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .meta .time { flex: none; font-variant-numeric: tabular-nums; }
@@ -156,21 +174,18 @@ button { cursor: pointer; }
 .foot .star, .toggle { border: 0; background: none; color: var(--muted); width: 40px; height: 40px; padding: 0; display: inline-grid; place-items: center; flex: none; }
 .toggle svg { width: 20px; height: 20px; }
 .item.read .toggle { color: var(--accent); }
-/* The digest's headlines and search results stay compact. */
-/* Wide but short (the Duo's outer screen, a phone on its side): side by side. */
+/* Wide but short (the Duo's outer screen, a phone on its side). */
 @media (min-width: 480px) and (max-height: 539px) {
-  .pages > .item { display: grid; grid-template-columns: 58fr 42fr; grid-template-rows: auto auto 1fr; padding-top: 18px; }
-  .pages .item:not(.pic) > .head { grid-column: 1 / -1; }
-  .pages .item h2 { font-size: 24px; line-height: 1.1; -webkit-line-clamp: 4; } .pages .item h2.long { font-size: 20px; line-height: 1.14; -webkit-line-clamp: 5; } .pages .item h2.short { font-size: 32px; }
-  .pages .thumb { grid-column: 2; grid-row: 1 / 4; width: auto; height: 100%; margin: 0; align-self: stretch; }
-  .pages .blurb { align-self: end; padding: 10px 20px 0 var(--pl); }
-  .pages .item p { font-size: 13px; -webkit-line-clamp: 2; }
+  .page { display: grid; grid-template-columns: 58fr 42fr; grid-template-rows: 26px max-content max-content max-content; align-content: start; padding-top: 16px; }
+  .page > .meta { grid-column: 1; align-self: start; } .page > .meta .star { margin-right: 0; } .page > .head { grid-column: 1; grid-row: 2; } .page:not(.pic) > .head { grid-column: 1 / -1; }
+  .page > .head h2 { font-size: calc(26px * var(--ts)); line-height: 1.12; } .page > .head h2.long { font-size: calc(22px * var(--ts)); } .page > .head h2.short { font-size: calc(32px * var(--ts)); }
+  .page .thumb { grid-column: 2; grid-row: 1 / 3; width: auto; margin: 0; align-self: start; }
+  .page .text, .page .tail { grid-column: 1 / -1; max-width: 720px; }
 }
 /* A small phone. */
-@media (max-width: 479px) and (max-height: 640px) {
-  .pages .item h2, .pages .item h2.long { font-size: 25px; line-height: 1.1; -webkit-line-clamp: 5; } .pages .item h2.short { font-size: 34px; }
-  .pages .item p { font-size: 13px; -webkit-line-clamp: 2; }
-  .pages > .item { padding-top: 14px; } .pages .thumb { margin-top: 12px; } .pages .blurb { padding-top: 10px; }
+@media (max-width: 479px) and (max-height: 700px) {
+  .page > .head h2, .page > .head h2.long { font-size: calc(27px * var(--ts)); line-height: 1.12; } .page > .head h2.short { font-size: calc(36px * var(--ts)); }
+  .page { padding-top: 16px; } .page .thumb { margin-top: 16px; }
 }
 .page-pos { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 8px; white-space: nowrap; }
 .star { border: 0; background: none; color: var(--muted); display: inline-grid; }
@@ -189,7 +204,7 @@ button { cursor: pointer; }
 .search input { flex: 1; min-width: 0; height: 40px; padding: 0 12px; border: 1px solid var(--line); background: var(--surface); font-size: 16px; }
 :root.cover .search { padding-right: calc(16px + var(--col)); }
 .search-note { margin: 0; padding: 0 max(16px, var(--sar)) 8px max(16px, var(--sal)); font-size: 12px; color: var(--muted); }
-.sec { padding: 34px var(--pr) 10px var(--pl); font: 400 26px/1.15 var(--f-title); border-bottom: 1px solid var(--line); }
+.sec { padding: 34px var(--pr) 10px var(--pl); font: var(--w) calc(26px * var(--ts))/1.15 var(--f-title); border-bottom: 1px solid var(--line); }
 .sec.lead { padding-top: 14px; color: var(--muted); font: 400 14px/1.4 var(--f-ui); }
 .also { margin-top: 22px; }
 .also h3 { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
@@ -199,7 +214,7 @@ button { cursor: pointer; }
 :root.cover .ai { padding-right: calc(16px + var(--col)); }
 .ai > div { padding: 18px 0 14px; }
 .ai > div + div { border-top: 1px solid var(--line); }
-.ai h2 { margin: 0; font: 500 22px/1.16 var(--f-title); letter-spacing: -0.015em; }
+.ai h2 { margin: 0; font: var(--w) calc(22px * var(--ts))/1.16 var(--f-title); letter-spacing: -0.015em; }
 .ai p { margin: 7px 0 0; font-size: 15.5px; line-height: 1.45; }
 .ai a { display: inline-block; margin-right: 14px; padding: 7px 0 3px; color: var(--accent); font-size: 13.5px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .ai .hint { margin: 4px 0 0; }
@@ -217,12 +232,12 @@ button { cursor: pointer; }
 .panel-sub { margin: 14px 4px 2px; font-size: 13px; font-weight: 600; color: var(--muted); }
 
 /* Feeds panel: sheet on narrow screens, sidebar on wide ones */
-.feeds h3 { margin: 4px 4px 10px; font: 400 31px/1.15 var(--f-title); letter-spacing: -0.02em; }
+.feeds h3 { margin: 4px 4px 10px; font: var(--w) calc(31px * var(--ts))/1.15 var(--f-title); letter-spacing: -0.02em; }
 .side .sheet-head { padding-right: 4px; }
 .feed-list { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; border-top: 1px solid var(--line); }
 .feed-row { display: flex; align-items: center; gap: 6px; border-bottom: 1px solid var(--line); }
 .feed-row.active { background: var(--accent-soft); }
-.tile { width: 26px; flex: none; display: inline-grid; place-items: center; font: 500 19px/1 var(--f-title); }
+.tile { width: 26px; flex: none; display: inline-grid; place-items: center; font: var(--w) calc(19px * var(--ts))/1 var(--f-title); }
 .tile.glyph { color: var(--accent); }
 .tile svg { width: 21px; height: 21px; }
 .feed-pick { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; border: 0; background: none; text-align: left; padding: 7px 8px; min-height: 44px; }
@@ -279,27 +294,23 @@ button { cursor: pointer; }
 .art-card .meta { font-size: 13px; }
 .art-title { color: inherit; text-decoration: none; }
 .art-title:hover { text-decoration: underline; }
-.art-card h1 { margin: 12px 0 28px; font: 400 37px/1.06 var(--f-title); letter-spacing: -0.026em; text-wrap: pretty; overflow-wrap: break-word; }
-.art-card h1.short { font-size: 48px; line-height: 1; }
+.art-card h1 { margin: 12px 0 28px; font: var(--w) calc(37px * var(--ts))/1.06 var(--f-title); letter-spacing: -0.026em; text-wrap: pretty; overflow-wrap: break-word; }
+.art-card h1.short { font-size: calc(48px * var(--ts)); line-height: 1; }
 .art-body { font: 400 17px/1.6 var(--f-ui); overflow-wrap: anywhere; }
 .art-body img, .art-body video, .art-body iframe { max-width: 100%; height: auto; }
 .art-body a { text-underline-offset: 2px; text-decoration-thickness: 1px; }
-.art-body figure { margin: 1.2em 0; }
+.art-body h2, .art-body h3, .art-body h4, .art-body h5 { margin: 1.7em 0 0.5em; font: 650 20px/1.3 var(--f-ui); letter-spacing: -0.01em; }
+.art-body h3, .art-body h4, .art-body h5 { font-size: 18px; }
+.art-body p, .art-body ul, .art-body ol { margin: 0 0 1.05em; } .art-body ul, .art-body ol { padding-left: 1.25em; } .art-body li { margin: 0.35em 0; }
+.art-body img { display: block; margin: 0 0 1.05em; } .art-body figure img { margin: 0; }
+.art-body table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 15px; } .art-body td, .art-body th { padding: 6px 10px 6px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.art-body figure { margin: 1.3em 0; }
 .art-body figcaption { margin-top: 6px; font: 13px/1.4 var(--f-ui); color: var(--muted); }
-.art-hero { display: block; width: calc(78% + var(--pr)); margin: 0 calc(-1 * var(--pr)) 34px auto; aspect-ratio: 1; object-fit: cover; }
+.art-hero { display: block; width: calc(80% + var(--pr)); margin: 0 calc(-1 * var(--pr)) 28px auto; height: auto; aspect-ratio: auto 16 / 9; }
 .art-body a { color: var(--accent); }
 .art-body blockquote { margin: 1em 0; padding-left: 14px; border-left: 3px solid var(--line); color: var(--muted); }
 .art-body pre { overflow-x: auto; font-size: 14px; }
-/* The buttons share one hairline box. */
-.art-open { display: block; margin-top: 26px; text-align: center; padding: 15px 12px; border: 1px solid var(--line); color: var(--accent); text-decoration: none; }
-.art-acts { display: flex; margin-top: 28px; }
-.art-acts .art-open { flex: 1; margin-top: 0; }
-.art-acts .art-open + .art-open { border-left: 0; }
-.art-ask { margin-top: 0; background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.ask-web { margin: 10px 0 0; text-align: center; font-size: 13.5px; color: var(--muted); }
-.ask-web a { color: var(--accent); }
-button.art-open { width: 100%; background: none; font: inherit; cursor: pointer; }
-.art-note { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+.art-note { margin: 18px 0 0; font-size: 13px; color: var(--muted); }
 .art-hint { margin-top: 14px; text-align: center; font-size: 12px; color: var(--muted); }
 .art-edge { position: absolute; top: 50%; transform: translateY(-50%); font-size: 13px; color: var(--muted); pointer-events: none; opacity: 0; transition: opacity 0.15s; }
 
@@ -311,22 +322,25 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
   #feedsBtn { display: none; }
   .sheet-wrap { display: none !important; }
   .list:not(.pages) { border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
-  .art-card { max-width: 860px; padding-top: 40px; } .art-card h1 { font-size: 56px; } .art-card h1.short { font-size: 76px; }
+  .art-card { max-width: 860px; padding-top: 40px; } .art-card h1 { font-size: calc(56px * var(--ts)); } .art-card h1.short { font-size: calc(76px * var(--ts)); }
   .art-hero { width: 62%; margin: 0 0 40px auto; }
-  .art-body, .art-acts, .art-ask, .also { margin-left: 24%; }
-  .small h2 { font-size: 23px; } .small > .thumb { width: 104px; }
+  .art-card > .art-body, .art-card > .also { margin-left: 24%; }
+  .small h2 { font-size: calc(23px * var(--ts)); } .small > .thumb { width: 104px; }
   /* Pages go by the pane's own width, since the sidebar takes its share. */
-  .pages .item h2 { font-size: clamp(34px, 9cqw, 52px); -webkit-line-clamp: 8; } .pages .item h2.short { font-size: clamp(44px, 12cqw, 70px); } .pages .item h2.long { font-size: clamp(30px, 7.4cqw, 44px); }
-  .pages > .item { padding: 32px 0 28px; }
-  .pages .item p { -webkit-line-clamp: 5; }
+  .page > .head h2 { font-size: calc(clamp(34px, 9cqw, 48px) * var(--ts)); } .page > .head h2.short { font-size: calc(clamp(44px, 12cqw, 64px) * var(--ts)); } .page > .head h2.long { font-size: calc(clamp(30px, 7.4cqw, 42px) * var(--ts)); }
+  .page { padding: 30px 0 48px; }
   @container pane (min-width: 640px) {
-    .pages > .item { flex-basis: 89%; display: grid; grid-template-columns: 52fr 48fr; grid-template-rows: auto auto 1fr; padding: 48px 0 44px; }
-    .pages .item > .meta, .pages .item > .head { padding-left: 40px; padding-right: 32px; }
-    .pages .item:not(.pic) > .head { grid-column: 1 / -1; }
-    .pages .item h2 { font-size: clamp(32px, 5.4cqw, 58px); } .pages .item h2.short { font-size: clamp(42px, 7.4cqw, 78px); } .pages .item h2.long { font-size: clamp(28px, 4.3cqw, 46px); }
-    .pages .thumb { grid-column: 2; grid-row: 1 / 4; width: auto; height: 100%; margin: 0; align-self: stretch; }
-    .pages .blurb { align-self: end; padding: 28px 34px 0 38%; }
-    .pages .item p { font-size: 14.5px; }
+    /* Side by side: the headline and text scroll, the photo stays put. */
+    .page { flex-basis: 89%; display: grid; grid-template-columns: 52fr 48fr; grid-template-rows: 30px auto auto 1fr; padding: 48px 0 44px; }
+    .page > .meta, .page > .head, .page .text, .page .tail { grid-column: 1; padding-left: 40px; padding-right: 32px; } .page > .meta { align-self: start; padding-right: 24px; } .page > .head { grid-row: 2; }
+    .page:not(.pic) > .head { grid-column: 1 / -1; } .page:not(.pic) .text, .page:not(.pic) .tail { grid-column: 1 / -1; max-width: 760px; }
+    .page > .head h2 { font-size: calc(clamp(32px, 5cqw, 54px) * var(--ts)); } .page > .head h2.short { font-size: calc(clamp(42px, 6.6cqw, 70px) * var(--ts)); } .page > .head h2.long { font-size: calc(clamp(28px, 4.1cqw, 44px) * var(--ts)); }
+    .page .thumb { grid-column: 2; grid-row: 1 / 5; width: auto; margin: 0; position: sticky; top: 0; align-self: start; height: calc(100cqh - 92px); }
+    .page .thumb img { height: 100%; max-height: none; object-fit: cover; object-position: center; }
+    .page .text { padding-top: 26px; }
+    /* In two rows there's room for the whole photo. */
+    .rows .page { padding: 30px 0 32px; } .rows .page .thumb { height: auto; } .rows .page .thumb img { height: auto; max-height: calc(50cqh - 100px); object-fit: contain; object-position: right top; }
+    .rows .page > .head h2 { font-size: calc(clamp(28px, 3.7cqw, 42px) * var(--ts)); } .rows .page > .head h2.short { font-size: calc(clamp(34px, 4.6cqw, 54px) * var(--ts)); } .rows .page > .head h2.long { font-size: calc(clamp(25px, 3.1cqw, 36px) * var(--ts)); }
   }
 }
 @media (min-width: 1000px) and (min-height: 540px) { .side { width: 330px; } }
@@ -342,6 +356,7 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
       </button>
       <div class="bar-title"><h1 id="heading">All articles</h1><span class="status" id="status"></span></div>
+      <a class="icon-btn" id="askBtn" href="claude://claude.ai/new" aria-label="Ask Claude about this story" title="Ask Claude about this story" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v11h-8.5L7 20.5v-4H4z"/><path d="M8.5 9.5h7M8.5 12.7h4.5"/></svg></a>
       <button class="icon-btn" id="searchBtn" aria-label="Search" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
       </button>
@@ -371,12 +386,19 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
     <div class="scroller" id="scroller">
       <div class="pull" id="pull">Pull to refresh</div>
       <ul class="list" id="list"></ul>
+      <div class="row-head" id="rowHead">
+        <div class="row-pick"><h2 id="rowName"></h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg><select id="rowSel" aria-label="Feed for the second row"></select></div>
+        <span class="page-pos" id="pagePos2"></span>
+        <a class="icon-btn" id="askBtn2" href="claude://claude.ai/new" aria-label="Ask Claude about this story" title="Ask Claude about this story"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v11h-8.5L7 20.5v-4H4z"/><path d="M8.5 9.5h7M8.5 12.7h4.5"/></svg></a>
+      </div>
+      <ul class="list" id="list2" hidden></ul>
       <div class="empty" id="empty" hidden></div>
     </div>
     <section class="art" id="art" hidden aria-label="Article">
       <div class="art-bar">
         <button class="back" id="artBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Articles</button>
         <span class="pos" id="artPos"></span>
+        <a class="icon-btn" id="artAsk" href="claude://claude.ai/new" aria-label="Ask Claude about this story" title="Ask Claude about this story"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v11h-8.5L7 20.5v-4H4z"/><path d="M8.5 9.5h7M8.5 12.7h4.5"/></svg></a>
         <button class="star" id="artStar" aria-pressed="false" aria-label="Star"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
         <button class="icon-btn" id="artPrev" aria-label="Previous article"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
         <button class="icon-btn" id="artNext" aria-label="Next article"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -388,6 +410,7 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
 <div class="sheet-wrap" id="sheetWrap" hidden>
   <div class="sheet feeds" id="sheet" role="dialog" aria-label="Feeds"></div>
 </div>
+<p class="page-web" id="pageWeb" hidden>Claude didn't open? <a target="_blank" rel="noopener" href="https://claude.ai/new">Use the website</a></p>
 <div class="toast" id="toast" hidden></div>
 
 <script>
@@ -462,7 +485,6 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
   // Stories shown since the feed, filter or layout was picked: under Unread they
   // keep their page after being read, so nothing moves while swiping back.
   const held = new Set();
-  let pageId = null, pageNo = 0; // the story on screen, and its place
   let filter = store.get("filter", "all");
   let selected = "all";                        // feed id or "all"
   let busy = false;
@@ -942,8 +964,14 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
   // What a pick in the feeds list covers: everything, one feed, a view, or the digest.
   const digestEnd = () => { const d = new Date(); d.setHours(prefs.digest.at, 0, 0, 0); return Math.min(+d, Date.now()); };
   const DIGEST_MS = 12 * 36e5;
+  // Several feeds on one subject, for the second row.
+  const TOPICS = { Rivian: /rivian/i, Apple: /9to5mac|appleinsider/i, Porsche: /porsche/i };
+  const topicFeeds = name => TOPICS[name] ? feeds.filter(f => TOPICS[name].test(f.title + " " + f.url)) : [];
+  const topicOf = sel => /^t:/.test(sel) ? sel.slice(2) : "";
+  function pickName(sel) { const f = feeds.find(x => x.id === sel), v = viewOf(sel); return f ? f.title : v ? v.words.join(", ") : topicOf(sel) || (sel === "digest" ? "Morning digest" : "All articles"); }
   function scopeRaw(sel = selected) {
     const all = allItems(), v = viewOf(sel);
+    if (topicOf(sel)) { const ids = new Set(topicFeeds(topicOf(sel)).map(f => f.id)); return all.filter(i => ids.has(i.feedId)); }
     if (sel === "all") return all;
     if (v) return all.filter(i => hasWord(plain(i.title + " \n " + i.snippet), v.words));
     if (sel === "digest") { const end = digestEnd(); return all.filter(i => i.ts > end - DIGEST_MS && i.ts <= end); }
@@ -957,7 +985,7 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
       return grouped(raw).map(i => ({ ...i, wide: new Set([i, ...i.also].map(a => hostOf(a.link))).size > 1 })).map(i => ({ ...i, sec: i.wide ? "Covered by more than one site" : i.source }))
         .sort((a, b) => b.wide - a.wide || (a.wide ? 0 : order.get(a.feedId) - order.get(b.feedId)) || b.ts - a.ts);
     }
-    return sel === "all" || viewOf(sel) ? grouped(raw) : raw;
+    return sel === "all" || viewOf(sel) || topicOf(sel) ? grouped(raw) : raw;
   }
   // Search looks at every article kept in the picked feed (read or not); from
   // All articles it covers saved stars too. All the words have to be there.
@@ -1023,15 +1051,24 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
     return ago <= 0 ? "Today" : ago === 1 ? "Yesterday" : ago < 7 ? d.toLocaleDateString(undefined, { weekday: "long" }) : d.toLocaleDateString(undefined, { month: "long", day: "numeric" });
   }
   // Redraw only the rows that changed, so pictures don't flicker.
-  function drawList(rows) {
-    const host = $("list"), old = new Map([...host.children].map(n => [n.dataset.key, n])), want = new Set(rows.map(r => r[0]));
+  function drawList(rows, host = $("list")) {
+    const old = new Map([...host.children].map(n => [n.dataset.key, n])), want = new Set(rows.map(r => r[0]));
     for (const [k, n] of old) if (!want.has(k)) { n.remove(); old.delete(k); }
     let at = host.firstChild;
     for (const [k, html] of rows) {
       let n = old.get(k);
       if (!n || n.html !== html) {
         const t = document.createElement("template"); t.innerHTML = html.trim();
-        const m = t.content.firstChild, was = n && n.querySelector(".thumb img"), img = m.querySelector(".thumb img");
+        const m = t.content.firstChild;
+        // A page keeps its text and its place; only the lines above change.
+        if (n && n.classList.contains("page") && m.classList.contains("page")) {
+          m.classList.toggle("near", n.classList.contains("near")); n.className = m.className;
+          for (const q of [".meta", ".head"]) n.querySelector(q).replaceWith(m.querySelector(q));
+          const pic = m.querySelector(".thumb"); if (pic && !n.querySelector(".thumb")) n.querySelector(".head").after(pic);
+          n.html = html; if (n === at) at = at.nextSibling; else host.insertBefore(n, at);
+          continue;
+        }
+        const was = n && n.querySelector(".thumb img"), img = m.querySelector(".thumb img");
         if (was && img && n.classList.contains("small") === m.classList.contains("small")) img.replaceWith(was);
         m.dataset.key = k; m.html = html;
         if (n) { if (at === n) at = m; n.replaceWith(m); }
@@ -1042,34 +1079,98 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
   }
 
   // ---------- pages ----------
-  const pageAt = () => { const p = $("list"), w = p.firstChild ? p.firstChild.offsetWidth : 0; return w ? Math.min(p.children.length - 1, Math.max(0, Math.round(p.scrollLeft / w))) : 0; };
-  function pagePos() {
-    const n = $("list").children.length;
-    $("pagePos").textContent = paged() && n ? (pageNo + 1) + " of " + n : "";
-    // Load the pictures just ahead, so a page has its own by the time it's turned to.
-    if (paged()) for (let k = pageNo - 1; k <= pageNo + 3; k++) { const i = $("list").children[k] && $("list").children[k].querySelector(".thumb img"); if (i && i.loading === "lazy") i.loading = "eager"; }
+  // A strip of pages, swiped sideways. A tall iPad shows two of them: the picked
+  // feed, and a second one with a pick of its own.
+  const strips = [["list", "pagePos", "askBtn"], ["list2", "pagePos2", "askBtn2"]].map(([a, b, c]) => ({ host: $(a), pos: $(b), ask: $(c), id: null, no: 0, items: new Map(), near: 0 }));
+  const [S1, S2] = strips;
+  let row2 = store.get("row2", ""), lastStrip = S1;
+  const tall = matchMedia("(orientation: portrait) and (min-width: 720px) and (min-height: 900px)");
+  tall.addEventListener("change", () => { render(); });
+  const rowsOn = () => paged() && tall.matches;
+  function rowPick() {
+    const ok = sel => viewOf(sel) || topicFeeds(topicOf(sel)).length || feeds.some(f => f.id === sel) || sel === "all";
+    return ok(row2) ? row2 : topicFeeds("Rivian").length ? "t:Rivian" : feeds.length ? feeds[feeds.length - 1].id : "all";
   }
-  function toPage(n, smooth) {
-    const p = $("list"), el = p.children[Math.max(0, Math.min(p.children.length - 1, n))]; if (!el) return;
+  const pageAt = s => { const p = s.host, w = p.firstChild ? p.firstChild.offsetWidth : 0; return w ? Math.min(p.children.length - 1, Math.max(0, Math.round(p.scrollLeft / w))) : 0; };
+  const itemIn = (s, id) => s.items.get(id) || allItems().find(i => i.id === id) || null;
+  function pagePos(s) {
+    const n = s.host.children.length, on = paged() && n && (s === S1 || rowsOn());
+    s.pos.textContent = on ? (s.no + 1) + " of " + n : "";
+    s.ask.hidden = !on;
+    if (!on) return;
+    nearPages(s);
+    // Load the pictures just ahead, so a page has its own by the time it's turned to.
+    for (let k = s.no - 1; k <= s.no + 3; k++) { const i = s.host.children[k] && s.host.children[k].querySelector(".thumb img"); if (i && i.loading === "lazy") i.loading = "eager"; }
+  }
+  // The pages around the one on screen scroll and hold their whole story; ones
+  // far away go back to their first lines.
+  function nearPages(s) {
+    const all = s.host.children;
+    for (const e of s.host.querySelectorAll(".page.near")) e.classList.remove("near");
+    for (let k = Math.max(0, s.no - 2); k <= s.no + 2 && k < all.length; k++) all[k].classList.add("near");
+    for (const e of s.host.querySelectorAll(".page.full")) if (!e.matches(".near") && Math.abs([].indexOf.call(all, e) - s.no) > 8) {
+      const it = itemIn(s, e.dataset.id), x = e.querySelector(".text"); e.classList.remove("full"); delete x.dataset.of; delete x.dataset.done;
+      x.innerHTML = it && it.snippet ? `<p>${esc(it.snippet)}</p>` : ""; e.querySelector(".tail").innerHTML = ""; e.scrollTop = 0;
+    }
+    const fill = k => { const e = all[k], it = e && itemIn(s, e.dataset.id); if (it) { fillText(e.querySelector(".text"), it, k === s.no, e.querySelector(".tail")); e.classList.add("full"); } };
+    fill(s.no); clearTimeout(s.near); s.near = setTimeout(() => { if (paged()) for (const k of [s.no + 1, s.no + 2, s.no - 1]) if (k >= 0) fill(k); }, 350);
+  }
+  // Swiping on from a story, or reading down it, marks it read. One that was
+  // marked unread by hand stays that way.
+  const passed = new Set(), keepUnread = new Set();
+  let passT = 0;
+  function pass(id) {
+    if (!id || read[id] || keepUnread.has(id)) return;
+    passed.add(id); clearTimeout(passT);
+    passT = setTimeout(() => { const ids = [...passed]; passed.clear(); markRead(ids, true); }, 700);
+  }
+  function toPage(s, n, smooth) {
+    const p = s.host, el = p.children[Math.max(0, Math.min(p.children.length - 1, n))]; if (!el) return;
     p.scrollTo({ left: el.offsetLeft - p.firstChild.offsetLeft, behavior: smooth && !reduceMotion() ? "smooth" : "auto" });
   }
   // After a redraw, stay on the same story wherever it is now. On the first page,
   // or when that story is gone, the place stays instead.
-  function keepPage(force) {
-    const all = [...$("list").children]; if (!all.length) { pageNo = 0; pageId = null; return; }
-    let n = pageId && (pageNo || force) ? all.findIndex(e => e.dataset.id === pageId) : pageNo;
-    if (n < 0) n = Math.min(pageNo, all.length - 1);
-    if (n !== pageAt()) toPage(n);
-    pageNo = n; pageId = all[n].dataset.id;
+  function keepPage(s, force) {
+    const all = [...s.host.children]; if (!all.length) { s.no = 0; s.id = null; return; }
+    let n = s.id && (s.no || force) ? all.findIndex(e => e.dataset.id === s.id) : s.no;
+    if (n < 0) n = Math.min(s.no, all.length - 1);
+    if (n !== pageAt(s)) toPage(s, n);
+    s.no = n; s.id = all[n].dataset.id;
   }
-  function firstPage() { held.clear(); pageNo = 0; pageId = null; $("list").scrollLeft = 0; $("scroller").scrollTop = 0; }
+  function firstPage() { held.clear(); for (const s of strips) { s.no = 0; s.id = null; s.host.scrollLeft = 0; } $("scroller").scrollTop = 0; }
+  function pageRow(i, keys) {
+    const isRead = !!read[i.id], star = isStarred(i, keys), pic = i.img && !badPics.has(i.id), len = i.title.length;
+    const src = [i.source, ...(i.also || []).map(a => a.source)].filter((x, n, a) => a.indexOf(x) === n).join(" + ");
+    return [i.id, `<li class="item page${isRead ? " read" : ""}${pic ? " pic" : ""}" data-id="${esc(i.id)}">
+        <div class="meta"><span class="dot" role="img" aria-label="Unread"></span><span class="src">${esc(src)}</span><span class="time">${esc(rel(i.ts))}</span><button class="star" data-star="${esc(i.id)}" aria-pressed="${star}" aria-label="${star ? "Unstar" : "Star"}"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button></div>
+        <a class="head"${i.link ? ` href="${esc(i.link)}" target="_blank" rel="noopener"` : ""}><h2${len < 42 ? ' class="short"' : len > 78 ? ' class="long"' : ""}>${esc(i.title)}</h2></a>
+        ${pic ? `<div class="thumb">${picHtml(i.img, 1200)}</div>` : ""}
+        <div class="text art-body">${i.snippet ? `<p>${esc(i.snippet)}</p>` : ""}</div>
+        <div class="tail"></div>
+      </li>`];
+  }
+  // The second row, on a tall iPad.
+  function drawRow2(keys) {
+    const on = rowsOn(), host = S2.host, sel = rowPick();
+    $("scroller").classList.toggle("rows", on); host.hidden = !on; host.classList.toggle("pages", on);
+    if (!on) { host.textContent = ""; S2.no = 0; S2.id = null; pagePos(S2); return; }
+    const shown = listed(sel); S2.items = new Map(shown.map(i => [i.id, i]));
+    if (filter === "unread") for (const i of shown) held.add(i.id);
+    $("rowName").textContent = pickName(sel);
+    const opt = (v, t) => `<option value="${esc(v)}"${v === sel ? " selected" : ""}>${esc(t)}</option>`, topics = Object.keys(TOPICS).filter(t => topicFeeds(t).length > 1);
+    const html = opt("all", "All articles") + topics.map(t => opt("t:" + t, t)).join("") + prefs.views.map(v => opt("v:" + v.id, v.words.join(", "))).join("") + feeds.map(f => opt(f.id, f.title || f.url)).join("");
+    if ($("rowSel").html !== html) { $("rowSel").innerHTML = html; $("rowSel").html = html; }
+    if (!shown.length) host.innerHTML = `<li class="row-none">${filter === "starred" ? "Nothing starred here." : "All caught up."}</li>`;
+    else { for (const e of host.querySelectorAll(".row-none")) e.remove(); drawList(shown.map(i => pageRow(i, keys)), host); keepPage(S2); }
+    if (shown.length) pagePos(S2); else { S2.pos.textContent = ""; S2.ask.hidden = true; }
+  }
 
   function render() {
     const shown = listed();
     const whole = filter === "starred" ? shown : scoped(), view1 = viewOf(selected), digest = selected === "digest" && filter !== "starred" && !searching;
     const keys = starredKeys();
     const f = feeds.find(x => x.id === selected);
-    $("heading").textContent = f ? f.title : view1 ? view1.words.join(", ") : selected === "digest" ? "Morning digest" : "All articles";
+    $("heading").textContent = pickName(selected);
     $("heading").classList.toggle("long", $("heading").textContent.length > 14 && innerWidth < 720);
     $("tools").hidden = searching; $("searchBar").hidden = !searching;
     $("searchBtn").setAttribute("aria-expanded", searching);
@@ -1088,6 +1189,7 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
       $("layoutBtn").innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="${to === "list" ? LIST_ICON : PAGE_ICON}"/></svg>`;
     }
     if (pages && filter === "unread") for (const i of shown) held.add(i.id);
+    S1.items = new Map(pages ? shown.map(i => [i.id, i]) : []);
     const many = digest ? shown.filter(i => i.wide).length : 0, rows = [];
     // Days divide a list in time order; the digest is divided by site instead.
     const days = !digest && !searching && !pages && filter !== "starred";
@@ -1096,14 +1198,14 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
     shown.forEach(i => {
       const s = digest ? i.sec : days ? dayName(i.ts) : "";
       if (s !== sec) { sec = s; rows.push(["sec:" + s, `<li class="sec">${esc(s)}</li>`]); }
-      const isRead = !!read[i.id], star = isStarred(i, keys), small = !pages, pic = !digest && i.img && !badPics.has(i.id);
+      const isRead = !!read[i.id], star = isStarred(i, keys), pic = !digest && i.img && !badPics.has(i.id);
       const src = [i.source, ...(i.also || []).map(a => a.source)].filter((x, n, a) => a.indexOf(x) === n).join(" + "), len = i.title.length;
-      rows.push([i.id, `<li class="item${isRead ? " read" : ""}${pic ? " pic" : ""}${small ? " small" : ""}" data-id="${esc(i.id)}">
+      if (pages) { rows.push(pageRow(i, keys)); return; }
+      rows.push([i.id, `<li class="item${isRead ? " read" : ""}${pic ? " pic" : ""} small" data-id="${esc(i.id)}">
         <div class="meta"><span class="dot" role="img" aria-label="Unread"></span><span class="src">${esc(src)}</span><span class="time">${esc(rel(i.ts))}</span></div>
         <a class="head" href="${esc(i.link || "#")}" target="_blank" rel="noopener" data-open="${esc(i.id)}"><h2${len < 42 ? ' class="short"' : len > 78 ? ' class="long"' : ""}>${esc(i.title)}</h2></a>
-        ${pic ? `<a class="thumb" href="${esc(i.link || "#")}" data-open="${esc(i.id)}" tabindex="-1" aria-hidden="true">${picHtml(i.img, pages ? 1200 : 450)}</a>` : ""}
+        ${pic ? `<a class="thumb" href="${esc(i.link || "#")}" data-open="${esc(i.id)}" tabindex="-1" aria-hidden="true">${picHtml(i.img, 450)}</a>` : ""}
         <div class="blurb">
-          ${i.snippet && !small ? `<p data-open="${esc(i.id)}">${esc(i.snippet)}</p>` : ""}
           <div class="foot">
             <button class="star" data-star="${esc(i.id)}" aria-pressed="${star}" aria-label="${star ? "Unstar" : "Star"}"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
             <button class="toggle" data-toggle="${esc(i.id)}" aria-label="${isRead ? "Mark unread" : "Mark read"}" title="${isRead ? "Mark unread" : "Mark read"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/>${isRead ? '<path d="M8.4 12.3l2.5 2.5 4.8-5.2"/>' : ""}</svg></button>
@@ -1119,8 +1221,8 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
         return `<a href="${esc(l.link)}" target="_blank" rel="noopener"${id ? ` data-open="${esc(id)}"` : ""}>${esc(l.source)}</a>`; }).join("")}</div>`).join("")}<p class="hint">Written by AI from these articles. Open a story to check the details.</p></li>`]);
     }
     drawList(rows);
-    if (pages) keepPage(); else pageNo = 0;
-    pagePos();
+    if (pages) keepPage(S1); else S1.no = 0;
+    pagePos(S1); drawRow2(keys);
     const empty = $("empty");
     if (!feeds.length) { empty.innerHTML = "<strong>No feeds yet</strong>Add a feed's web address to start reading."; empty.hidden = false; }
     else if (!shown.length) {
@@ -1308,7 +1410,7 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
   // ---------- sync read articles across devices ----------
   // Read marks live in a secret gist on Scott's GitHub. The token is pasted into
   // Reader on each device and kept only in that device's storage.
-  const SYNC_FILE = "reader-sync.json", KEY_FILE = "reader-push-key.json", PREFS_FILE = "reader-prefs.json", DIGEST_FILE = "reader-digest.json", GROUPS_FILE = "reader-groups.json", KEEP_MS = 45 * 864e5;
+  const SYNC_FILE = "reader-sync.json", KEY_FILE = "reader-push-key.json", PREFS_FILE = "reader-prefs.json", DIGEST_FILE = "reader-digest.json", GROUPS_FILE = "reader-groups.json", TEXT_FILE = "reader-text-key.json", KEEP_MS = 45 * 864e5;
   function syncToken() { return store.get("syncToken", ""); }
   function syncSoon(ms = 2500) {
     if (syncQuiet || !syncToken()) return;
@@ -1342,6 +1444,7 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
     try { const d = g.files[DIGEST_FILE] && cleanDigest(JSON.parse(g.files[DIGEST_FILE].content)); if (d && (!aiDigest || d.end > aiDigest.end)) { aiDigest = d; store.set("aiDigest", d); renderSoon(); } } catch {}
     try { const c = g.files[GROUPS_FILE] && cleanGroups(JSON.parse(g.files[GROUPS_FILE].content));
       if (c && JSON.stringify(c) !== JSON.stringify(aiGroups)) { aiGroups = c; store.set("aiGroups", { groups: c.map(k => ({ k })) }); renderSoon(); } } catch {}
+    try { const k = g.files[TEXT_FILE] && JSON.parse(g.files[TEXT_FILE].content).k; if (k && k !== store.get("textKey", "")) { store.set("textKey", k); textKey = null; missed.clear(); if (paged()) for (const s of strips) if (s.host.firstChild) pagePos(s); } } catch {}
     if (!f) return { prefs: pf };
     let text = f.content;
     if (f.truncated) text = await (await fetch(f.raw_url, { cache: "no-store" })).text();
@@ -1489,8 +1592,9 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
   });
 
   // ---------- events ----------
-  function markRead(id, on) {
-    const story = storyOf(id), ids = new Set([id, ...story.map(i => i.id), ...story.map(readKey).filter(Boolean)]);
+  function markRead(which, on) {
+    const ids = new Set();
+    for (const id of [].concat(which)) { const story = storyOf(id); for (const c of [id, ...story.map(i => i.id), ...story.map(readKey).filter(Boolean)]) ids.add(c); }
     for (const c of ids) { if (on) { read[c] = Date.now(); delete tomb[c]; } else { delete read[c]; tomb[c] = Date.now(); } }
     store.set("tomb", tomb); store.set("read", read); render();
   }
@@ -1498,7 +1602,7 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
     const open = e.target.closest("[data-open]");
     if (open) { e.preventDefault(); openArticle(open.dataset.open); return; }
     const tg = e.target.closest("[data-toggle]");
-    if (tg) { const id = tg.dataset.toggle; markRead(id, !read[id]); return; }
+    if (tg) { const id = tg.dataset.toggle, on = !read[id]; if (on) keepUnread.delete(id); else keepUnread.add(id); markRead(id, on); return; }
     const sb = e.target.closest("[data-star]");
     if (sb) { setStar(sb.dataset.star, sb.getAttribute("aria-pressed") !== "true"); render(); return; }
     const pick = e.target.closest("[data-pick]");
@@ -1521,7 +1625,7 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
     }
     if (e.target.closest("[data-push-on]")) { enablePush(); return; }
     if (e.target.closest("[data-badge-off]")) { store.set("badgeOff", true); disablePush(); lastBadge = -1; render(); return; }
-    if (e.target.closest("[data-sync-off]")) { disablePush(false); clearTimeout(syncT); store.set("syncToken", ""); store.set("syncGist", ""); syncMsg = ""; render(); toast("Sync is off on this device"); return; }
+    if (e.target.closest("[data-sync-off]")) { disablePush(false); clearTimeout(syncT); store.set("syncToken", ""); store.set("syncGist", ""); store.set("textKey", ""); textKey = null; syncMsg = ""; render(); toast("Sync is off on this device"); return; }
     if (e.target.closest("[data-close]") || e.target === $("sheetWrap")) { $("sheetWrap").hidden = true; pendingRemove = null; editing = false; render(); return; }
   });
   document.addEventListener("change", e => {
@@ -1567,40 +1671,44 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
   $("fStar").onclick = () => { filter = "starred"; store.set("filter", filter); firstPage(); render(); };
   $("layoutBtn").onclick = () => {
     // The story on screen stays on screen.
-    const box = $("scroller").getBoundingClientRect(); let was = paged() ? pageId : ([...$("list").querySelectorAll(".item")].find(e => e.getBoundingClientRect().bottom > box.top + 40) || { dataset: {} }).dataset.id;
+    const box = $("scroller").getBoundingClientRect(); let was = paged() ? S1.id : ([...$("list").querySelectorAll(".item")].find(e => e.getBoundingClientRect().bottom > box.top + 40) || { dataset: {} }).dataset.id;
     const order = [...$("list").children].map(e => e.dataset.id).filter(Boolean), rest = order.slice(order.indexOf(was));
     layout = layout === "pages" ? "list" : "pages"; store.set("layout", layout); firstPage(); render();
     // One that's been read may be gone from the list: the next one along, then.
     const now = new Set([...$("list").children].map(e => e.dataset.id)); was = rest.find(id => now.has(id));
     if (!was) return;
-    if (paged()) { pageId = was; keepPage(true); pagePos(); }
+    if (paged()) { S1.id = was; keepPage(S1, true); pagePos(S1); }
     else { const el = [...$("list").children].find(e => e.dataset.id === was); if (el && el !== $("list").querySelector(".item")) $("scroller").scrollTop = el.offsetTop; }
   };
-  let pageRaf = 0;
-  $("list").addEventListener("scroll", () => {
-    if (pageRaf || !paged()) return;
-    pageRaf = requestAnimationFrame(() => { pageRaf = 0; if (!paged()) return; const n = pageAt(), el = $("list").children[n]; if (el && n !== pageNo) { pageNo = n; pageId = el.dataset.id; pagePos(); } });
-  }, { passive: true });
-  addEventListener("resize", () => { if (paged()) keepPage(true); });
-  // A tap on the next page showing at the edge turns to it.
-  $("list").addEventListener("click", e => {
-    const it = paged() && e.target.closest(".item"); if (!it) return;
-    const n = [...$("list").children].indexOf(it);
-    if (n !== pageAt()) { e.preventDefault(); e.stopPropagation(); toPage(n, true); }
-  }, true);
-  // Arrow keys turn pages and Return opens one; a mouse wheel turns them too.
+  for (const s of strips) {
+    let raf = 0;
+    s.host.addEventListener("scroll", e => {
+      // Down a page: read far enough, it counts as read.
+      const p = e.target; if (p !== s.host) { if (p.dataset && p.dataset.id === s.id && (p.scrollTop > p.clientHeight * 0.4 || (p.scrollTop > 40 && p.scrollTop + p.clientHeight > p.scrollHeight - 20))) pass(s.id); return; }
+      if (raf || !paged()) return;
+      raf = requestAnimationFrame(() => { raf = 0; if (!paged()) return; const n = pageAt(s), el = s.host.children[n]; if (el && el.dataset.id && n !== s.no) { if (n === s.no + 1) pass(s.id); s.no = n; s.id = el.dataset.id; lastStrip = s; $("pageWeb").hidden = true; pagePos(s); } });
+    }, { capture: true, passive: true });
+    s.host.addEventListener("pointerdown", () => { lastStrip = s; }, { passive: true });
+    // A tap on the next page showing at the edge turns to it.
+    s.host.addEventListener("click", e => {
+      const it = paged() && e.target.closest(".page"); if (!it) return;
+      const n = [...s.host.children].indexOf(it);
+      if (n !== pageAt(s)) { e.preventDefault(); e.stopPropagation(); toPage(s, n, true); }
+    }, true);
+    s.ask.onclick = () => { const it = itemIn(s, s.id), e = s.host.children[s.no]; if (it && e) askClaude(it, e.querySelector(".text"), s.ask); };
+  }
+  $("rowSel").onchange = () => { row2 = $("rowSel").value; store.set("row2", row2); S2.no = 0; S2.id = null; S2.host.scrollLeft = 0; $("rowSel").blur(); render(); };
+  addEventListener("resize", () => { if (paged()) for (const s of strips) if (s.id) keepPage(s, true); });
+  // Left and right turn pages, up, down and Space scroll one, Return opens its website.
   document.addEventListener("keydown", e => {
     if (!paged() || view || e.metaKey || e.ctrlKey || e.altKey || !$("sheetWrap").hidden || e.target.closest("input, select, summary")) return;
-    const step = { ArrowRight: 1, j: 1, ArrowLeft: -1, k: -1 }[e.key];
-    if (step) { e.preventDefault(); toPage(pageAt() + step, true); }
-    else if (e.key === "Enter" && !e.target.closest("button, a") && pageId) { e.preventDefault(); e.stopImmediatePropagation(); openArticle(pageId); }
+    const step = { ArrowRight: 1, j: 1, ArrowLeft: -1, k: -1 }[e.key], s = rowsOn() ? lastStrip : S1, el = s.host.children[s.no]; if (!el) return;
+    const down = { ArrowDown: 90, ArrowUp: -90, PageDown: el.clientHeight * 0.85, PageUp: -el.clientHeight * 0.85, " ": el.clientHeight * (e.shiftKey ? -0.85 : 0.85), Home: -1e6, End: 1e6 }[e.key];
+    if (step) { e.preventDefault(); toPage(s, pageAt(s) + step, true); }
+    else if (e.target.closest("button, a")) return;
+    else if (down) { e.preventDefault(); el.scrollBy({ top: down, behavior: reduceMotion() || e.repeat ? "auto" : "smooth" }); }
+    else if (e.key === "Enter" && el.querySelector(".head[href]")) { e.preventDefault(); el.querySelector(".head").click(); }
   });
-  let wheelAt = 0;
-  $("list").addEventListener("wheel", e => {
-    if (!paged() || Math.abs(e.deltaY) < 12 || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
-    e.preventDefault(); const now = Date.now(); if (now - wheelAt < 450) return;
-    wheelAt = now; toPage(pageAt() + (e.deltaY > 0 ? 1 : -1), true);
-  }, { passive: false });
   $("artStar").onclick = () => {
     if (!view) return;
     const id = view.ids[view.idx];
@@ -1658,46 +1766,74 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
     walk(doc.body);
     return doc.body.innerHTML.trim();
   }
-  function listed() {
+  function listed(sel = selected) {
     if (searching) return query.trim() ? found() : [];
     if (filter === "starred") {
-      const st = starredItems(), v = viewOf(selected);
+      const st = starredItems(), v = viewOf(sel), ids = topicOf(sel) ? new Set(topicFeeds(topicOf(sel)).map(f => f.id)) : null;
+      if (ids) return st.filter(i => ids.has(i.feedId));
       if (v) return st.filter(i => hasWord(plain(i.title + " \n " + i.snippet), v.words));
-      return selected === "all" || selected === "digest" ? st : st.filter(i => i.feedId === selected);
+      return sel === "all" || sel === "digest" ? st : st.filter(i => i.feedId === sel);
     }
-    const list = scoped();
+    const list = scoped(sel);
     return filter === "unread" ? list.filter(i => !read[i.id] || (paged() && held.has(i.id))) : list;
   }
   const paged = () => layout === "pages" && !searching && !(selected === "digest" && filter !== "starred");
   const shownIds = () => listed().map(i => i.id);
+  // Other sites' versions of a story.
+  function othersOf(it) {
+    const mine = linkKey(it.link), dup = new Set([mine]);
+    return storyOf(it.id).filter(o => { const k = linkKey(o.link); return !dup.has(k) && dup.add(k); });
+  }
+  const alsoHtml = (others, act) => others.length ? `<div class="also"><h3>Same story</h3>${others.map(o => `<button data-${act}="${esc(o.id)}"><small>${esc(o.source)}, ${esc(rel(o.ts))}</small>${esc(o.title)}</button>`).join("")}</div>` : "";
+  // A story's text: what its feed gave at once, then the whole of it.
+  function fillText(area, it, here, tail) {
+    const id = it.id, hero = it.img && !badPics.has(id) ? it.img : "", mine = () => area.isConnected && area.dataset.of === id;
+    // The story's picture stands on its own above the text, so it leaves the text.
+    const lift = h => hero ? dropPic(h, hero) : h;
+    if (area.dataset.of !== id || !area.dataset.done) {
+      const own = it.body ? lift(cleanHtml(it.body, it.link || location.href)) : "";
+      area.dataset.of = id;
+      area.innerHTML = full[id] ? full[id].html : trimEnd(own || (it.snippet ? `<p>${esc(it.snippet)}</p>` : ""));
+      if (full[id]) area.dataset.done = "1"; else delete area.dataset.done;
+      if (tail) tail.innerHTML = alsoHtml(othersOf(it), "open");
+    }
+    if (area.dataset.done || !it.link || (area.dataset.busy === id && !here)) return;
+    area.dataset.busy = id;
+    const slow = setTimeout(() => { if (mine() && !area.dataset.done && !area.querySelector(".art-note")) area.insertAdjacentHTML("beforeend", `<p class="art-note">Loading the rest…</p>`); }, 500);
+    whole(it, here).then(html => {
+      if (!mine() || area.dataset.done) return;
+      area.innerHTML = lift(html); full[id] = { html: area.innerHTML }; area.dataset.done = "1";
+    }, e => {
+      if (!mine() || area.dataset.done || (e && e.message === "later")) return;
+      const n = area.querySelector(".art-note"); if (n) n.remove();
+      if (!area.querySelector(".art-rest")) area.insertAdjacentHTML("beforeend", `<p class="art-rest"><a href="${esc(it.link)}" target="_blank" rel="noopener">Read the rest on ${esc(it.source)}</a></p>`);
+    }).finally(() => { clearTimeout(slow); if (area.dataset.busy === id) delete area.dataset.busy; });
+  }
+  // A teaser's closing "more…" or "Read more" goes nowhere here.
+  function trimEnd(h) {
+    if (!/(more|continue reading|discuss)/i.test(h)) return h;
+    const d = new DOMParser().parseFromString(h, "text/html");
+    for (const a of [...d.body.querySelectorAll("a")].slice(-3).reverse()) if (/^\W*(read more|more|continue reading|discuss)\b.{0,40}$/i.test(a.textContent.trim())) a.remove();
+    const w = d.createTreeWalker(d.body, 4); let t = null; while (w.nextNode()) if (/[^\s|]/.test(w.currentNode.data)) t = w.currentNode; else if (w.currentNode.data.includes("|")) w.currentNode.data = " ";
+    if (t) t.data = t.data.replace(/\s*(read more|continue reading)\W*$/i, "").replace(/\s*\bmore\s*(…|\.\.\.)\s*$/i, "").replace(/[\s|]+$/, "");
+    return d.body.innerHTML;
+  }
   function fillArticle() {
     const id = view.ids[view.idx], it = allItems().find(i => i.id === id) || (stars[id] && stars[id].it && { body: "", ...stars[id].it, id });
     const card = $("artCard");
     if (!it) { card.innerHTML = `<div class="empty"><strong>Article gone</strong>It dropped out of its feed.</div>`; }
     else {
-      let body = it.body ? cleanHtml(it.body, it.link || location.href) : "";
-      // The story's picture stands on its own above the text, so it leaves the text.
-      const hero = it.img && !badPics.has(id) ? it.img : "", lift = h => hero ? dropPic(h, hero) : h;
-      body = lift(body);
-      const mine = linkKey(it.link), dup = new Set([mine]);
-      const others = storyOf(id).filter(o => { const k = linkKey(o.link); return !dup.has(k) && dup.add(k); });
+      const hero = it.img && !badPics.has(id) ? it.img : "", others = othersOf(it);
       card.innerHTML = `
         <div class="meta"><span class="src">${esc(it.source)}</span><span class="time">${esc(new Date(it.ts).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }))}</span></div>
         <h1${it.title.length < 42 ? ' class="short"' : ""}>${it.link ? `<a class="art-title" href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.title)}</a>` : esc(it.title)}</h1>
         ${hero ? picHtml(hero, 1200, "art-hero") : ""}
-        <div class="art-body" id="artBody">${full[id] && full[id].html || body || (it.snippet ? `<p>${esc(it.snippet)}</p>` : "")}</div>
-        ${it.link ? `<div class="art-acts"><button class="art-open" id="artReader">${full[id] ? "Show feed text" : "Reader View"}</button><a class="art-open" href="${esc(it.link)}" target="_blank" rel="noopener">Open website</a></div>` : ""}
-        <a class="art-open art-ask" id="artAsk" href="claude://claude.ai/new">Ask Claude</a>
-        <p class="ask-web" id="askWeb" hidden>Claude didn't open? <a target="_blank" rel="noopener" href="https://claude.ai/new">Use the website</a></p>
-        ${others.length ? `<div class="also"><h3>Same story</h3>${others.map(o => `<button data-also="${esc(o.id)}"><small>${esc(o.source)}, ${esc(rel(o.ts))}</small>${esc(o.title)}</button>`).join("")}</div>` : ""}
+        <div class="art-body" id="artBody"></div>
+        ${alsoHtml(others, "also")}
         ${view.idx === 0 && view.ids.length > 1 ? `<p class="art-hint">Swipe left for the next article.</p>` : ""}`;
       if (!read[id]) { const now = Date.now(); for (const c of [id, ...storyOf(id).map(i => i.id)]) { read[c] = now; delete tomb[c]; } store.set("tomb", tomb); store.set("read", read); }
-      const rb = $("artReader"); if (rb) rb.onclick = () => toggleReader(it, body);
-      $("artAsk").onclick = () => {
-        $("artAsk").href = "claude://claude.ai/new?q=" + encodeURIComponent(askText(it, 13000));
-        $("askWeb").querySelector("a").href = "https://claude.ai/new?q=" + encodeURIComponent(askText(it, 3000));
-        setTimeout(() => { if ($("askWeb") && !document.hidden) $("askWeb").hidden = false; }, 2500);
-      };
+      fillText($("artBody"), it, true);
+      $("artAsk").onclick = () => askClaude(it, $("artBody"), $("artAsk"));
     }
     const on = !!it && isStarred(it);
     $("artStar").setAttribute("aria-pressed", on); $("artStar").setAttribute("aria-label", on ? "Unstar" : "Star");
@@ -1722,18 +1858,59 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
   // Ask Claude: opens a new chat with the article on screen filled in, ready for
   // a question. Nothing is sent until the person sends it. Claude's link holds
   // about 14,000 characters; the website's address has to stay shorter.
-  function askText(it, max) {
+  function askText(it, area, max) {
     const id = it.id, head = `Article: ${it.title}\nSource: ${it.source}, ${new Date(it.ts).toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" })}\n${it.link ? "Link: " + it.link + "\n" : ""}`;
-    const text = $("artBody").innerText.replace(/\s*more[.…]+\s*$/i, "").replace(/\n{3,}/g, "\n\n").trim();
+    const copy = area.cloneNode(true); for (const n of copy.querySelectorAll(".art-note, .art-rest")) n.remove();
+    for (const n of copy.querySelectorAll("p, li, h2, h3, h4, h5, blockquote, figcaption, div, br")) n.after("\n\n");
+    const text = copy.textContent.replace(/[ \t]+/g, " ").replace(/\s*more[.…]+\s*$/i, "").replace(/ ?\n[ \n]+/g, "\n\n").trim();
     const note = full[id] ? "Article text:" : "Text from the feed, which may be only the start. Open the link if you need the rest:";
     const tail = "\n\nMy question: ", room = max - head.length - note.length - tail.length - 40;
     const cut = text.length > room ? text.slice(0, room).replace(/[\uD800-\uDBFF]$/, "") + "… (cut short)" : text;
     return head + (cut ? `\n${note}\n${cut}` : "") + tail;
   }
-  // Reader View: the article's web page, fetched directly or through a relay,
-  // reduced to its text and pictures by Mozilla's Readability (readability.js,
-  // loaded the first time it's needed). Kept for this session only.
-  const full = {}; // id -> { html } once shown in Reader View
+  function askClaude(it, area, link) {
+    const web = $("pageWeb");
+    web.querySelector("a").href = "https://claude.ai/new?q=" + encodeURIComponent(askText(it, area, 3000));
+    link.href = "claude://claude.ai/new?q=" + encodeURIComponent(askText(it, area, 13000));
+    clearTimeout(webT); webT = setTimeout(() => { if (document.hidden) return; web.hidden = false; webT = setTimeout(() => { web.hidden = true; }, 8000); }, 2500);
+  }
+  let webT = 0;
+  // The whole article. The feed job keeps each story's text on the server, locked
+  // with a key only synced devices have. Without that, the article's web page is
+  // fetched directly or through a relay and reduced to its text and pictures by
+  // Mozilla's Readability (readability.js, loaded the first time it's needed).
+  const full = {}; // id -> { html }, for this session only
+  const missed = new Map(), going = new Map(); // id -> when it last failed; id -> its request
+  let textKey = null;
+  function savedKey() {
+    const k = store.get("textKey", ""); if (!k || !crypto.subtle || !("DecompressionStream" in window)) return Promise.resolve(null);
+    return textKey ||= crypto.subtle.importKey("raw", Uint8Array.from(atob(k), c => c.charCodeAt(0)), "AES-GCM", false, ["decrypt"]).catch(() => null);
+  }
+  async function savedText(link) {
+    const k = linkKey(link), key = await savedKey(); if (!k || !key) return null;
+    const t = withTimeout(9000);
+    try {
+      const r = await fetch(DATA + "x/" + hash(k) + ".bin?t=" + Math.floor(Date.now() / 300000), { signal: t.signal }); if (!r.ok) return null;
+      const b = new Uint8Array(await r.arrayBuffer());
+      const z = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b.subarray(0, 12) }, key, b.subarray(12));
+      const j = JSON.parse(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
+      return j.k === k ? { html: String(j.h || "") } : null;
+    } catch { return null; } finally { t.done(); }
+  }
+  // Pages next to the one on screen only look on the server; the relays are for
+  // the story being read.
+  async function whole(it, here) {
+    const id = it.id, own = textOf(it.body).length;
+    if (Date.now() - (missed.get(id) || 0) < 120000) throw new Error("missed");
+    let ask = going.get(id);
+    if (!ask) going.set(id, ask = savedText(it.link).finally(() => going.delete(id)));
+    const kept = await ask; if (kept && kept.html) { const html = cleanHtml(kept.html, it.link); if (textOf(html).length >= own) return html; }
+    if (own > 2500) return cleanHtml(it.body, it.link);
+    // An empty copy means the site doesn't hand its text out.
+    if (kept) throw new Error("none");
+    if (!here) throw new Error("later");
+    try { return await readerHtml(it.link, it.title); } catch (e) { missed.set(id, Date.now()); throw e; }
+  }
   let readabilityLoad = null;
   function loadReadability() {
     return readabilityLoad ||= new Promise((ok, no) => {
@@ -1758,19 +1935,6 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
     if (textOf(html).length < 200) throw new Error("no article text");
     return html;
   }
-  async function toggleReader(it, feedHtml) {
-    const id = it.id, btn = $("artReader"), area = $("artBody");
-    if (full[id]) { delete full[id]; area.innerHTML = feedHtml || (it.snippet ? `<p>${esc(it.snippet)}</p>` : ""); btn.textContent = "Reader View"; return; }
-    btn.disabled = true; btn.textContent = "Loading…";
-    try {
-      const html = await readerHtml(it.link, it.title);
-      full[id] = { html: it.img && !badPics.has(id) ? dropPic(html, it.img) : html };
-      if (view && view.ids[view.idx] === id) { area.innerHTML = full[id].html; $("artScroll").scrollTop = 0; }
-    } catch {
-      if (view && view.ids[view.idx] === id) area.insertAdjacentHTML("afterbegin", `<p class="art-note">Couldn't load the full article. Try Open website.</p>`);
-    }
-    if (view && view.ids[view.idx] === id && $("artReader")) { $("artReader").disabled = false; $("artReader").textContent = full[id] ? "Show feed text" : "Reader View"; }
-  }
   function openArticle(id) {
     let ids = shownIds(), idx = ids.indexOf(id);
     if (idx < 0) { ids = [id]; idx = 0; } // from the summary, and not a row of its own
@@ -1783,7 +1947,7 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
     if (!view) return;
     const last = view.ids[view.idx];
     view = null; document.documentElement.classList.remove("reading"); $("art").hidden = true; render();
-    if (paged() && last !== pageId) { pageId = last; keepPage(true); pagePos(); }
+    if (paged() && last !== S1.id && S1.items.has(last)) { S1.id = last; keepPage(S1, true); pagePos(S1); }
     if (!fromPop && history.state && history.state.art) history.back();
   }
   const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1866,7 +2030,7 @@ button.art-open { width: 100%; background: none; font: inherit; cursor: pointer;
   // pull to refresh
   const sc = $("scroller"), pull = $("pull");
   let startX = 0, startY = null, dist = 0;
-  sc.addEventListener("touchstart", e => { startY = sc.scrollTop <= 0 ? e.touches[0].clientY : null; startX = e.touches[0].clientX; dist = 0; }, { passive: true });
+  sc.addEventListener("touchstart", e => { const p = paged() && e.target.closest(".page"); startY = (p || sc).scrollTop <= 0 ? e.touches[0].clientY : null; startX = e.touches[0].clientX; dist = 0; }, { passive: true });
   sc.addEventListener("touchmove", e => {
     if (startY == null) return;
     if (!dist && Math.abs(e.touches[0].clientX - startX) > Math.abs(e.touches[0].clientY - startY)) { startY = null; return; }

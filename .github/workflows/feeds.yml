@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [feeds.txt, .github/scripts/fetch_feeds.py, .github/scripts/push_badge.py, .github/scripts/ai_digest.py, .github/scripts/webpush.mjs, .github/workflows/feeds.yml]
+    paths: [feeds.txt, .github/scripts/fetch_feeds.py, .github/scripts/push_badge.py, .github/scripts/ai_digest.py, .github/scripts/webpush.mjs, .github/scripts/full_text.mjs, .github/workflows/feeds.yml]
 
 permissions:
   contents: write
@@ -27,6 +27,8 @@ jobs:
         run: |
           mkdir -p prev
           if git fetch -q --depth=1 origin data; then git archive FETCH_HEAD | tar -x -C prev; fi
+      - name: Get the page reader that full_text.mjs needs
+        run: npm install --silent --no-audit --no-fund --prefix "$RUNNER_TEMP/jsdom" jsdom@31.3.0 || echo "no jsdom; article text will wait"
       - name: Fetch feeds every 20 minutes
         env:
           GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
@@ -40,6 +42,19 @@ jobs:
             gh run list --workflow feeds.yml --limit 20 --json number,status \
               --jq '.[] | select(.status != "completed") | .number' 2>/dev/null | grep -vx "$ME" || true
           }
+          # Put out/ on the data branch as its only commit. The repository in
+          # pub/ remembers the last one, so only what changed is sent.
+          publish() (
+            set -e
+            [ -d pub ] || git init -q -b data pub
+            export GIT_DIR="$PWD/pub/.git" GIT_WORK_TREE="$PWD/out"
+            git add -A .
+            tree=$(git write-tree)
+            if [ "$tree" = "$(git rev-parse -q --verify 'refs/heads/data^{tree}' || true)" ]; then exit 0; fi
+            new=$(git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit-tree "$tree" -m "Feeds $(date -u +%FT%TZ)")
+            git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GH_REPO}.git" "$new:refs/heads/data"
+            git update-ref refs/heads/data "$new"
+          )
           if [ "${{ github.event_name }}" = schedule ] && [ -n "$(others)" ]; then
             echo "Another run is fetching; nothing to do."; exit 0
           fi
@@ -52,16 +67,15 @@ jobs:
             rm -rf out
             if python3 .github/scripts/fetch_feeds.py feeds.txt prev out; then
               python3 .github/scripts/push_badge.py out || echo "push step failed"
-              (
-                cd out
-                git init -q -b data
-                git config user.name "github-actions[bot]"
-                git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-                git add -A
-                git commit -qm "Feeds $(date -u +%FT%TZ)"
-                git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GH_REPO}.git" data
-              ) || echo "publish failed"
-              rm -rf prev out/.git && mv out prev
+              # The article texts kept so far go out with the feeds at once; new
+              # ones follow when they've been fetched.
+              if [ -d prev/x ]; then cp -r prev/x out/x; fi
+              publish || echo "publish failed"
+              if [ -d "$RUNNER_TEMP/jsdom/node_modules/jsdom" ]; then
+                JSDOM_DIR="$RUNNER_TEMP/jsdom" timeout 420 node .github/scripts/full_text.mjs out 300 || echo "text step failed"
+                publish || echo "publish failed"
+              fi
+              rm -rf prev && mv out prev
             else
               echo "fetch failed"
             fi
