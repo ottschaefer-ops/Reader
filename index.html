@@ -80,12 +80,19 @@ button { cursor: pointer; }
 
 .bar {
   display: flex; align-items: center; gap: 0;
-  padding: calc(var(--sat) + 10px) max(12px, var(--sar)) 8px var(--pl);
-  background: var(--bg);
+  padding: calc(var(--sat) + 8px) max(12px, var(--sar)) 0 var(--pl);
+  background: var(--bg); position: relative;
 }
-.bar-title { flex: 1; min-width: 0; margin-right: 4px; }
-.bar h1.long { font-size: 22px; line-height: 1.6; }
-.bar h1 { margin: 0; padding-bottom: 3px; font: var(--w) calc(clamp(27px, 7.6vw, 36px) * var(--ts))/1.2 var(--f-title); letter-spacing: -0.025em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* The tabs are the title: the one that's on is large, the others small beside it. */
+.seg { flex: 1; min-width: 0; height: 50px; display: flex; align-items: baseline; margin-left: calc(-1 * var(--gap)); --big: clamp(27px, 7.6vw, 36px); --gap: 8px; }
+.seg button { border: 0; background: none; padding: 0 var(--gap); min-height: 44px; color: var(--muted); white-space: nowrap; font: var(--w-s) calc(18px * var(--ts))/1.2 var(--f-title); transition: color 0.15s; }
+.seg button[aria-pressed="true"] { color: var(--fg); font-weight: var(--w); font-size: calc(var(--big) * var(--ts)); letter-spacing: -0.025em; }
+@media (max-width: 389px) { .seg { --big: 26px; --gap: 6px; } }
+@media (max-width: 359px) { .seg { --big: 23px; --gap: 5px; } }
+:root.cover .seg { --big: 25px; --gap: 6px; }
+.bar h1 { flex: 1; min-width: 0; margin: 0; padding: 4px 0; font: var(--w) calc(clamp(27px, 7.6vw, 36px) * var(--ts))/1.2 var(--f-title); letter-spacing: -0.025em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar.searching .seg { display: none; }
+.bar:not(.searching) h1 { position: absolute; width: 1px; height: 1px; padding: 0; clip-path: inset(50%); }
 .icon-btn {
   width: 40px; height: 40px; border: 0; background: transparent;
   display: inline-grid; place-items: center; color: var(--accent);
@@ -100,15 +107,15 @@ button { cursor: pointer; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 .tools {
-  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-  padding: 0 var(--pr) 0 var(--pl); border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 8px; min-height: 36px;
+  padding: 0 var(--pr) 4px var(--pl); border-bottom: 1px solid var(--line);
 }
-.seg { display: inline-flex; gap: 22px; }
-.seg button { border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; padding: 10px 0; min-height: 42px; font-size: 14px; color: var(--muted); }
-.seg button[aria-pressed="true"] { color: var(--fg); border-color: var(--fg); }
-.tools .spacer { flex: 1; }
+.where { flex: 1; min-width: 0; }
+.where strong { display: block; font-size: 14px; font-weight: 600; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.where strong[hidden] { display: none; }
+.tools .link-btn { white-space: nowrap; }
 .link-btn { border: 0; background: none; color: var(--accent); font-size: 14px; padding: 6px 2px; }
-.status { display: block; min-height: 17px; margin-top: 1px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.status { display: block; min-height: 17px; line-height: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 .scroller { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; position: relative; container: pane / size; }
 .pull { height: 0; overflow: hidden; display: grid; place-items: center; color: var(--muted); font-size: 13px; transition: height 0.2s; }
@@ -205,8 +212,8 @@ button { cursor: pointer; }
 .star[aria-pressed="true"], .foot .star[aria-pressed="true"] { color: var(--star); }
 .star[aria-pressed="true"] svg { fill: currentColor; }
 .art-bar .star { padding: 8px; }
-.seg button.seg-star { padding: 0 3px; display: inline-grid; place-items: center; }
-.seg-star svg { width: 16px; height: 16px; fill: none; }
+.seg button.seg-star svg { display: inline-block; width: 17px; height: 17px; fill: none; transform: translateY(2px); }
+.seg button.seg-star[aria-pressed="true"] svg { width: 26px; height: 26px; stroke-width: 1.2; fill: currentColor; transform: translateY(4px); }
 .seg-star[aria-pressed="true"] svg { fill: currentColor; }
 
 .empty { padding: 48px 24px; text-align: center; color: var(--muted); }
@@ -367,7 +374,12 @@ button { cursor: pointer; }
       <button class="icon-btn" id="sideBtn" aria-label="Hide feeds" aria-pressed="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
       </button>
-      <div class="bar-title"><h1 id="heading">All</h1><span class="status" id="status"></span></div>
+      <div class="seg" role="group" aria-label="Show">
+        <button id="fAll" aria-pressed="true">All</button>
+        <button id="fUnread" aria-pressed="false">Unread</button>
+        <button id="fStar" class="seg-star" aria-pressed="false" aria-label="Starred"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
+      </div>
+      <h1 id="heading">All</h1>
       <a class="icon-btn" id="askBtn" href="claude://claude.ai/new" aria-label="Ask Claude about this story" title="Ask Claude about this story" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v11h-8.5L7 20.5v-4H4z"/><path d="M8.5 9.5h7M8.5 12.7h4.5"/></svg></a>
       <button class="icon-btn" id="searchBtn" aria-label="Search" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
@@ -386,12 +398,7 @@ button { cursor: pointer; }
     </form>
     <p class="search-note" id="searchNote" aria-live="polite" hidden></p>
     <div class="tools" id="tools">
-      <div class="seg" role="group" aria-label="Show">
-        <button id="fAll" aria-pressed="true">All</button>
-        <button id="fUnread" aria-pressed="false">Unread</button>
-        <button id="fStar" class="seg-star" aria-pressed="false" aria-label="Starred"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
-      </div>
-      <span class="spacer"></span>
+      <div class="where"><strong id="feedName" hidden></strong><span class="status" id="status"></span></div>
       <span class="page-pos" id="pagePos"></span>
       <button class="link-btn" id="markAll">Mark all read</button>
     </div>
@@ -982,7 +989,7 @@ button { cursor: pointer; }
   const TOPICS = { Rivian: /rivian/i, Apple: /9to5mac|appleinsider/i, Porsche: /porsche/i };
   const topicFeeds = name => TOPICS[name] ? feeds.filter(f => TOPICS[name].test(f.title + " " + f.url)) : [];
   const topicOf = sel => /^t:/.test(sel) ? sel.slice(2) : "";
-  // The big title: a feed's name, or for everything, the tab that's on.
+  // The page's name for screen readers; on screen the tabs are the title.
   const bigName = sel => sel === "all" ? { unread: "Unread", starred: "Starred" }[filter] || "All" : pickName(sel);
   function pickName(sel) { const f = feeds.find(x => x.id === sel), v = viewOf(sel); return f ? f.title : v ? v.words.join(", ") : topicOf(sel) || (sel === "digest" ? "Morning digest" : "All articles"); }
   function scopeRaw(sel = selected) {
@@ -1191,7 +1198,7 @@ button { cursor: pointer; }
     if (!on) { host.textContent = ""; S2.no = 0; S2.id = null; pagePos(S2); return; }
     const shown = listed(sel); S2.items = new Map(shown.map(i => [i.id, i]));
     if (filter === "unread") for (const i of shown) held.add(i.id);
-    $("rowName").textContent = bigName(sel);
+    $("rowName").textContent = pickName(sel);
     const opt = (v, t) => `<option value="${esc(v)}"${v === sel ? " selected" : ""}>${esc(t)}</option>`, topics = Object.keys(TOPICS).filter(t => topicFeeds(t).length > 1);
     const html = opt("all", "All articles") + topics.map(t => opt("t:" + t, t)).join("") + prefs.views.map(v => opt("v:" + v.id, v.words.join(", "))).join("") + feeds.map(f => opt(f.id, f.title || f.url)).join("");
     if ($("rowSel").html !== html) { $("rowSel").innerHTML = html; $("rowSel").html = html; }
@@ -1205,8 +1212,9 @@ button { cursor: pointer; }
     const whole = filter === "starred" ? shown : scoped(), view1 = viewOf(selected), digest = selected === "digest" && filter !== "starred" && !searching;
     const keys = starredKeys();
     const f = feeds.find(x => x.id === selected);
-    $("heading").textContent = bigName(selected);
-    $("heading").classList.toggle("long", $("heading").textContent.length > 14 && innerWidth < 720);
+    $("heading").textContent = searching ? "Search" : bigName(selected);
+    $("heading").parentElement.classList.toggle("searching", searching);
+    $("feedName").textContent = pickName(selected); $("feedName").hidden = selected === "all";
     $("tools").hidden = searching; $("searchBar").hidden = !searching;
     $("searchBtn").setAttribute("aria-expanded", searching);
     $("searchNote").hidden = !searching;
