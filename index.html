@@ -162,7 +162,7 @@ button { cursor: pointer; }
 :root.cover .edge { width: var(--col); }
 @container pane (min-width: 420px) { .edge svg { width: 18px; height: 18px; box-sizing: content-box; padding: 7px 6px 7px 8px; border: 1px solid var(--line); border-radius: 50%; background: var(--bg); } }
 @media (min-width: 720px) and (min-height: 540px) { @container pane (min-width: 640px) { .edge { width: 11%; } .edge svg { width: 22px; height: 22px; padding: 11px 10px 11px 12px; } } }
-/* A tall iPad: two rows of pages, each with its own feed, swiped separately. */
+/* Two rows of pages, each with its own feed, swiped separately (off: see TWO_ROWS). */
 .row-head { display: none; }
 .rows { display: flex; flex-direction: column; }
 .rows > .strip { flex: 1 1 0; min-height: 0; height: auto; width: 100%; }
@@ -357,9 +357,9 @@ button { cursor: pointer; }
     .page .thumb { grid-column: 2; grid-row: 1 / 5; width: auto; margin: 0; position: sticky; top: 0; align-self: start; height: calc(100cqh - 92px); }
     .page .thumb img { height: 100%; max-height: none; object-fit: cover; object-position: center; }
     .page .text { padding-top: 26px; }
-    /* In two rows there's room for the whole photo. */
-    .rows .page { padding: 30px 0 32px; } .rows .page .thumb { height: auto; } .rows .page .thumb img { height: auto; max-height: calc(50cqh - 100px); object-fit: contain; object-position: right top; }
-    .rows .page > .head h2 { font-size: calc(clamp(28px, 3.7cqw, 42px) * var(--ts)); } .rows .page > .head h2.short { font-size: calc(clamp(34px, 4.6cqw, 54px) * var(--ts)); } .rows .page > .head h2.long { font-size: calc(clamp(25px, 3.1cqw, 36px) * var(--ts)); }
+    /* An upright iPad: the whole photo, and smaller headlines than on its side. */
+    .upright .page { padding: 30px 0 32px; } .upright .page .thumb { height: auto; } .upright .page .thumb img { height: auto; max-height: calc(100cqh - 92px); object-fit: contain; object-position: right top; }
+    .upright .page > .head h2 { font-size: calc(clamp(28px, 3.7cqw, 42px) * var(--ts)); } .upright .page > .head h2.short { font-size: calc(clamp(34px, 4.6cqw, 54px) * var(--ts)); } .upright .page > .head h2.long { font-size: calc(clamp(25px, 3.1cqw, 36px) * var(--ts)); }
   }
 }
 @media (min-width: 1000px) and (min-height: 540px) { .side { width: 330px; } }
@@ -1102,14 +1102,16 @@ button { cursor: pointer; }
   }
 
   // ---------- pages ----------
-  // A strip of pages, swiped sideways. A tall iPad shows two of them: the picked
-  // feed, and a second one with a pick of its own.
+  // A strip of pages, swiped sideways. An upright iPad gives one story the whole
+  // screen. With TWO_ROWS on it shows two strips instead: the picked feed, and a
+  // second one with a pick of its own.
+  const TWO_ROWS = false;
   const strips = [["list", "pagePos", "askBtn"], ["list2", "pagePos2", "askBtn2"]].map(([a, b, c]) => ({ host: $(a), box: $(a).parentElement, pos: $(b), ask: $(c), id: null, no: 0, items: new Map(), near: 0 }));
   const [S1, S2] = strips;
   let row2 = store.get("row2", ""), lastStrip = S1;
   const tall = matchMedia("(orientation: portrait) and (min-width: 720px) and (min-height: 900px)");
   tall.addEventListener("change", () => { render(); });
-  const rowsOn = () => paged() && tall.matches;
+  const rowsOn = () => TWO_ROWS && paged() && tall.matches;
   function rowPick() {
     const ok = sel => viewOf(sel) || topicFeeds(topicOf(sel)).length || feeds.some(f => f.id === sel) || sel === "all";
     return ok(row2) ? row2 : topicFeeds("Rivian").length ? "t:Rivian" : feeds.length ? feeds[feeds.length - 1].id : "all";
@@ -1224,7 +1226,7 @@ button { cursor: pointer; }
     $("fStar").setAttribute("aria-pressed", filter === "starred");
     $("markAll").hidden = filter === "starred" || !whole.some(i => !read[i.id]);
     const pages = paged(), LIST_ICON = "M4 5h5v5H4zM4 14h5v5H4zM13 6.5h7M13 15.5h7", PAGE_ICON = "M4 4h11v16H4zM19 6v12";
-    $("list").classList.toggle("pages", pages); $("scroller").classList.toggle("paged", pages);
+    $("list").classList.toggle("pages", pages); $("scroller").classList.toggle("paged", pages); $("scroller").classList.toggle("upright", pages && tall.matches);
     $("layoutBtn").hidden = searching || digest;
     if ($("layoutBtn").dataset.to !== (layout === "pages" ? "list" : "pages")) {
       const to = $("layoutBtn").dataset.to = layout === "pages" ? "list" : "pages", name = to === "list" ? "Show as a list" : "Show as pages";
