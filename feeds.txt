@@ -16,3 +16,9 @@ https://electrek.co/guides/rivian/feed/ | Electrek - Rivian
 https://all3dp.com/feed/newsfeed | All3DP
 https://www.oneusefulthing.org/feed https://www.oneusefulthing.org/ | One Useful Thing
 https://github.com/homebridge/homebridge/releases.atom | Homebridge updates
+https://www.understandingai.org/feed https://www.understandingai.org/ | Understanding AI
+https://spacecityweather.com/feed/ https://spacecityweather.com/ | Space City Weather
+https://blog.bambulab.com/rss/ https://blog.bambulab.com/ | Bambu Lab Blog
+https://mrmacintosh.com/feed/ https://mrmacintosh.com/ | Mr. Macintosh
+https://simonwillison.net/atom/entries/ https://simonwillison.net/ | Simon Willison
+https://awealthofcommonsense.com/feed/ https://awealthofcommonsense.com/ | A Wealth of Common Sense
