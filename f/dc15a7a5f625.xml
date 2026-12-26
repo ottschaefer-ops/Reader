@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="en-US">
+  <id>tag:github.com,2008:https://github.com/homebridge/homebridge/releases</id>
+  <link type="text/html" rel="alternate" href="https://github.com/homebridge/homebridge/releases"/>
+  <link type="application/atom+xml" rel="self" href="https://github.com/homebridge/homebridge/releases.atom"/>
+  <title>Release notes from homebridge</title>
+  <updated>2026-12-20T15:51:39Z</updated>
+  <entry>
+    <id>tag:github.com,2008:Repository/27388642/v2.6.0</id>
+    <updated>2026-12-20T19:05:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/homebridge/homebridge/releases/tag/v2.6.0"/>
+    <title>v2.6.0</title>
+    <content type="html">&lt;h2&gt;Major new features&lt;/h2&gt;
+&lt;h3&gt;📷 iOS 27 cameras (&lt;a href=&quot;https://github.com/homebridge/HAP-NodeJS/releases/tag/v2.4.0&quot;&gt;HAP-NodeJS 2.4.0&lt;/a&gt;)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Live views&lt;/strong&gt; at several quality levels at home, and over WebRTC when away.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Recordings&lt;/strong&gt; that the camera uploads itself.&lt;/li&gt;
+&lt;li&gt;Plugins need an update to offer this: see &lt;a href=&quot;https://github.com/homebridge/HAP-NodeJS/blob/v2.4.0/guides/UpgradingCameraPlugins.md&quot;&gt;Upgrading camera plugins&lt;/a&gt;. Cameras set up the existing way keep working.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;🧩 For plugin developers&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Change a running camera&#39;s options&lt;/strong&gt; without restarting Homebridge, with &lt;code&gt;replaceController&lt;/code&gt; (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7069445650&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/4081&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/homebridge/homebridge/pull/4081/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/pull/4081&quot;&gt;#4081&lt;/a&gt;).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;API changes&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;New &lt;code&gt;PlatformAccessory.replaceController(controller, replacement)&lt;/code&gt; (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7069445650&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/4081&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/homebridge/homebridge/pull/4081/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/pull/4081&quot;&gt;#4081&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;Some camera types changed in HAP-NodeJS 2.4.0, so a TypeScript plugin may need small changes before it builds again. See its &lt;a href=&quot;https://github.com/homebridge/HAP-NodeJS/releases/tag/v2.4.0&quot;&gt;upgrade notes&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Matter: if a plugin only has a &lt;code&gt;moveToLevel&lt;/code&gt; handler, a level change that also turns the accessory on or off now calls its &lt;code&gt;on&lt;/code&gt; or &lt;code&gt;off&lt;/code&gt; handler afterwards. To do both in one handler, add &lt;code&gt;moveToLevelWithOnOff&lt;/code&gt;. See &lt;a href=&quot;https://developers.homebridge.io/#/matter-device-type/DimmableLight&quot; rel=&quot;nofollow&quot;&gt;DimmableLight&lt;/a&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Other changes&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;HomeKit: every bridge, and every accessory published on its own, raises its configuration number once at its first start on 2.6.0. The Home app reads the accessory again. Pairings, rooms and names stay.&lt;/li&gt;
+&lt;li&gt;HomeKit: home members who aren&#39;t admins can no longer change a few admin-only settings, such as a camera&#39;s audio recording.&lt;/li&gt;
+&lt;li&gt;HomeKit: the log can show warnings which were silent before, about how a plugin declared a characteristic. Report one to the plugin&#39;s author.&lt;/li&gt;
+&lt;li&gt;Matter: level commands reach a plugin only when they are carried out, and no longer call its on/off handlers as well when it has its own with-on/off level handler.&lt;/li&gt;
+&lt;li&gt;Matter: a plugin is told to stop identifying when an effect ends early, and warned when it registers a level outside the accessory&#39;s range.&lt;/li&gt;
+&lt;li&gt;Matter: the log says why the bridge refused an accessory, such as a duplicate UUID.&lt;/li&gt;
+&lt;li&gt;Matter: a bridge&#39;s announced name is kept within the 32 bytes allowed (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7118630369&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/4085&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/homebridge/homebridge/pull/4085/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/pull/4085&quot;&gt;#4085&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;Docs: QNAP added to the readme&#39;s install list (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7073859552&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/4082&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/homebridge/homebridge/pull/4082/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/pull/4082&quot;&gt;#4082&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;Dependencies: &lt;code&gt;@homebridge/hap-nodejs&lt;/code&gt; 2.4.0, &lt;code&gt;@matter/main&lt;/code&gt; / &lt;code&gt;@matter/nodejs&lt;/code&gt; 0.18.2.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Thanks to &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/hjdhjd/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/hjdhjd&quot;&gt;@hjdhjd&lt;/a&gt; and &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/tasict/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/tasict&quot;&gt;@tasict&lt;/a&gt; for their contributions.&lt;/p&gt;
+&lt;h2&gt;What&#39;s Changed&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;v2.6.0 by &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/NorthernMan54/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/NorthernMan54&quot;&gt;@NorthernMan54&lt;/a&gt; in &lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;7123620926&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/4087&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/homebridge/homebridge/pull/4087/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/pull/4087&quot;&gt;#4087&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a class=&quot;commit-link&quot; href=&quot;https://github.com/homebridge/homebridge/compare/v2.5.1...v2.6.0&quot;&gt;&lt;tt&gt;v2.5.1...v2.6.0&lt;/tt&gt;&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/27388642/v2.5.1</id>
+    <updated>2026-11-29T14:24:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/homebridge/homebridge/releases/tag/v2.5.1"/>
+    <title>v2.5.1</title>
+    <content type="html">&lt;h2&gt;Summary&lt;/h2&gt;
+&lt;p&gt;Homebridge 2.5.1 is mostly a Matter fix release: 190 fixes, most of them in the Matter bridge (state restore, mode/level/toggle handlers, window coverings, robot vacuums, storage and pairing), plus child bridge stability fixes and a start-up check for damaged accessory caches. It moves to HAP-NodeJS 2.3.1 (ciao 1.4.1, bonjour-hap 3.11.1, fast-srp-hap 2.0.5) and matter.js 0.18.1. Node 22.12+, 24 and 26 are supported, as in 2.5.0.&lt;/p&gt;
+&lt;h2&gt;API changes&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;New &lt;code&gt;homebridge/matter&lt;/code&gt; entry for the Matter values; the same values on the main entry are deprecated.&lt;/li&gt;
+&lt;li&gt;More hap-nodejs enums and types exported from homebridge (for example &lt;code&gt;MDNSAdvertiser&lt;/code&gt;, &lt;code&gt;HAPConnection&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;TypeScript plugins can call &lt;code&gt;api.once&lt;/code&gt;, &lt;code&gt;api.off&lt;/code&gt; and &lt;code&gt;api.removeListener&lt;/code&gt; without a cast.&lt;/li&gt;
+&lt;li&gt;Matter: a handler can answer a mode change, vacuum, media or key command with its own status; thermostats report unoccupied setpoint changes; enums of ten more clusters are reachable through &lt;code&gt;api.matter.types&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Deprecated (docs only, no behaviour change): &lt;code&gt;api.version&lt;/code&gt;, &lt;code&gt;MatterAccessory.getState&lt;/code&gt;, the Matter &lt;code&gt;ready&lt;/code&gt; event. The bridge &lt;code&gt;hap&lt;/code&gt; option is now marked deprecated only in its boolean form.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Other changes&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Matter: many fixes to state and context restore, handler dispatch (level, toggle, mode, lock, fan, thermostat), window coverings, robot vacuums, storage locks and pairing reports; repeated error wrapping and unused helpers removed.&lt;/li&gt;
+&lt;li&gt;Child bridges: a UI-requested restart is no longer counted as a crash; a refused accessory no longer stops the bridge; bridges stopped by hand are handled at shutdown.&lt;/li&gt;
+&lt;li&gt;Accessory cache: start with a damaged cache file and keep the good backup when restoring.&lt;/li&gt;
+&lt;li&gt;CI: a Validate Start workflow packs, installs and starts the bridge on Node 22 and 26 (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6517418905&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/4055&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/homebridge/homebridge/pull/4055/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/pull/4055&quot;&gt;#4055&lt;/a&gt;); upstream Homebridge dependencies refresh daily on alpha and beta (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6515985082&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/4053&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/homebridge/homebridge/pull/4053/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/pull/4053&quot;&gt;#4053&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;Dependencies: &lt;code&gt;@homebridge/hap-nodejs&lt;/code&gt; 2.3.1, &lt;code&gt;@matter/main&lt;/code&gt; / &lt;code&gt;@matter/nodejs&lt;/code&gt; 0.18.1, plus minor dependency updates.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Thanks to &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/zerafachris/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/zerafachris&quot;&gt;@zerafachris&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/stalinCCCP415/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/stalinCCCP415&quot;&gt;@stalinCCCP415&lt;/a&gt; and &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/inakietxeba/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/inakietxeba&quot;&gt;@inakietxeba&lt;/a&gt; for their contributions.&lt;/p&gt;</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/27388642/v2.5.0</id>
+    <updated>2026-11-01T14:38:07Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/homebridge/homebridge/releases/tag/v2.5.0"/>
+    <title>v2.5.0</title>
+    <content type="html">&lt;h3&gt;Changes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;fix: guard child bridge shutdown before bridgeService is assigned (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5228762443&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/3999&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/homebridge/homebridge/pull/3999/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/pull/3999&quot;&gt;#3999&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/SAY-5/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/SAY-5&quot;&gt;@SAY-5&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;perf: reduce plugin discovery filesystem calls (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5241263516&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/4000&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/homebridge/homebridge/pull/4000/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/pull/4000&quot;&gt;#4000&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/n0rt0nthec4t/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/n0rt0nthec4t&quot;&gt;@n0rt0nthec4t&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;perf: index accessory operations (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5273066891&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/4003&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/homebridge/homebridge/pull/4003/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/pull/4003&quot;&gt;#4003&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/n0rt0nthec4t/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/n0rt0nthec4t&quot;&gt;@n0rt0nthec4t&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;perf: remove shell from npm prefix lookup (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5273098217&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/4004&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/homebridge/homebridge/pull/4004/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/pull/4004&quot;&gt;#4004&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/n0rt0nthec4t/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/n0rt0nthec4t&quot;&gt;@n0rt0nthec4t&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;test: restore and enforce type checking (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5273191039&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/4005&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/homebridge/homebridge/pull/4005/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/pull/4005&quot;&gt;#4005&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/n0rt0nthec4t/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/n0rt0nthec4t&quot;&gt;@n0rt0nthec4t&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;feat: expose RVC direct mode change capability (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5252286198&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/4001&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/homebridge/homebridge/pull/4001/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/pull/4001&quot;&gt;#4001&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/jbwhy/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/jbwhy&quot;&gt;@jbwhy&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;fix: validate stored Matter credentials (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5284907769&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/4006&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/homebridge/homebridge/pull/4006/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/pull/4006&quot;&gt;#4006&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/n0rt0nthec4t/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/n0rt0nthec4t&quot;&gt;@n0rt0nthec4t&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;perf: cache Homebridge package metadata (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5284920849&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/4007&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/homebridge/homebridge/pull/4007/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/pull/4007&quot;&gt;#4007&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/n0rt0nthec4t/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/n0rt0nthec4t&quot;&gt;@n0rt0nthec4t&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;fix: coalesce child bridge port requests (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5284936814&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/4008&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/homebridge/homebridge/pull/4008/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/pull/4008&quot;&gt;#4008&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/n0rt0nthec4t/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/n0rt0nthec4t&quot;&gt;@n0rt0nthec4t&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;fix(matter): report a plugin&#39;s manufacturer and model on an external matter accessory&lt;/li&gt;
+&lt;li&gt;fix(matter): keep a restored accessory&#39;s owner, so the cache stops losing it on alternate restarts&lt;/li&gt;
+&lt;li&gt;fix(matter): re-arm state monitoring on child bridge start, so the ui keeps showing changes (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5161949276&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/3993&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/homebridge/homebridge/issues/3993/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/issues/3993&quot;&gt;#3993&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;chore(deps): dependency updates&lt;/li&gt;
+&lt;li&gt;fix(matter): keep the cluster features a plugin chose when homebridge attaches its handlers&lt;/li&gt;
+&lt;li&gt;fix(matter): restore a cached accessory with the cluster features the plugin composed&lt;/li&gt;
+&lt;li&gt;fix(matter): show a thermostat&#39;s temperature when it registers after the bridge is online&lt;/li&gt;
+&lt;li&gt;feat(matter): turn on fan auto mode when a fan declares a sequence that offers it&lt;/li&gt;
+&lt;li&gt;feat(matter): add auto mode to a room air conditioner that starts in auto or declares a deadband&lt;/li&gt;
+&lt;li&gt;feat(matter): let an air quality sensor report every level, not only good and poor&lt;/li&gt;
+&lt;li&gt;feat(matter): add the water heater device type, with mode and boost handlers&lt;/li&gt;
+&lt;li&gt;fix(matter): keep a light&#39;s lighting feature on its on/off cluster when handlers are attached&lt;/li&gt;
+&lt;li&gt;docs(matter): say which clusters the media player device type actually carries&lt;/li&gt;
+&lt;li&gt;fix(matter): pass accessory information to the UI (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5596794698&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/4019&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/homebridge/homebridge/pull/4019/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/pull/4019&quot;&gt;#4019&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/thecloudseeker/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/thecloudseeker&quot;&gt;@thecloudseeker&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;fix(matter): keep uniqueId when re-registering a restored accessory (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5596907608&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/4020&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/homebridge/homebridge/pull/4020/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/pull/4020&quot;&gt;#4020&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/thecloudseeker/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/thecloudseeker&quot;&gt;@thecloudseeker&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;fix: read matter.js native fabric storage to report commissioned state (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5663836607&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/4021&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/homebridge/homebridge/pull/4021/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/pull/4021&quot;&gt;#4021&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/AxelDreemurr/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/AxelDreemurr&quot;&gt;@AxelDreemurr&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;fix(matter): preserve accessory cache on read errors (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5858307679&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/4023&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/homebridge/homebridge/pull/4023/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/pull/4023&quot;&gt;#4023&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/ethanjnrg/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/ethanjnrg&quot;&gt;@ethanjnrg&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;fix(matter): skip malformed accessory cache entries (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5858972361&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/4024&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/homebridge/homebridge/pull/4024/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/pull/4024&quot;&gt;#4024&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/ethanjnrg/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/ethanjnrg&quot;&gt;@ethanjnrg&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;fix(matter): report cache save failures without blocking shutdown (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5858973586&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/4025&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/homebridge/homebridge/pull/4025/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/pull/4025&quot;&gt;#4025&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/ethanjnrg/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/ethanjnrg&quot;&gt;@ethanjnrg&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;fix(matter): fall back to matter.js when a ColorControl handler is missing (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5906376758&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/4028&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/homebridge/homebridge/pull/4028/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/pull/4028&quot;&gt;#4028&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/cestercian/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/cestercian&quot;&gt;@cestercian&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;fix(matter): stop the ui&#39;s light commands failing when sent together or without options (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5907216244&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/4029&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/homebridge/homebridge/issues/4029/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/issues/4029&quot;&gt;#4029&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;fix(matter): show a newly registered accessory in the ui without a restart (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5515876640&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/4013&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/homebridge/homebridge/issues/4013/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/issues/4013&quot;&gt;#4013&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;docs(matter): say a restored accessory needs registering again, and keeps its cached state (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5515893979&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/4015&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/homebridge/homebridge/issues/4015/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/issues/4015&quot;&gt;#4015&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;fix(matter): shorten an accessory&#39;s over-long name, model or serial and say which (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5515980312&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/4016&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/homebridge/homebridge/issues/4016/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/issues/4016&quot;&gt;#4016&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;chore(deps): update matter.js to v0.18.0, with the changes its new checks need&lt;/li&gt;
+&lt;li&gt;feat(api): expose bridge HAP enablement to plugins (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6017131115&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/4037&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/homebridge/homebridge/pull/4037/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/pull/4037&quot;&gt;#4037&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/n0rt0nthec4t/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/n0rt0nthec4t&quot;&gt;@n0rt0nthec4t&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;feat(api): add isMatterExternalsOnly to match isHapExternalsOnly&lt;/li&gt;
+&lt;li&gt;fix(matter): only enable matter for main bridge plugins when the main bridge uses it&lt;/li&gt;
+&lt;li&gt;fix: keep external accessory ports off the ports bridges are configured to use (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6006509346&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/4035&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/homebridge/homebridge/issues/4035/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/issues/4035&quot;&gt;#4035&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;fix(matter): resolve register and unregister once the bridge has finished (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5970036083&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/4033&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/homebridge/homebridge/issues/4033/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/issues/4033&quot;&gt;#4033&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;fix(matter): give a power source with no battery the wired feature, so it registers&lt;/li&gt;
+&lt;li&gt;fix(matter): build a composed accessory together with its parts&lt;/li&gt;
+&lt;li&gt;feat(matter): add solar, battery, ev charger, meter and tariff device types (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5978762601&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/4034&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/homebridge/homebridge/issues/4034/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/issues/4034&quot;&gt;#4034&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;fix: accept a config.json that starts with a UTF-8 BOM (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;6064873497&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/4039&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/homebridge/homebridge/pull/4039/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/pull/4039&quot;&gt;#4039&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/b84330808/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/b84330808&quot;&gt;@b84330808&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;chore(docs): regenerate docs for &lt;code&gt;v2.5.0&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Homebridge Dependencies&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;@homebridge/hap-nodejs&lt;/code&gt; @ &lt;code&gt;v2.3.0&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Matter Dependencies&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;@matter/main&lt;/code&gt; @ &lt;code&gt;v0.18.0&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/27388642/v2.4.0</id>
+    <updated>2026-08-16T11:20:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/homebridge/homebridge/releases/tag/v2.4.0"/>
+    <title>v2.4.0</title>
+    <content type="html">&lt;h3&gt;Changes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;chore(deps): dependency updates&lt;/li&gt;
+&lt;li&gt;fix(matter): echo the control correlationId so the ui stops retrying successful commands&lt;/li&gt;
+&lt;li&gt;refactor(matter): collapse the three identical rvc operational command handlers into one&lt;/li&gt;
+&lt;li&gt;fix(matter): keep a restored colour light&#39;s colour features, so it stops failing on every restart&lt;/li&gt;
+&lt;li&gt;fix(matter): only warn about a cluster the plugin actually supplies handlers for&lt;/li&gt;
+&lt;li&gt;feat(matter): expose the device type requirements, so a plugin can choose its own cluster features&lt;/li&gt;
+&lt;li&gt;feat(matter): send each cluster&#39;s feature map to the ui, so it can offer only the controls a device has&lt;/li&gt;
+&lt;li&gt;fix(matter): send the feature map for accessory parts too, not just the accessory&lt;/li&gt;
+&lt;li&gt;fix(matter): keep a whole matter message in the debug log, so a report&#39;s value is not cut off (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;4893497735&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/3958&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/homebridge/homebridge/issues/3958/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/issues/3958&quot;&gt;#3958&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;fix(matter): stop a brightness command failing on a dimmable light by writing the on/off state twice (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5161949276&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/3993&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/homebridge/homebridge/issues/3993/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/issues/3993&quot;&gt;#3993&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;fix(matter): keep an accessory&#39;s endpoint when a plugin updates it, so state updates keep working&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Homebridge Dependencies&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;@homebridge/hap-nodejs&lt;/code&gt; @ &lt;code&gt;v2.2.2&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Matter Dependencies&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;@matter/main&lt;/code&gt; @ &lt;code&gt;v0.17.9&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/27388642/v2.3.1</id>
+    <updated>2026-08-10T20:52:59Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/homebridge/homebridge/releases/tag/v2.3.1"/>
+    <title>v2.3.1</title>
+    <content type="html">&lt;h3&gt;Changes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;fix(matter): stop rejecting the bridge&#39;s own storage path on windows (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5107276049&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/3987&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/homebridge/homebridge/issues/3987/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/issues/3987&quot;&gt;#3987&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Homebridge Dependencies&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;@homebridge/hap-nodejs&lt;/code&gt; @ &lt;code&gt;v2.2.0&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Matter Dependencies&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;@matter/main&lt;/code&gt; @ &lt;code&gt;v0.17.9&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/27388642/backup/beta-2.3.1-2026-08-10</id>
+    <updated>2026-08-10T06:50:47Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/homebridge/homebridge/releases/tag/backup%2Fbeta-2.3.1-2026-08-10"/>
+    <title>backup/beta-2.3.1-2026-08-10</title>
+    <content type="html">&lt;p&gt;fix(matter): stop rejecting the bridge&#39;s own storage path on windows …&lt;/p&gt;</content>
+    <author>
+      <name>bwp91</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/43026681?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/27388642/v2.3.0</id>
+    <updated>2026-08-08T07:40:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/homebridge/homebridge/releases/tag/v2.3.0"/>
+    <title>v2.3.0</title>
+    <content type="html">&lt;h3&gt;&lt;g-emoji class=&quot;g-emoji&quot; alias=&quot;warning&quot;&gt;⚠️&lt;/g-emoji&gt; HAP-NodeJS Changes&lt;/h3&gt;
+&lt;p&gt;Homebridge v2.3.0 ships HAP-NodeJS v2.2.0, which replaces the unmaintained &lt;code&gt;node-persist&lt;/code&gt; with a small built-in file storage.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;For Homebridge Users:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Your saved data is not touched — the on-disk format is identical, and nothing is migrated or rewritten.&lt;/li&gt;
+&lt;li&gt;There is a small chance that a plugin uses one of the storage methods that has been removed, in which case that plugin will stop working on this version. This should be rare, but it is possible. If a plugin starts misbehaving after updating, you can safely go back to Homebridge v2.2.1 while it is fixed — because the file format has not changed, nothing is lost by downgrading, and your pairings and accessories come back exactly as they were.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;For Plugin Developers:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;If your plugin calls &lt;code&gt;HAPStorage.storage()&lt;/code&gt;, it can now only do four things. &lt;code&gt;HAPStorage&lt;/code&gt; is exported from &lt;code&gt;homebridge&lt;/code&gt;, so some plugins reach for it to store their own data. The object it returns now supports &lt;code&gt;initSync&lt;/code&gt;, &lt;code&gt;getItem&lt;/code&gt;, &lt;code&gt;setItemSync&lt;/code&gt; and &lt;code&gt;removeItemSync&lt;/code&gt;. Every other method from the old API throws an error that names the method and explains why.&lt;/li&gt;
+&lt;li&gt;Three smaller changes on those four:
+&lt;ul&gt;
+&lt;li&gt;Keys must be plain file names — no &lt;code&gt;/&lt;/code&gt; in them, and no leading dot. A key like &lt;code&gt;my-plugin/device-1&lt;/code&gt; has to become something like &lt;code&gt;my-plugin-device-1&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;initSync({ dir })&lt;/code&gt; needs an absolute path. A relative one used to be quietly resolved inside &lt;code&gt;node_modules&lt;/code&gt;, where the data was lost at the next install.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;getItem(key, callback)&lt;/code&gt; throws. Use &lt;code&gt;await getItem(key)&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Everything else is unchanged. &lt;code&gt;api.user.storagePath()&lt;/code&gt; and &lt;code&gt;api.user.persistPath()&lt;/code&gt; behave exactly as before, and a plugin running its own &lt;code&gt;node-persist&lt;/code&gt; instance against the storage directory keeps working, because the file format has not changed.&lt;/p&gt;
+&lt;h3&gt;Changes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;feat: make identifying material in bonjour configurable (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;4928060549&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/3965&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/homebridge/homebridge/pull/3965/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/pull/3965&quot;&gt;#3965&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/naterator/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/naterator&quot;&gt;@naterator&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;fix(matter): compose PowerSource for all device types (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;4941754909&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/3968&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/homebridge/homebridge/pull/3968/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/pull/3968&quot;&gt;#3968&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/zbuc/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/zbuc&quot;&gt;@zbuc&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;fix(matter): restore cached accessories into the bridge before going online (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;4943451149&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/3969&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/homebridge/homebridge/pull/3969/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/pull/3969&quot;&gt;#3969&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/keremerkan/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/keremerkan&quot;&gt;@keremerkan&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;feat(matter): expose matter status errors on &lt;code&gt;api.matter.status&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;feat(matter): detect thermostat features from the declared setpoints&lt;/li&gt;
+&lt;li&gt;fix(matter): read cluster features from the behavior, not the cluster&lt;/li&gt;
+&lt;li&gt;fix(matter): retry Matter server start on transient storage-lock contention&lt;/li&gt;
+&lt;li&gt;fix(matter): retry parts-list notification on synchronous lock contention&lt;/li&gt;
+&lt;li&gt;fix(matter): reject bridged registrations that arrive before the server is running&lt;/li&gt;
+&lt;li&gt;test(matter): cover cache-restore attach-in-place and pre-online ordering&lt;/li&gt;
+&lt;li&gt;fix(matter): defer bridge online until registrations settle (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;4962766385&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/3973&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/homebridge/homebridge/pull/3973/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/pull/3973&quot;&gt;#3973&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/keremerkan/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/keremerkan&quot;&gt;@keremerkan&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;fix(matter): add FixedLabel and PowerSource to composed parents (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;4962760758&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/3972&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/homebridge/homebridge/pull/3972/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/pull/3972&quot;&gt;#3972&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/keremerkan/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/keremerkan&quot;&gt;@keremerkan&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;feat(matter): expose commissioned fabrics in the child bridge status (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;4962947355&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/3974&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/homebridge/homebridge/issues/3974/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/issues/3974&quot;&gt;#3974&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;fix(matter): read the fabric vendor id from cluster-shaped fabric entries (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;4962947355&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/3974&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/homebridge/homebridge/issues/3974/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/issues/3974&quot;&gt;#3974&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;fix(matter): declare ac/dc feature on power measurement (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;4979553520&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/3977&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/homebridge/homebridge/pull/3977/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/pull/3977&quot;&gt;#3977&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/keremerkan/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/keremerkan&quot;&gt;@keremerkan&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;feat(matter): populate bridged accessory firmware version from firmwareRevision (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;4979553005&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/3976&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/homebridge/homebridge/pull/3976/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/pull/3976&quot;&gt;#3976&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/keremerkan/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/keremerkan&quot;&gt;@keremerkan&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;chore(deps): dependency updates&lt;/li&gt;
+&lt;li&gt;chore(deps): bump &lt;code&gt;@matter/main&lt;/code&gt; to the released v0.17.7&lt;/li&gt;
+&lt;li&gt;feat: Support for NodeJS 26&lt;/li&gt;
+&lt;li&gt;feat(matter): warn when a thermostat&#39;s setpoint limits cannot satisfy its auto-mode deadband&lt;/li&gt;
+&lt;li&gt;fix(matter): advertise the power source device type on endpoints with a battery, per the Matter spec&lt;/li&gt;
+&lt;li&gt;fix(matter): seed a battery&#39;s unknown charge state, so a late first report is not rejected (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5042454543&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/3982&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/homebridge/homebridge/issues/3982/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/issues/3982&quot;&gt;#3982&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;chore(deps): updated &lt;code&gt;@matter/main&lt;/code&gt; from &lt;code&gt;v0.17.6&lt;/code&gt; to &lt;code&gt;v0.17.9&lt;/code&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/matter-js/matter.js/blob/main/CHANGELOG.md&quot;&gt;see changelog →&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;feat(matter): expose the closure, media player and speaker device types to plugins&lt;/li&gt;
+&lt;li&gt;fix(matter): expose the clusters and enums the new device types need, so plugins are not left with magic numbers&lt;/li&gt;
+&lt;li&gt;fix(matter): route closure, media playback and keypad commands to plugin handlers&lt;/li&gt;
+&lt;li&gt;fix(matter): give composed parts the same preparation as their parent accessory&lt;/li&gt;
+&lt;li&gt;fix(matter): measure thermostat setpoint limits against the declared absolute limits&lt;/li&gt;
+&lt;li&gt;fix(matter): report zero commissioned fabrics as not commissioned (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;4962947355&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/3974&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/homebridge/homebridge/issues/3974/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/issues/3974&quot;&gt;#3974&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Homebridge Dependencies&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;@homebridge/hap-nodejs&lt;/code&gt; @ &lt;code&gt;v2.2.0&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Matter Dependencies&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;@matter/main&lt;/code&gt; @ &lt;code&gt;v0.17.9&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;</content>
+    <author>
+      <name>bwp91</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/43026681?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/27388642/v2.2.1</id>
+    <updated>2026-07-19T11:42:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/homebridge/homebridge/releases/tag/v2.2.1"/>
+    <title>v2.2.1</title>
+    <content type="html">&lt;h3&gt;Changes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;fix(matter): add electrical clusters to public cluster name map&lt;/li&gt;
+&lt;li&gt;chore(deps): dependency updates&lt;/li&gt;
+&lt;li&gt;docs(matter): document update cadence for electrical measurement clusters&lt;/li&gt;
+&lt;li&gt;docs: regenerate docs for &lt;code&gt;v2.2.1&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Homebridge Dependencies&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;@homebridge/hap-nodejs&lt;/code&gt; @ &lt;code&gt;v2.1.9&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Matter Dependencies&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;@matter/main&lt;/code&gt; @ &lt;code&gt;v0.17.6&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/27388642/v2.2.0</id>
+    <updated>2026-07-18T12:02:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/homebridge/homebridge/releases/tag/v2.2.0"/>
+    <title>v2.2.0</title>
+    <content type="html">&lt;h3&gt;Changes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;chore: dependency updates
+&lt;ul&gt;
+&lt;li&gt;updated &lt;code&gt;@matter/main&lt;/code&gt; from &lt;code&gt;v0.17.4&lt;/code&gt; to &lt;code&gt;v0.17.6&lt;/code&gt;, &lt;a href=&quot;https://github.com/matter-js/matter.js/blob/main/CHANGELOG.md&quot;&gt;see changelog&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;fix(matter): add missing occupancy cluster to motion sensor&lt;/li&gt;
+&lt;li&gt;fix(matter): add missing switch cluster to generic switch&lt;/li&gt;
+&lt;li&gt;fix(matter): add missing smoke/co cluster to smoke sensor&lt;/li&gt;
+&lt;li&gt;fix(matter): add missing pump control cluster to pump&lt;/li&gt;
+&lt;li&gt;fix(matter): add missing thermostat cluster to room ac&lt;/li&gt;
+&lt;li&gt;feat(matter): bump configuration version on bridge changes&lt;/li&gt;
+&lt;li&gt;fix(matter): repair dead bridged device info guard&lt;/li&gt;
+&lt;li&gt;fix(matter): make water valve open/close commands work&lt;/li&gt;
+&lt;li&gt;feat(matter): map valve commands for ui control&lt;/li&gt;
+&lt;li&gt;chore(ci): bump actions/setup-node to v7&lt;/li&gt;
+&lt;li&gt;fix: preserve concurrent accessory registration during cache restore (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;4299061696&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/3919&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/homebridge/homebridge/issues/3919/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/issues/3919&quot;&gt;#3919&lt;/a&gt;) (&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/zerafachris/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/zerafachris&quot;&gt;@zerafachris&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;feat(matter): add electrical power and energy measurement clusters (&lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;4917637104&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/homebridge/homebridge/issues/3962&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/homebridge/homebridge/issues/3962/hovercard&quot; href=&quot;https://github.com/homebridge/homebridge/issues/3962&quot;&gt;#3962&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;feat(matter): add disableIpv4 option for ipv6-only matter mdns&lt;/li&gt;
+&lt;li&gt;fix(matter): ignore unexpected door lock state values&lt;/li&gt;
+&lt;li&gt;fix(matter): coerce bigint values in accessory state updates&lt;/li&gt;
+&lt;li&gt;fix(matter): allocate child bridge matter port from the matter pool&lt;/li&gt;
+&lt;li&gt;docs: regenerate docs for &lt;code&gt;v2.2.0&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Homebridge Dependencies&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;@homebridge/hap-nodejs&lt;/code&gt; @ &lt;code&gt;v2.1.9&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Matter Dependencies&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;@matter/main&lt;/code&gt; @ &lt;code&gt;v0.17.6&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/27388642/v2.1.1</id>
+    <updated>2026-07-12T08:14:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/homebridge/homebridge/releases/tag/v2.1.1"/>
+    <title>v2.1.1</title>
+    <content type="html">&lt;h3&gt;Changes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;chore: update &lt;code&gt;actions/checkout&lt;/code&gt; to &lt;code&gt;v7&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;chore: dependency updates&lt;/li&gt;
+&lt;li&gt;fix: keep api shutdown listener attached across child bridge restart&lt;/li&gt;
+&lt;li&gt;fix(cli): unref shutdown fallback timer so process exits promptly&lt;/li&gt;
+&lt;li&gt;fix: clear currentInitializingPlugin once each initializer settles&lt;/li&gt;
+&lt;li&gt;fix: keep npm-prefix lookup quiet when user has noisy npm env vars&lt;/li&gt;
+&lt;li&gt;fix: hoist QR-code error level out of printSetupInfo&lt;/li&gt;
+&lt;li&gt;fix: cap restart attempts on signal-based child bridge exits too&lt;/li&gt;
+&lt;li&gt;fix: use disconnect event instead of polling for parent connection&lt;/li&gt;
+&lt;li&gt;fix: also check bridged accessories for UUID collisions in registerPlatform&lt;/li&gt;
+&lt;li&gt;fix: surface publish errors from bridge.publish and external accessory publish&lt;/li&gt;
+&lt;li&gt;fix(plugin): include exported keys in initializer-not-found error&lt;/li&gt;
+&lt;li&gt;fix: reset child bridge restart cap after a stable run&lt;/li&gt;
+&lt;li&gt;docs: regenerate docs for &lt;code&gt;v2.1.1&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Homebridge Dependencies&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;@homebridge/hap-nodejs&lt;/code&gt; @ &lt;code&gt;v2.1.8&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Matter Dependencies&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;@matter/main&lt;/code&gt; @ &lt;code&gt;v0.17.4&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;</content>
+    <author>
+      <name>bwp91</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/43026681?s=60&amp;v=4"/>
+  </entry>
+</feed>
