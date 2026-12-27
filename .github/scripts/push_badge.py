@@ -50,6 +50,10 @@ def file_text(f, token):
         return r.read().decode("utf-8")
 
 
+def now_ms():
+    return int(time.time() * 1000)
+
+
 def find_gist(token):
     for page in range(1, 11):
         lst = gh("/gists?per_page=100&page=%d" % page, token)
@@ -312,6 +316,13 @@ def main():
             if isinstance(v, dict) and v.get("ts", 0) > 0 and isinstance(v.get("s"), dict) and v["s"].get("endpoint")]
     seen = data.get("seen") or {}
     at = seen.get("at") or {}
+    r = seen.get("r") if isinstance(seen.get("r"), dict) else {}
+    if seen.get("t"):
+        newest = max(at.values()) if at else 0
+        print("push: last open %d min ago, device %s, app v%s, screen %s, storage %s chars, newest article it has %s min old, last refresh %s min ago: %s of %s feeds failed%s%s%s" % (
+            (now_ms() - int(seen["t"])) // 60000, str(r.get("d", "?"))[:4], r.get("v", "<41"), str(r.get("w", "?"))[:12], r.get("ls", "?"),
+            (now_ms() - newest) // 60000 if newest else -1, (now_ms() - int(r.get("at") or 0)) // 60000 if r.get("at") else "?",
+            r.get("fails", "?"), r.get("n", "?"), (", server: " + str(r["srv"])[:60]) if r.get("srv") else "", (", error: " + str(r["err"])[:60]) if r.get("err") else "", (" (" + str(r["bad"])[:200] + ")") if r.get("bad") else ""))
     if not at:
         print("push: nothing seen yet")
         return
@@ -360,6 +371,11 @@ def main():
     extra = [g["k"] for g in groups.get("groups") or []] if prefs.get("group", bool(prefs)) and prefs.get("ai", True) else []
     lead = story_leads(everything, extra) if prefs.get("group", bool(prefs)) else {}
     told = {lead.get(k, k) for k in known}
+    # A story already read on any device isn't new, even when the device that
+    # last opened Reader hadn't loaded it yet.
+    marks = data.get("marks") or {}
+    is_read = lambda it: (marks.get("l:" + app_hash(it["k"])) or 0) > 0
+    told |= {lead.get(it["k"], it["k"]) for it in fresh.values() if is_read(it)}
     new = []
     for it in sorted((it for k, it in fresh.items() if k not in known), key=lambda i: i["ts"]):
         g = lead.get(it["k"], it["k"])

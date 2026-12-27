@@ -705,7 +705,7 @@ button { cursor: pointer; }
   const feedKey = u => String(u || "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/+$/, "");
   let indexPromise = null;
   function serverIndex() {
-    if (!indexPromise) indexPromise = getText(DATA + "index.json?t=" + Math.floor(Date.now() / 60000), 8000).then(t => JSON.parse(t)).catch(() => null);
+    if (!indexPromise) indexPromise = getText(DATA + "index.json?t=" + Math.floor(Date.now() / 60000), 8000).then(t => { lastRun.srv = ""; return JSON.parse(t); }).catch(e => { lastRun.srv = why(e); return null; });
     return indexPromise;
   }
   async function viaServer(url) {
@@ -808,6 +808,11 @@ button { cursor: pointer; }
       .filter(i => !seen.has(key(i)) && seen.add(key(i))).slice(0, KEEP_PER_FEED);
   }
 
+  // How the last refresh went, sent with "seen" so the feed job's log shows
+  // which device can't load and why. Only counts and short error names.
+  const APP_V = 41;
+  const why = e => String((e && (e.name === "TypeError" ? "TypeError " : "") + (e.message || e)) || "?").replace(/https?:\/\/\S+/g, "").slice(0, 60);
+  let lastRun = { v: APP_V, at: 0, n: 0, fails: 0, srv: "", err: "" };
   // A refresh normally ends within half a minute. One still going after
   // STUCK_MS is taken as stuck (see within()), and a new one may start.
   const STUCK_MS = 60e3;
@@ -822,7 +827,7 @@ button { cursor: pointer; }
   async function refreshFeeds(manual, mine) {
     adoptServerFeeds(await serverIndex());
     if (!feeds.length) return;
-    let fails = 0;
+    let fails = 0, firstErr = "";
     // Measured from the last refresh, so nothing is skipped after days away.
     const lateCut = lastRefresh ? lastRefresh - LATE_MS : 0;
     await Promise.all(feeds.map(async f => {
@@ -832,13 +837,15 @@ button { cursor: pointer; }
         delete f.fresh;
         if (r.title && (!f.title || f.title === f.url)) f.title = r.title;
         f.error = "";
-      } catch (e) { f.error = e.message; fails++; }
+      } catch (e) { f.error = e.message; fails++; if (!firstErr) firstErr = why(e); }
     }));
     pruneRead();
     store.set("feeds", feeds); store.set("items", items); store.set("read", read);
     if (!mine()) return;
     lastRefresh = Date.now(); store.set("lastRefresh", lastRefresh);
-    if (fails) toast(fails === 1 ? "1 feed couldn't update" : fails + " feeds couldn't update");
+    lastRun = { v: APP_V, at: lastRefresh, n: feeds.length, fails, srv: lastRun.srv, err: firstErr, bad: feeds.filter(f => f.error).map(f => feedKey(f.url).split("/")[0]).slice(0, 6).join(" ") };
+    if (fails && fails === feeds.length) toast("No feeds could update (" + (lastRun.srv || firstErr) + ")");
+    else if (fails) toast(fails === 1 ? "1 feed couldn't update" : fails + " feeds couldn't update");
     else if (manual) toast("Up to date");
   }
 
@@ -1587,15 +1594,21 @@ button { cursor: pointer; }
   }
   // seen: the unread count and each feed's newest article on the device that
   // last had Reader open. The feed job counts what's newer for the icon.
+  // Only after this device has loaded the feeds since it opened: before that
+  // its saved copy can be hours old, and the feed job would count everything
+  // newer as new and alert for stories already read. A newer mark from another
+  // device is kept for the same reason.
   function seenNow(remote) {
-    if (!lastRefresh) return { out: remote || null, same: true };
-    const at = {};
-    for (const f of feeds) { const l = items[f.id] || []; if (l.length) at[feedKey(f.url)] = Math.max(...l.map(i => i.ts)); }
+    if (!lastRefresh || !lastRun.at || lastRun.fails >= lastRun.n) return { out: remote || null, same: true };
+    const at = {}, theirs = (remote && remote.at) || {};
+    for (const f of feeds) { const l = items[f.id] || [], k = feedKey(f.url); if (l.length) at[k] = Math.max(Number(theirs[k]) || 0, ...l.map(i => i.ts)); }
     if (!Object.keys(at).length) return { out: remote || null, same: true };
     const n = unreadCount(), flat = o => JSON.stringify(Object.entries(o || {}).sort());
+    const r = { ...lastRun, d: deviceId().slice(0, 4), w: innerWidth + "x" + innerHeight, ls: storeSize() };
     const same = !!remote && remote.n === n && flat(remote.at) === flat(at);
-    return { out: same ? remote : { t: Date.now(), n, at }, same };
+    return { out: same ? remote : { t: Date.now(), n, at, r }, same };
   }
+  function storeSize() { try { let n = 0; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); n += k.length + (localStorage.getItem(k) || "").length; } return n; } catch { return -1; } }
   function deviceId() {
     let id = store.get("deviceId", "");
     if (!id) { id = Math.random().toString(36).slice(2, 10) + Date.now().toString(36); store.set("deviceId", id); }
