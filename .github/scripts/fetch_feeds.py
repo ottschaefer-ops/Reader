@@ -10,6 +10,11 @@ once with a changing query string, and the copy with the newest article wins;
 a copy older than the last one kept is dropped. A line in feeds.txt can also
 name a web page (page=https://...): headlines on it that the feed lacks are
 added to the feed, unless they're older than everything in it.
+
+Feeds added in the app (the sync gist's feed list, read with GIST_TOKEN) are
+fetched too, so devices get them from here instead of asking each site and
+the public relays themselves. They go in "feeds" but not in "list", which
+the app adds to every device.
 """
 import email.utils, hashlib, html, json, os, re, sys, time, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
@@ -208,6 +213,34 @@ def add_page(body, page_url, prev_body, now):
     return merged, len(add)
 
 
+def synced_feeds():
+    """(url, title) of each feed in the app's synced feed list, or [] without GIST_TOKEN."""
+    token = os.environ.get("GIST_TOKEN", "").strip()
+    if not token:
+        return []
+    def gh(url):
+        req = urllib.request.Request(url, headers={"Authorization": "Bearer " + token, "User-Agent": "reader-feeds",
+            "Accept": "application/vnd.github+json"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.load(r) if "api.github.com" in url else r.read().decode("utf-8")
+    try:
+        gist = None
+        for page in range(1, 11):
+            lst = gh("https://api.github.com/gists?per_page=100&page=%d" % page)
+            gist = next((g for g in lst if "reader-sync.json" in (g.get("files") or {})), None)
+            if gist or len(lst) < 100:
+                break
+        if not gist:
+            return []
+        f = gh("https://api.github.com/gists/" + gist["id"])["files"]["reader-sync.json"]
+        data = json.loads(gh(f["raw_url"]) if f.get("truncated") else f.get("content") or "{}")
+        return [(v["u"], v.get("t") or "") for v in (data.get("feeds") or {}).values()
+                if isinstance(v, dict) and (v.get("ts") or 0) > 0 and re.match(r"https?://", str(v.get("u") or ""))]
+    except Exception as e:
+        print("synced feeds: couldn't read the list:", str(e)[:100])
+        return []
+
+
 def main():
     src, prev, out = sys.argv[1:4]
     os.makedirs(os.path.join(out, "f"), exist_ok=True)
@@ -217,7 +250,10 @@ def main():
     except Exception:
         old = {}
     feeds, order, now = {}, [], int(time.time() * 1000)
-    for line in open(src, encoding="utf-8"):
+    lines = [(l, False) for l in open(src, encoding="utf-8")]
+    listed = {key(n) for l, _ in lines for n in l.split("#", 1)[0].partition("|")[0].split() if not n.startswith("page=")}
+    lines += [("%s | %s" % (u, t.replace("|", " ").replace("#", " ")), True) for u, t in synced_feeds() if key(u) not in listed]
+    for line, synced in lines:
         line = line.split("#", 1)[0]
         line, _, label = line.partition("|")
         names, label = line.split(), label.strip()
@@ -258,9 +294,11 @@ def main():
                 entry["file"] = ""
             entry.update(ok=False, error=str(e)[:200])
             print("FAIL", url, e)
-        order.append({"url": url, "title": label or entry.get("title", "")})
+        if not synced:
+            order.append({"url": url, "title": label or entry.get("title", "")})
         for n in names + [entry.get("final") or url]:
-            feeds[key(n)] = entry
+            if not (synced and key(n) in feeds):
+                feeds[key(n)] = entry
     with open(os.path.join(out, "index.json"), "w") as fh:
         json.dump({"updated": now, "list": order, "feeds": feeds}, fh, indent=1)
 
