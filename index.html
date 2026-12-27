@@ -505,7 +505,7 @@ button { cursor: pointer; }
   const held = new Set();
   let filter = store.get("filter", "all");
   let selected = "all";                        // feed id or "all"
-  let busy = false;
+  let busy = false, busySince = 0, refreshRun = 0;
   let pendingRemove = null;
 
   function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
@@ -569,12 +569,20 @@ button { cursor: pointer; }
 
   // ---------- fetching ----------
   function withTimeout(ms) { const c = new AbortController(); const t = setTimeout(() => c.abort(), ms); return { signal: c.signal, done: () => clearTimeout(t) }; }
+  // Gives up on p after ms even if it never settles. iOS can leave a request
+  // that was under way when the app went to the background hanging for good,
+  // and cancelling it doesn't always end it either.
+  function within(p, ms) {
+    let t; return Promise.race([p, new Promise((_, no) => { t = setTimeout(() => no(new Error("timed out")), ms); })]).finally(() => clearTimeout(t));
+  }
   async function getText(url, ms = 12000) {
     const t = withTimeout(ms);
     try {
-      const r = await fetch(url, { signal: t.signal, cache: "no-store" });
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      return await r.text();
+      return await within((async () => {
+        const r = await fetch(url, { signal: t.signal, cache: "no-store" });
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return await r.text();
+      })(), ms + 1500);
     } finally { t.done(); }
   }
   const RELAYS = [
@@ -800,29 +808,36 @@ button { cursor: pointer; }
       .filter(i => !seen.has(key(i)) && seen.add(key(i))).slice(0, KEEP_PER_FEED);
   }
 
+  // A refresh normally ends within half a minute. One still going after
+  // STUCK_MS is taken as stuck (see within()), and a new one may start.
+  const STUCK_MS = 60e3;
   async function refresh(manual) {
-    if (busy) return;
+    if (busy && Date.now() - busySince < STUCK_MS) return;
+    const run = ++refreshRun, mine = () => run === refreshRun;
     if (!view) held.clear();
-    busy = true; indexPromise = null; $("refreshBtn").classList.add("spin"); setStatus("Updating…");
+    busy = true; busySince = Date.now(); indexPromise = null; $("refreshBtn").classList.add("spin"); setStatus("Updating…");
+    try { await refreshFeeds(manual, mine); }
+    finally { if (mine()) { busy = false; $("refreshBtn").classList.remove("spin"); render(); } }
+  }
+  async function refreshFeeds(manual, mine) {
     adoptServerFeeds(await serverIndex());
-    if (!feeds.length) { busy = false; $("refreshBtn").classList.remove("spin"); render(); return; }
+    if (!feeds.length) return;
     let fails = 0;
     // Measured from the last refresh, so nothing is skipped after days away.
     const lateCut = lastRefresh ? lastRefresh - LATE_MS : 0;
     await Promise.all(feeds.map(async f => {
       const cut = f.fresh || !(items[f.id] || []).length ? 0 : lateCut; // a newly added feed stays unread
       try {
-        const r = await gatherFeed(f.url, part => { merge(f.id, part, cut); renderSoon(); });
+        const r = await within(gatherFeed(f.url, part => { merge(f.id, part, cut); renderSoon(); }), 45e3);
         delete f.fresh;
         if (r.title && (!f.title || f.title === f.url)) f.title = r.title;
         f.error = "";
       } catch (e) { f.error = e.message; fails++; }
     }));
     pruneRead();
-    lastRefresh = Date.now();
-    store.set("feeds", feeds); store.set("items", items); store.set("lastRefresh", lastRefresh); store.set("read", read);
-    busy = false; $("refreshBtn").classList.remove("spin");
-    render();
+    store.set("feeds", feeds); store.set("items", items); store.set("read", read);
+    if (!mine()) return;
+    lastRefresh = Date.now(); store.set("lastRefresh", lastRefresh);
     if (fails) toast(fails === 1 ? "1 feed couldn't update" : fails + " feeds couldn't update");
     else if (manual) toast("Up to date");
   }
