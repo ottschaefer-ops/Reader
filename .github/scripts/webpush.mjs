@@ -56,7 +56,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const vk = vapidKeys(process.env.VAPID_PRIVATE_KEY || "");
   for (const sub of job.subs || []) {
     let host = "?"; try { host = new URL(sub.endpoint).host; } catch {}
-    try { console.log(host, await send(sub, job.payload, job.subject, vk)); }
+    try { const code = await send(sub, job.payload, job.subject, vk); console.log(host, code); if (code === 404 || code === 410) console.log("GONE", crypto.createHash("sha256").update(sub.endpoint).digest("hex")); }
     catch (e) { console.log(host, "failed:", e.message); }
   }
 }

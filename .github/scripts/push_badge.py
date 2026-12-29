@@ -17,7 +17,7 @@ new articles, it also looks for the same story under different headlines
 The push key pair is made by Reader and kept in the gist (reader-push-key.json).
 Nothing is sent without GIST_TOKEN, a repo secret.
 """
-import email.utils, html, json, os, re, subprocess, sys, time, urllib.parse, urllib.request
+import email.utils, hashlib, html, json, os, re, subprocess, sys, time, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
@@ -315,7 +315,7 @@ def main():
     except Exception:
         vapid = ""
     subs = [v["s"] for v in (data.get("subs") or {}).values()
-            if isinstance(v, dict) and v.get("ts", 0) > 0 and isinstance(v.get("s"), dict) and v["s"].get("endpoint")]
+            if isinstance(v, dict) and v.get("ts", 0) > 0 and isinstance(v.get("s"), dict) and v["s"].get("endpoint") and v.get("dead") != v["s"]["endpoint"]]
     # Marks a device sent on closing, before its next full sync.
     data["marks"] = data.get("marks") or {}
     for name, f in files.items():
@@ -412,8 +412,27 @@ def main():
     if payload and send:
         job = json.dumps({"subs": subs, "payload": json.dumps(payload), "subject": SUBJECT})
         env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "GIST_TOKEN", "GH_TOKEN")}
-        subprocess.run(["node", os.path.join(os.path.dirname(__file__), "webpush.mjs")], input=job.encode(), check=False,
-                       env={**env, "VAPID_PRIVATE_KEY": vapid})
+        ran = subprocess.run(["node", os.path.join(os.path.dirname(__file__), "webpush.mjs")], input=job.encode(), check=False,
+                             env={**env, "VAPID_PRIVATE_KEY": vapid}, stdout=subprocess.PIPE)
+        lines = ran.stdout.decode("utf-8", "replace").splitlines()
+        print("\n".join(l for l in lines if not l.startswith("GONE ")))
+        mark_dead(gid, token, {l.split()[1] for l in lines if l.startswith("GONE ")})
+
+
+def mark_dead(gid, token, gone):
+    """Note the sign-ups the push service no longer knows, so they're skipped
+    and that device signs up again when it next opens Reader."""
+    if not gone:
+        return
+    f = (gh("/gists/" + gid, token).get("files") or {}).get(SYNC_FILE)
+    data, n = json.loads(file_text(f, token) or "{}"), 0
+    for v in (data.get("subs") or {}).values():
+        end = ((v.get("s") if isinstance(v, dict) else None) or {}).get("endpoint") or ""
+        if end and v.get("dead") != end and hashlib.sha256(end.encode()).hexdigest() in gone:
+            v["dead"], n = end, n + 1
+    if n:
+        gh("/gists/" + gid, token, {"files": {SYNC_FILE: {"content": json.dumps(data)}}})
+        print("push: %d dead sign-up%s set aside" % (n, "" if n == 1 else "s"))
 
 
 if __name__ == "__main__":
