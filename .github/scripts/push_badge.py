@@ -87,7 +87,9 @@ def link_key(link):
         u = urllib.parse.urlsplit(link)
         if not u.netloc:
             return ""
-        return (u.netloc.lower().removeprefix("www.") + (u.path or "/")).rstrip("/").lower()
+        # Every YouTube video has the same path, so its v= counts too.
+        v = urllib.parse.parse_qs(u.query).get("v", [""])[0] if re.search(r"(^|\.)youtube\.com$", u.netloc.lower()) and u.path == "/watch" else ""
+        return (u.netloc.lower().removeprefix("www.") + (u.path or "/") + ("?v=" + v if v else "")).rstrip("/").lower()
     except Exception:
         return ""
 
@@ -314,6 +316,16 @@ def main():
         vapid = ""
     subs = [v["s"] for v in (data.get("subs") or {}).values()
             if isinstance(v, dict) and v.get("ts", 0) > 0 and isinstance(v.get("s"), dict) and v["s"].get("endpoint")]
+    # Marks a device sent on closing, before its next full sync.
+    data["marks"] = data.get("marks") or {}
+    for name, f in files.items():
+        if re.match(r"reader-recent-[a-z0-9]+\.json$", name):
+            try:
+                for k, v in json.loads(file_text(f, token) or "{}").items():
+                    if isinstance(v, (int, float)) and abs(v) > abs(data["marks"].get(k) or 0):
+                        data["marks"][k] = v
+            except Exception:
+                pass
     seen = data.get("seen") or {}
     at = seen.get("at") or {}
     r = seen.get("r") if isinstance(seen.get("r"), dict) else {}

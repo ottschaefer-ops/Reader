@@ -33,7 +33,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 // The app's hash() and linkKey().
 const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
-const linkKey = l => { try { const u = new URL(l); return (u.host.replace(/^www\./, "") + u.pathname).replace(/\/+$/, "").toLowerCase(); } catch { return ""; } };
+const linkKey = l => { try { const u = new URL(l); const v = /(^|\.)youtube\.com$/.test(u.host) && u.pathname === "/watch" && u.searchParams.get("v"); return (u.host.replace(/^www\./, "") + u.pathname + (v ? "?v=" + v : "")).replace(/\/+$/, "").toLowerCase(); } catch { return ""; } };
 
 async function gh(p, token, opt = {}) {
   const r = await fetch("https://api.github.com" + p, { ...opt, headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "User-Agent": "reader-text" }, signal: AbortSignal.timeout(30000) });

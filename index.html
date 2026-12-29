@@ -494,7 +494,7 @@ button { cursor: pointer; }
   let aiGroups = cleanGroups(store.get("aiGroups", null)); // same stories the feed job's AI found: lists of linkKeys
   let aiDigest = cleanDigest(store.get("aiDigest", null)); // the morning summary the feed job wrote
   let query = "", searching = false;
-  let syncMsg = "", syncT = null, syncing = null, syncQuiet = false, syncAgain = false;
+  let lastSync = 0, syncMsg = "", syncT = null, syncing = null, syncQuiet = false, syncAgain = false;
   let lastRefresh = store.get("lastRefresh", 0);
   // How this device shows stories: "pages" swiped sideways, or a "list" to skim.
   // Pages start on what's unread.
@@ -509,6 +509,9 @@ button { cursor: pointer; }
   let pendingRemove = null;
 
   function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
+  // What tells one address from another: the path, plus the video on YouTube,
+  // where every video has the same path. The feed job's scripts do the same.
+  const pathOf = u => u.pathname + (/(^|\.)youtube\.com$/.test(u.host) && u.pathname === "/watch" && u.searchParams.get("v") ? "?v=" + u.searchParams.get("v") : "");
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -673,7 +676,7 @@ button { cursor: pointer; }
   }
   function normalize(raw, feedUrl) {
     const now = Date.now(), seen = new Set();
-    const canon = l => { try { const u = new URL(l); return u.origin + u.pathname; } catch { return ""; } };
+    const canon = l => { try { const u = new URL(l); return u.origin + pathOf(u); } catch { return ""; } };
     return raw.filter(r => r.title || r.link).map((r, i) => {
       const snip = clip(textOf(r.body), 200), t = textOf(r.title) || r.title;
       return { id: hash(feedUrl + "|" + (canon(r.link) || r.guid || r.title)), title: clip(t || snip || "Untitled", 220),
@@ -803,14 +806,14 @@ button { cursor: pointer; }
     }
     for (const it of fresh) { const was = byId.get(it.id); byId.set(it.id, was && ((!it.img && was.img) || (!it.ad && was.ad)) ? { ...it, img: it.img || was.img, ...(it.ad || was.ad ? { ad: 1 } : {}) } : it); }
     // Also drop repeats of the same story saved under an older id.
-    const seen = new Set(), key = i => { try { const u = new URL(i.link); return u.origin + u.pathname; } catch { return i.title; } };
+    const seen = new Set(), key = i => { try { const u = new URL(i.link); return u.origin + pathOf(u); } catch { return i.title; } };
     items[feedId] = [...byId.values()].sort((a, b) => b.ts - a.ts)
       .filter(i => !seen.has(key(i)) && seen.add(key(i))).slice(0, KEEP_PER_FEED);
   }
 
   // How the last refresh went, sent with "seen" so the feed job's log shows
   // which device can't load and why. Only counts and short error names.
-  const APP_V = 41;
+  const APP_V = 43;
   const why = e => String((e && (e.name === "TypeError" ? "TypeError " : "") + (e.message || e)) || "?").replace(/https?:\/\/\S+/g, "").slice(0, 60);
   let lastRun = { v: APP_V, at: 0, n: 0, fails: 0, srv: "", err: "" };
   // A refresh normally ends within half a minute. One still going after
@@ -853,6 +856,15 @@ button { cursor: pointer; }
     const live = new Set(Object.values(items).flat().map(i => i.id));
     const cut = Date.now() - KEEP_MS;
     for (const id of Object.keys(read)) if (id.startsWith("l:") ? read[id] < cut : !live.has(id)) delete read[id];
+    // Sync drops a mark after KEEP_MS, but slow feeds list articles for longer.
+    // Those still here get a later date, or they'd be unread on a device set up
+    // again. It stays in the past, so a newer "unread" from elsewhere still wins.
+    const soon = cut + 15 * 864e5, later = cut + 25 * 864e5;
+    for (const it of Object.values(items).flat()) {
+      const k = readKey(it), t = Math.max(read[it.id] || 0, (k && read[k]) || 0);
+      if (!t || t > soon || tomb[it.id] >= t || (k && tomb[k] >= t)) continue;
+      read[it.id] = later; if (k) read[k] = later;
+    }
   }
 
   // ---------- feeds ----------
@@ -896,7 +908,7 @@ button { cursor: pointer; }
   const linkKey = l => {
     let k = linkKeys.get(l);
     if (k === undefined) {
-      try { const u = new URL(l); k = (u.host.replace(/^www\./, "") + u.pathname).replace(/\/+$/, "").toLowerCase(); } catch { k = ""; }
+      try { const u = new URL(l); k = (u.host.replace(/^www\./, "") + pathOf(u)).replace(/\/+$/, "").toLowerCase(); } catch { k = ""; }
       if (linkKeys.size > 5000) linkKeys.clear();
       linkKeys.set(l, k);
     }
@@ -1455,7 +1467,7 @@ button { cursor: pointer; }
       ${alertsHtml()}
       ${group("sync", "Sync", syncToken() ? (syncMsg ? (/^Connecting/.test(syncMsg) ? "Connecting…" : "Needs attention") : "On") : "Off", `
         ${syncToken()
-          ? `<p class="hint">Feeds and read articles sync across your devices.</p>${syncMsg ? `<p class="hint bad">${esc(syncMsg)}</p>` : ""}
+          ? `<p class="hint">Feeds and read articles sync across your devices.${lastSync ? " Last synced " + new Date(lastSync).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + "." : ""} Version ${APP_V}.</p>${syncMsg ? `<p class="hint bad">${esc(syncMsg)}</p>` : ""}
              <button class="link-btn" data-sync-off>Remove token</button>`
           : `<form class="add" data-sync novalidate>
                <input data-k="token" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="GitHub token" aria-label="GitHub token">
@@ -1487,9 +1499,38 @@ button { cursor: pointer; }
     const headers = { Accept: "application/vnd.github+json", Authorization: "Bearer " + syncToken() };
     if (opt.body) headers["Content-Type"] = "application/json";
     const keepalive = document.hidden && !!opt.body && opt.body.length < 60000;
-    const r = await fetch("https://api.github.com" + path, { ...opt, headers, cache: "no-store", keepalive });
-    if (!r.ok) { const e = new Error("HTTP " + r.status); e.status = r.status; throw e; }
-    return r.json();
+    // iOS can leave a request hanging for good when the app goes to the
+    // background; without a limit every later sync would wait for it.
+    const t = withTimeout(GH_MS);
+    try {
+      return await within((async () => {
+        const r = await fetch("https://api.github.com" + path, { ...opt, headers, cache: "no-store", keepalive, signal: t.signal });
+        if (!r.ok) { const e = new Error("HTTP " + r.status); e.status = r.status; throw e; }
+        return await r.json();
+      })(), GH_MS + 1500);
+    } finally { t.done(); }
+  }
+  const GH_MS = 15e3;
+  // On leaving the app there may be no time to read the gist and write it back.
+  // What was marked since the last full sync goes out at once, by itself, to
+  // this device's own small file; the others merge it in.
+  const RECENT = /^reader-recent-[a-z0-9]+\.json$/;
+  function sendRecent() {
+    const id = store.get("syncGist", ""); if (!id || !syncToken()) return;
+    const since = store.get("syncedTo", 0), all = [];
+    for (const [k, t] of Object.entries(read)) if (t > since) all.push([k, t]);
+    for (const [k, t] of Object.entries(tomb)) if (t > since) all.push([k, -t]);
+    if (!all.length) return;
+    all.sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+    gh("/gists/" + id, { method: "PATCH", body: JSON.stringify({ files: { ["reader-recent-" + deviceId() + ".json"]: { content: JSON.stringify(Object.fromEntries(all.slice(0, 1500))) } } }) }).catch(() => {});
+  }
+  // The shared marks with every device's recent ones on top; the newest wins.
+  function withRecent(marks, files) {
+    const out = { ...marks };
+    for (const [name, f] of Object.entries(files || {})) if (RECENT.test(name)) {
+      try { for (const [k, v] of Object.entries(JSON.parse(f.content))) if (typeof v === "number" && Math.abs(v) > Math.abs(out[k] || 0)) out[k] = v; } catch {}
+    }
+    return out;
   }
   async function findGist() {
     let id = store.get("syncGist", "");
@@ -1512,18 +1553,19 @@ button { cursor: pointer; }
     try { const c = g.files[GROUPS_FILE] && cleanGroups(JSON.parse(g.files[GROUPS_FILE].content));
       if (c && JSON.stringify(c) !== JSON.stringify(aiGroups)) { aiGroups = c; store.set("aiGroups", { groups: c.map(k => ({ k })) }); renderSoon(); } } catch {}
     try { const k = g.files[TEXT_FILE] && JSON.parse(g.files[TEXT_FILE].content).k; if (k && k !== store.get("textKey", "")) { store.set("textKey", k); textKey = null; missed.clear(); if (paged()) for (const s of strips) if (s.host.firstChild) pagePos(s); } } catch {}
-    if (!f) return { prefs: pf };
+    const files = g.files || {};
+    if (!f) return { prefs: pf, files };
     let text = f.content;
-    if (f.truncated) text = await (await fetch(f.raw_url, { cache: "no-store" })).text();
+    if (f.truncated) text = await getText(f.raw_url, GH_MS);
     let key = null; try { key = g.files[KEY_FILE] && JSON.parse(g.files[KEY_FILE].content); } catch {}
-    try { const j = JSON.parse(text || "{}"); return j && typeof j === "object" ? { ...j, pushKey: key, prefs: pf } : { pushKey: key, prefs: pf }; } catch { return { pushKey: key, prefs: pf }; }
+    try { const j = JSON.parse(text || "{}"); return j && typeof j === "object" ? { ...j, pushKey: key, prefs: pf, files } : { pushKey: key, prefs: pf, files }; } catch { return { pushKey: key, prefs: pf, files }; }
   }
   // marks: itemId -> ts read, or -ts when marked unread. The newer mark wins.
-  function mergeMarks(remote) {
+  function mergeMarks(remote, recent = remote) {
     let changed = false;
-    for (const [id, v] of Object.entries(remote)) {
+    for (const [id, v] of Object.entries(recent)) {
       if (typeof v !== "number" || !v) continue;
-      if (v > 0) { if (!read[id] && !(tomb[id] >= v)) { read[id] = v; delete tomb[id]; changed = true; } }
+      if (v > 0) { if (!(tomb[id] >= v) && !(read[id] >= v)) { if (!read[id]) changed = true; read[id] = v; delete tomb[id]; } }
       else if (!(tomb[id] >= -v) && !(read[id] > -v)) { if (read[id]) { delete read[id]; changed = true; } tomb[id] = -v; }
     }
     const cut = Date.now() - KEEP_MS, out = {};
@@ -1625,7 +1667,8 @@ button { cursor: pointer; }
         let id = await findGist(), remote;
         try { remote = await readGist(id); }
         catch (e) { if (e.status !== 404) throw e; store.set("syncGist", ""); id = await findGist(); remote = await readGist(id); }
-        const m = mergeMarks(remote.marks && typeof remote.marks === "object" ? remote.marks : {});
+        const upTo = Date.now(), marks = remote.marks && typeof remote.marks === "object" ? remote.marks : {};
+        const m = mergeMarks(marks, withRecent(marks, remote.files));
         const fm = mergeFeeds(remote.feeds && typeof remote.feeds === "object" ? remote.feeds : {});
         changed = m.changed || fm.added > 0 || fm.removed > 0;
         if (fm.added || fm.removed) { syncQuiet = true; store.set("feeds", feeds); store.set("items", items); store.set("feedSync", feedSync); syncQuiet = false; }
@@ -1644,7 +1687,7 @@ button { cursor: pointer; }
         if (!m.same || !fm.same || !st.same || !sb.same || !sn.same) files[SYNC_FILE] = { content: JSON.stringify({ v: 2, marks: m.out, feeds: fm.out, stars: st.out, subs: sb.out, seen: sn.out }) };
         if (!theirs || (Number(theirs.ts) || 0) < prefs.ts) files[PREFS_FILE] = { content: JSON.stringify(prefs) };
         if (Object.keys(files).length) await gh("/gists/" + id, { method: "PATCH", body: JSON.stringify({ files }) });
-        syncMsg = "";
+        syncMsg = ""; store.set("syncedTo", upTo); lastSync = Date.now();
       } catch (e) {
         syncQuiet = false;
         syncMsg = e.status === 401 || e.status === 403 || e.status === 404
@@ -1661,8 +1704,10 @@ button { cursor: pointer; }
   document.addEventListener("visibilitychange", () => {
     if (!syncToken()) return;
     if (!document.hidden) syncSoon(300);
-    else syncNow();
+    else { sendRecent(); syncNow(); }
   });
+  // Left open in view, as on the Mac: look for the other devices' marks too.
+  setInterval(() => { if (!document.hidden && syncToken() && Date.now() - lastSync > 110e3) syncNow(); }, 30e3);
 
   // ---------- events ----------
   function markRead(which, on) {
@@ -1698,7 +1743,7 @@ button { cursor: pointer; }
     }
     if (e.target.closest("[data-push-on]")) { enablePush(); return; }
     if (e.target.closest("[data-badge-off]")) { store.set("badgeOff", true); disablePush(); lastBadge = -1; render(); return; }
-    if (e.target.closest("[data-sync-off]")) { disablePush(false); clearTimeout(syncT); store.set("syncToken", ""); store.set("syncGist", ""); store.set("textKey", ""); textKey = null; syncMsg = ""; render(); toast("Sync is off on this device"); return; }
+    if (e.target.closest("[data-sync-off]")) { disablePush(false); clearTimeout(syncT); store.set("syncToken", ""); store.set("syncGist", ""); store.set("syncedTo", 0); store.set("textKey", ""); textKey = null; syncMsg = ""; render(); toast("Sync is off on this device"); return; }
     if (e.target.closest("[data-close]") || e.target === $("sheetWrap")) { $("sheetWrap").hidden = true; pendingRemove = null; editing = false; render(); return; }
   });
   document.addEventListener("change", e => {
@@ -1722,7 +1767,7 @@ button { cursor: pointer; }
     if (sf) {
       e.preventDefault();
       const v = sf.querySelector("input").value.trim(); if (!v) return;
-      store.set("syncToken", v); store.set("syncGist", ""); syncMsg = "Connecting…"; render();
+      store.set("syncToken", v); store.set("syncGist", ""); store.set("syncedTo", 0); syncMsg = "Connecting…"; render();
       syncNow().then(() => { if (!syncMsg) toast("Sync is on"); });
       return;
     }
@@ -2229,7 +2274,17 @@ button { cursor: pointer; }
   if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", e => { if (!e.data || e.data.type !== "refresh") return; if (e.data.digest) openDigest(); refresh(false); });
   setInterval(() => { if (!busy) statusLine(); }, 60000);
 
-  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    // An app left open would keep running old code for weeks. Look for a new
+    // version on return, and load it once Reader is out of sight.
+    let had = !!navigator.serviceWorker.controller, newer = false;
+    const swap = () => { if (newer && document.hidden && !view) { newer = false; setTimeout(() => { if (document.hidden) location.reload(); else newer = true; }, 4000); } };
+    navigator.serviceWorker.addEventListener("controllerchange", () => { if (had) newer = true; had = true; swap(); });
+    document.addEventListener("visibilitychange", swap);
+    navigator.serviceWorker.register("sw.js").then(reg => { let at = Date.now();
+      const look = () => { if (Date.now() - at > 36e5) { at = Date.now(); reg.update().catch(() => {}); } };
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) look(); }); setInterval(look, 6e5); }).catch(() => {});
+  }
 
   function openDigest() {
     if (!prefs.digest.on) return;
