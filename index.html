@@ -162,17 +162,6 @@ button { cursor: pointer; }
 :root.cover .edge { width: var(--col); }
 @container pane (min-width: 420px) { .edge svg { width: 18px; height: 18px; box-sizing: content-box; padding: 7px 6px 7px 8px; border: 1px solid var(--line); border-radius: 50%; background: var(--bg); } }
 @media (min-width: 720px) and (min-height: 540px) { @container pane (min-width: 640px) { .edge { width: 11%; } .edge svg { width: 22px; height: 22px; padding: 11px 10px 11px 12px; } } }
-/* Two rows of pages, each with its own feed, swiped separately (off: see TWO_ROWS). */
-.row-head { display: none; }
-.rows { display: flex; flex-direction: column; }
-.rows > .strip { flex: 1 1 0; min-height: 0; height: auto; width: 100%; }
-.rows > .row-head { flex: none; display: flex; align-items: center; padding: 8px max(12px, var(--sar)) 6px var(--pl); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.row-pick { position: relative; display: flex; align-items: center; gap: 6px; min-width: 0; margin-right: auto; }
-.row-pick h2 { margin: 0; font: var(--w) calc(30px * var(--ts))/1.25 var(--f-title); letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.row-pick svg { width: 18px; height: 18px; flex: none; color: var(--muted); }
-.row-pick select { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: 16px; cursor: pointer; }
-.row-pick:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
-.row-none { margin: auto; color: var(--muted); }
 
 /* The list: compact rows, for skimming. The digest and search always use it. */
 .small { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 16px 0 6px; border-bottom: 1px solid var(--line); }
@@ -214,7 +203,6 @@ button { cursor: pointer; }
 .art-bar .star { padding: 8px; }
 .seg button.seg-star svg { display: inline-block; width: 17px; height: 17px; fill: none; transform: translateY(2px); }
 .seg button.seg-star[aria-pressed="true"] svg { width: 26px; height: 26px; stroke-width: 1.2; fill: currentColor; transform: translateY(4px); }
-.seg-star[aria-pressed="true"] svg { fill: currentColor; }
 
 .empty { padding: 48px 24px; text-align: center; color: var(--muted); }
 .empty strong { display: block; color: var(--fg); font-size: 17px; margin-bottom: 6px; }
@@ -316,7 +304,7 @@ button { cursor: pointer; }
 .art-card h1 { margin: 12px 0 28px; font: var(--w) calc(37px * var(--ts))/1.06 var(--f-title); letter-spacing: -0.026em; text-wrap: pretty; overflow-wrap: break-word; }
 .art-card h1.short { font-size: calc(48px * var(--ts)); line-height: 1; }
 .art-body { font: 400 17px/1.6 var(--f-ui); overflow-wrap: anywhere; }
-.art-body img, .art-body video, .art-body iframe { max-width: 100%; height: auto; }
+.art-body img { max-width: 100%; height: auto; }
 .art-body a { text-underline-offset: 2px; text-decoration-thickness: 1px; }
 .art-body h2, .art-body h3, .art-body h4, .art-body h5 { margin: 1.7em 0 0.5em; font: 650 20px/1.3 var(--f-ui); letter-spacing: -0.01em; }
 .art-body h3, .art-body h4, .art-body h5 { font-size: 18px; }
@@ -331,7 +319,6 @@ button { cursor: pointer; }
 .art-body pre { overflow-x: auto; font-size: 14px; }
 .art-note { margin: 18px 0 0; font-size: 13px; color: var(--muted); }
 .art-hint { margin-top: 14px; text-align: center; font-size: 12px; color: var(--muted); }
-.art-edge { position: absolute; top: 50%; transform: translateY(-50%); font-size: 13px; color: var(--muted); pointer-events: none; opacity: 0; transition: opacity 0.15s; }
 
 #sideBtn { display: none; margin: 0 8px 0 -8px; }
 @media (min-width: 720px) and (min-height: 540px) {
@@ -405,12 +392,6 @@ button { cursor: pointer; }
     <div class="scroller" id="scroller">
       <div class="pull" id="pull">Pull to refresh</div>
       <div class="strip"><ul class="list" id="list"></ul><div class="empty" id="empty" hidden></div><div class="edge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg></div></div>
-      <div class="row-head" id="rowHead">
-        <div class="row-pick"><h2 id="rowName"></h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg><select id="rowSel" aria-label="Feed for the second row"></select></div>
-        <span class="page-pos" id="pagePos2"></span>
-        <a class="icon-btn" id="askBtn2" href="claude://claude.ai/new" aria-label="Ask Claude about this story" title="Ask Claude about this story"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v11h-8.5L7 20.5v-4H4z"/><path d="M8.5 9.5h7M8.5 12.7h4.5"/></svg></a>
-      </div>
-      <div class="strip" hidden><ul class="list" id="list2"></ul><div class="edge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg></div></div>
     </div>
     <section class="art" id="art" hidden aria-label="Article">
       <div class="art-bar">
@@ -478,13 +459,18 @@ button { cursor: pointer; }
   const STALE_MS = 10 * 60 * 1000;
 
   // ---------- storage ----------
+  const put = (k, v) => { try { localStorage.setItem("rr." + k, JSON.stringify(v)); return true; } catch { return false; } };
+  // When the device's storage is full, the stories are saved without their text,
+  // so read marks and stars always have room.
+  const lean = () => Object.fromEntries(Object.entries(items || {}).map(([f, l]) => [f, l.map(i => ({ ...i, body: "" }))]));
+  let items = {};                              // feedId -> [item]
   const store = {
     get(k, d) { try { const v = localStorage.getItem("rr." + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
-    set(k, v) { try { localStorage.setItem("rr." + k, JSON.stringify(v)); } catch {} if (k === "read" || k === "stars") syncSoon(); },
+    set(k, v) { if (!put(k, v)) { put("items", lean()); if (k !== "items") put(k, v); } if (k === "read" || k === "stars") syncSoon(); },
   };
   let feeds = store.get("feeds", null);
   if (!Array.isArray(feeds)) { feeds = SEED.map(f => ({ id: hash(f.url), url: f.url, title: f.title })); store.set("feeds", feeds); }
-  let items = store.get("items", {});          // feedId -> [item]
+  items = store.get("items", {});
   let read = store.get("read", {});            // itemId -> ts
   let tomb = store.get("tomb", {});            // itemId -> ts it was marked unread (so sync doesn't bring it back)
   let stars = store.get("stars", {});          // itemId -> { ts starred, it: the article, kept after it leaves its feed }
@@ -602,7 +588,7 @@ button { cursor: pointer; }
     return t;
   }
   const clip = (s, n) => s.length <= n ? s : s.slice(0, n).replace(/\s+\S*$/, "") + "…";
-  function kid(el, ...names) { const want = names.map(n => n.toLowerCase()); for (const c of el.children) if (want.includes(c.localName.toLowerCase())) return c; return null; }
+  function kid(el, ...names) { const want = names.map(n => n.toLowerCase()); let first = null; for (const c of el.children) if (want.includes(c.localName.toLowerCase())) { if (c.childElementCount || c.textContent.trim()) return c; first ||= c; } return first; }
   function kidText(el, ...names) { const c = kid(el, ...names); return c ? (c.textContent || "").trim() : ""; }
   function parseDate(s) { const t = Date.parse((s || "").trim()); return isNaN(t) ? null : t; }
 
@@ -637,7 +623,7 @@ button { cursor: pointer; }
     const i = e.target; if (i.localName !== "img") return;
     if (i.dataset.raw) { i.src = i.dataset.raw; delete i.dataset.raw; return; }
     const row = i.closest(".item"), thumb = i.closest(".thumb");
-    if (row && thumb) { badPics.add(row.dataset.id); row.classList.remove("pic", "top"); thumb.remove(); }
+    if (row && thumb) { badPics.add(row.dataset.id); row.classList.remove("pic"); thumb.remove(); }
     else if (i.matches(".art-hero")) i.remove();
     // One inside a story's text goes by itself, with its caption; the story's own photo stays.
     else if (i.closest(".art-body")) { const f = i.closest("figure"); i.remove(); if (f && !f.querySelector("img")) f.remove(); }
@@ -680,7 +666,7 @@ button { cursor: pointer; }
     return raw.filter(r => r.title || r.link).map((r, i) => {
       const snip = clip(textOf(r.body), 200), t = textOf(r.title) || r.title;
       return { id: hash(feedUrl + "|" + (canon(r.link) || r.guid || r.title)), title: clip(t || snip || "Untitled", 220),
-        link: /^https?:\/\//.test(r.link) ? r.link : "", ts: r.ts || (now - i * 60000), ...(r.ad || AD.test(t) || AD_TEXT.test(snip) || /\/sponsored\b/i.test(r.link || "") ? { ad: 1 } : {}), img: goodPic(r.pic) || bodyPic(r.full) || bodyPic(r.body), snippet: snip === t ? "" : snip,
+        link: /^https?:\/\//.test(r.link) ? r.link : "", ts: r.ts || (now - i * 60000), ...(r.ts ? {} : { undated: 1 }), ...(r.ad || AD.test(t) || AD_TEXT.test(snip) || /\/sponsored\b/i.test(r.link || "") ? { ad: 1 } : {}), img: goodPic(r.pic) || bodyPic(r.full) || bodyPic(r.body), snippet: snip === t ? "" : snip,
         body: (() => { const b = String((r.full && r.full.length > (r.body || "").length ? r.full : r.body) || ""); return textOf(b).length > snip.length ? b.slice(0, 8000) : ""; })() };
     }).filter(it => !seen.has(it.id) && seen.add(it.id));
   }
@@ -700,10 +686,9 @@ button { cursor: pointer; }
     return { title: j.feed?.title || "", items: normalize(raw, url), via: "rss2json" };
   }
 
-  // The repo's own workflow fetches the feeds in feeds.txt every 20 minutes
-  // into the data branch, which the app reads first. Feeds not on that list,
-  // or a server copy gone stale, are also asked of the site, three public
-  // relays and rss2json (up to 10 items), all at once.
+  // The repo's own workflow fetches the feeds in feeds.txt, and those added in
+  // the app, every 20 minutes into the data branch. A refresh reads that copy
+  // and also asks the site, three public relays and rss2json (up to 10 items).
   const DATA = "https://raw.githubusercontent.com/ottschaefer-ops/Reader/data/";
   const feedKey = u => String(u || "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/+$/, "");
   let indexPromise = null;
@@ -804,7 +789,7 @@ button { cursor: pointer; }
         }
       }
     }
-    for (const it of fresh) { const was = byId.get(it.id); byId.set(it.id, was && ((!it.img && was.img) || (!it.ad && was.ad)) ? { ...it, img: it.img || was.img, ...(it.ad || was.ad ? { ad: 1 } : {}) } : it); }
+    for (let it of fresh) { const was = byId.get(it.id); if (was && it.undated) it = { ...it, ts: was.ts }; byId.set(it.id, was && ((!it.img && was.img) || (!it.ad && was.ad)) ? { ...it, img: it.img || was.img, ...(it.ad || was.ad ? { ad: 1 } : {}) } : it); }
     // Also drop repeats of the same story saved under an older id.
     const seen = new Set(), key = i => { try { const u = new URL(i.link); return u.origin + pathOf(u); } catch { return i.title; } };
     items[feedId] = [...byId.values()].sort((a, b) => b.ts - a.ts)
@@ -813,19 +798,22 @@ button { cursor: pointer; }
 
   // How the last refresh went, sent with "seen" so the feed job's log shows
   // which device can't load and why. Only counts and short error names.
-  const APP_V = 43;
+  const APP_V = 44;
   const why = e => String((e && (e.name === "TypeError" ? "TypeError " : "") + (e.message || e)) || "?").replace(/https?:\/\/\S+/g, "").slice(0, 60);
   let lastRun = { v: APP_V, at: 0, n: 0, fails: 0, srv: "", err: "" };
   // A refresh normally ends within half a minute. One still going after
   // STUCK_MS is taken as stuck (see within()), and a new one may start.
   const STUCK_MS = 60e3;
+  let feedsAdded = false; // by a sync during a refresh, which doesn't cover them
   async function refresh(manual) {
     if (busy && Date.now() - busySince < STUCK_MS) return;
+    feedsAdded = false;
     const run = ++refreshRun, mine = () => run === refreshRun;
-    if (!view) held.clear();
+    // Read stories leave Unread now, except the one on screen.
+    if (!view) { held.clear(); if (S1.id) held.add(S1.id); }
     busy = true; busySince = Date.now(); indexPromise = null; $("refreshBtn").classList.add("spin"); setStatus("Updating…");
     try { await refreshFeeds(manual, mine); }
-    finally { if (mine()) { busy = false; $("refreshBtn").classList.remove("spin"); render(); } }
+    finally { if (mine()) { busy = false; $("refreshBtn").classList.remove("spin"); render(); if (feedsAdded) refresh(false); } }
   }
   async function refreshFeeds(manual, mine) {
     adoptServerFeeds(await serverIndex());
@@ -836,7 +824,7 @@ button { cursor: pointer; }
     await Promise.all(feeds.map(async f => {
       const cut = f.fresh || !(items[f.id] || []).length ? 0 : lateCut; // a newly added feed stays unread
       try {
-        const r = await within(gatherFeed(f.url, part => { merge(f.id, part, cut); renderSoon(); }), 45e3);
+        const r = await within(gatherFeed(f.url, part => { if (!feeds.includes(f)) return; merge(f.id, part, cut); renderSoon(); }), 45e3);
         delete f.fresh;
         if (r.title && (!f.title || f.title === f.url)) f.title = r.title;
         f.error = "";
@@ -873,23 +861,27 @@ button { cursor: pointer; }
     if (!/^https?:\/\//i.test(s)) s = "https://" + s;
     try { const u = new URL(s); return u.href; } catch { return null; }
   }
-  async function addFeed(input, hintEl, btn) {
-    const url = normUrl(input.value);
-    if (!url) { hint(hintEl, "Enter a web address, like nasa.gov/rss", true); return; }
-    if (feeds.some(f => f.url === url)) { hint(hintEl, "That feed is already in your list", true); return; }
-    btn.disabled = true; hint(hintEl, "Checking the feed…");
+  async function addFeed(host) {
+    // Looked up each time: the panel may be redrawn while the feed is checked.
+    const input = () => host.querySelector("input[data-k=url]"), btn = () => host.querySelector("[data-add] button");
+    const say = (msg, bad) => { const el = host.querySelector("[id^=hint-]"); el.textContent = msg; el.classList.toggle("bad", !!bad); };
+    const have = u => feeds.some(f => feedKey(f.url) === feedKey(u));
+    const url = normUrl(input().value);
+    if (!url) { say("Enter a web address, like nasa.gov/rss", true); return; }
+    if (have(url)) { say("That feed is already in your list", true); return; }
+    btn().disabled = true; say("Checking the feed…");
     try {
       const r = await loadFeed(url);
       const finalUrl = r.url || url;
-      if (feeds.some(f => f.url === finalUrl)) { hint(hintEl, "That feed is already in your list", true); return; }
+      if (have(finalUrl)) { say("That feed is already in your list", true); return; }
       const f = { id: hash(finalUrl), url: finalUrl, title: r.title || new URL(finalUrl).hostname, fresh: true };
       feeds.push(f); merge(f.id, r.items);
       feedSync[feedKey(f.url)] = { u: f.url, t: f.title, ts: Date.now() };
       store.set("feeds", feeds); store.set("items", items); store.set("feedSync", feedSync); syncSoon(500);
-      input.value = ""; hint(hintEl, "Added " + f.title);
+      input().value = ""; say("Added " + f.title);
       render();
-    } catch (e) { hint(hintEl, e.message, true); }
-    finally { btn.disabled = false; }
+    } catch (e) { say(e.message, true); }
+    finally { btn().disabled = false; }
   }
   function removeFeed(id) {
     const gone = feeds.find(f => f.id === id);
@@ -899,7 +891,6 @@ button { cursor: pointer; }
     pruneRead(); store.set("feeds", feeds); store.set("items", items); store.set("read", read);
     pendingRemove = null; render(); toast("Feed removed");
   }
-  function hint(el, msg, bad) { el.textContent = msg; el.classList.toggle("bad", !!bad); }
 
   // ---------- render ----------
   // The same story can come from two feeds (9to5Mac's main feed and its Apple
@@ -995,7 +986,9 @@ button { cursor: pointer; }
     }
     return out.sort((a, b) => b.ts - a.ts);
   }
+  let drawing = false, drawn = null; // a redraw asks for this many times; it's built once
   function allItems() {
+    if (drawn) return drawn;
     const names = Object.fromEntries(feeds.map(f => [f.id, f.title || f.url]));
     const out = [];
     for (const f of feeds) for (const it of (items[f.id] || [])) if (!hidden(it)) out.push({ ...it, feedId: f.id, source: names[f.id] });
@@ -1014,21 +1007,18 @@ button { cursor: pointer; }
       if (r > u) for (const i of g) { if (!read[i.id]) { read[i.id] = r; delete tomb[i.id]; shareRead(i); } }
       else if (u) for (const i of g) if (read[i.id]) { const k = readKey(i); for (const c of [i.id, k]) { delete read[c]; tomb[c] = u; } }
     }
-    return out.sort((a, b) => b.ts - a.ts);
+    out.sort((a, b) => b.ts - a.ts);
+    if (drawing) drawn = out;
+    return out;
   }
   // What a pick in the feeds list covers: everything, one feed, a view, or the digest.
   const digestEnd = () => { const d = new Date(); d.setHours(prefs.digest.at, 0, 0, 0); return Math.min(+d, Date.now()); };
   const DIGEST_MS = 12 * 36e5;
-  // Several feeds on one subject, for the second row.
-  const TOPICS = { Rivian: /rivian/i, Apple: /9to5mac|appleinsider/i, Porsche: /porsche/i };
-  const topicFeeds = name => TOPICS[name] ? feeds.filter(f => TOPICS[name].test(f.title + " " + f.url)) : [];
-  const topicOf = sel => /^t:/.test(sel) ? sel.slice(2) : "";
   // The page's name for screen readers; on screen the tabs are the title.
   const bigName = sel => sel === "all" ? { unread: "Unread", starred: "Starred" }[filter] || "All" : pickName(sel);
-  function pickName(sel) { const f = feeds.find(x => x.id === sel), v = viewOf(sel); return f ? f.title : v ? v.words.join(", ") : topicOf(sel) || (sel === "digest" ? "Morning digest" : "All articles"); }
+  function pickName(sel) { const f = feeds.find(x => x.id === sel), v = viewOf(sel); return f ? f.title : v ? v.words.join(", ") : sel === "digest" ? "Morning digest" : "All articles"; }
   function scopeRaw(sel = selected) {
     const all = allItems(), v = viewOf(sel);
-    if (topicOf(sel)) { const ids = new Set(topicFeeds(topicOf(sel)).map(f => f.id)); return all.filter(i => ids.has(i.feedId)); }
     if (sel === "all") return all;
     if (v) return all.filter(i => hasWord(plain(i.title + " \n " + i.snippet), v.words));
     if (sel === "digest") { const end = digestEnd(); return all.filter(i => i.ts > end - DIGEST_MS && i.ts <= end); }
@@ -1042,7 +1032,7 @@ button { cursor: pointer; }
       return grouped(raw).map(i => ({ ...i, wide: new Set([i, ...i.also].map(a => hostOf(a.link))).size > 1 })).map(i => ({ ...i, sec: i.wide ? "Covered by more than one site" : i.source }))
         .sort((a, b) => b.wide - a.wide || (a.wide ? 0 : order.get(a.feedId) - order.get(b.feedId)) || b.ts - a.ts);
     }
-    return sel === "all" || viewOf(sel) || topicOf(sel) ? grouped(raw) : raw;
+    return sel === "all" || viewOf(sel) ? grouped(raw) : raw;
   }
   // Search looks at every article kept in the picked feed (read or not); from
   // All articles it covers saved stars too. All the words have to be there.
@@ -1137,23 +1127,14 @@ button { cursor: pointer; }
 
   // ---------- pages ----------
   // A strip of pages, swiped sideways. An upright iPad gives one story the whole
-  // screen. With TWO_ROWS on it shows two strips instead: the picked feed, and a
-  // second one with a pick of its own.
-  const TWO_ROWS = false;
-  const strips = [["list", "pagePos", "askBtn"], ["list2", "pagePos2", "askBtn2"]].map(([a, b, c]) => ({ host: $(a), box: $(a).parentElement, pos: $(b), ask: $(c), id: null, no: 0, items: new Map(), near: 0 }));
-  const [S1, S2] = strips;
-  let row2 = store.get("row2", ""), lastStrip = S1;
+  // screen.
+  const S1 = { host: $("list"), box: $("list").parentElement, pos: $("pagePos"), ask: $("askBtn"), id: null, no: 0, items: new Map(), near: 0 };
   const tall = matchMedia("(orientation: portrait) and (min-width: 720px) and (min-height: 900px)");
   tall.addEventListener("change", () => { render(); });
-  const rowsOn = () => TWO_ROWS && paged() && tall.matches;
-  function rowPick() {
-    const ok = sel => viewOf(sel) || topicFeeds(topicOf(sel)).length || feeds.some(f => f.id === sel) || sel === "all";
-    return ok(row2) ? row2 : topicFeeds("Rivian").length ? "t:Rivian" : feeds.length ? feeds[feeds.length - 1].id : "all";
-  }
   const pageAt = s => { const p = s.host, w = p.firstChild ? p.firstChild.offsetWidth : 0; return w ? Math.min(p.children.length - 1, Math.max(0, Math.round(p.scrollLeft / w))) : 0; };
   const itemIn = (s, id) => s.items.get(id) || allItems().find(i => i.id === id) || null;
   function pagePos(s) {
-    const n = s.host.children.length, on = paged() && n && (s === S1 || rowsOn());
+    const n = s.host.children.length, on = paged() && n;
     s.pos.textContent = on ? (s.no + 1) + " of " + n : "";
     s.ask.hidden = !on; s.box.classList.toggle("more", !!on && s.no < n - 1);
     if (!on) return;
@@ -1185,20 +1166,18 @@ button { cursor: pointer; }
   }
   function flushPassed() { clearTimeout(passT); const ids = [...passed]; passed.clear(); if (ids.length) markRead(ids, true); }
   // The last story has no next one to swipe to, and a short one nothing to scroll,
-  // so staying on it a few seconds counts as reading it. With two rows that goes
-  // for the row in use, or for the only one with anything left.
+  // so staying on it a few seconds counts as reading it.
   function lastStory(s) {
     const id = s.id, on = () => {
-      const all = s.host.children, other = s === S1 ? S2 : S1;
-      return paged() && !view && !document.hidden && $("sheetWrap").hidden && s.id === id && all.length > 0 && s.no === all.length - 1 && (s === S1 || rowsOn())
-        && (!rowsOn() || lastStrip === s || !other.host.querySelector(".page:not(.read)"));
+      const all = s.host.children;
+      return paged() && !view && !document.hidden && $("sheetWrap").hidden && s.id === id && all.length > 0 && s.no === all.length - 1;
     };
     if (s.endT && s.endId === id) return;
     clearTimeout(s.endT); s.endT = 0; s.endId = id;
     if (!id || read[id] || keepUnread.has(id) || !on()) return;
     s.endT = setTimeout(() => { s.endT = 0; if (on()) pass(id); }, 3000);
   }
-  document.addEventListener("visibilitychange", () => { if (document.hidden) flushPassed(); else for (const s of strips) lastStory(s); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) flushPassed(); else lastStory(S1); });
   function toPage(s, n, smooth) {
     const p = s.host, el = p.children[Math.max(0, Math.min(p.children.length - 1, n))]; if (!el) return;
     if (smooth && s.slideTo && oneTouch.matches) { s.slideTo([].indexOf.call(p.children, el)); return; }
@@ -1215,7 +1194,7 @@ button { cursor: pointer; }
     s.no = n; s.id = all[n].dataset.id;
     if (!busy) { s.w = s.host.clientWidth; if (s.square) s.square(); }
   }
-  function firstPage() { held.clear(); for (const s of strips) { s.no = 0; s.id = null; s.host.scrollLeft = 0; } $("scroller").scrollTop = 0; }
+  function firstPage() { held.clear(); S1.no = 0; S1.id = null; S1.host.scrollLeft = 0; $("scroller").scrollTop = 0; }
   function pageRow(i, keys) {
     const isRead = !!read[i.id], star = isStarred(i, keys), pic = i.img && !badPics.has(i.id), len = i.title.length;
     const src = [i.source, ...(i.also || []).map(a => a.source)].filter((x, n, a) => a.indexOf(x) === n).join(" + ");
@@ -1227,23 +1206,12 @@ button { cursor: pointer; }
         <div class="tail"></div>
       </li>`];
   }
-  // The second row, on a tall iPad.
-  function drawRow2(keys) {
-    const on = rowsOn(), host = S2.host, sel = rowPick();
-    $("scroller").classList.toggle("rows", on); S2.box.hidden = !on; host.classList.toggle("pages", on);
-    if (!on) { host.textContent = ""; S2.no = 0; S2.id = null; pagePos(S2); return; }
-    const shown = listed(sel); S2.items = new Map(shown.map(i => [i.id, i]));
-    if (filter === "unread") for (const i of shown) held.add(i.id);
-    $("rowName").textContent = pickName(sel);
-    const opt = (v, t) => `<option value="${esc(v)}"${v === sel ? " selected" : ""}>${esc(t)}</option>`, topics = Object.keys(TOPICS).filter(t => topicFeeds(t).length > 1);
-    const html = opt("all", "All articles") + topics.map(t => opt("t:" + t, t)).join("") + prefs.views.map(v => opt("v:" + v.id, v.words.join(", "))).join("") + feeds.map(f => opt(f.id, f.title || f.url)).join("");
-    if ($("rowSel").html !== html) { $("rowSel").innerHTML = html; $("rowSel").html = html; }
-    if (!shown.length) host.innerHTML = `<li class="row-none">${filter === "starred" ? "Nothing starred here." : "All caught up."}</li>`;
-    else { for (const e of host.querySelectorAll(".row-none")) e.remove(); drawList(shown.map(i => pageRow(i, keys)), host); keepPage(S2); }
-    if (shown.length) pagePos(S2); else { S2.pos.textContent = ""; S2.ask.hidden = true; S2.box.classList.remove("more"); }
-  }
 
-  function render() {
+  // The sidebar is only drawn where it shows.
+  const wide = matchMedia("(min-width: 720px) and (min-height: 540px)");
+  wide.addEventListener("change", () => render());
+  function render() { drawing = true; try { draw(); } finally { drawing = false; drawn = null; } }
+  function draw() {
     const shown = listed();
     const whole = filter === "starred" ? shown : scoped(), view1 = viewOf(selected), digest = selected === "digest" && filter !== "starred" && !searching;
     const keys = starredKeys();
@@ -1301,7 +1269,7 @@ button { cursor: pointer; }
     }
     drawList(rows);
     if (pages) keepPage(S1); else S1.no = 0;
-    pagePos(S1); drawRow2(keys);
+    pagePos(S1);
     const empty = $("empty");
     if (!feeds.length) { empty.innerHTML = "<strong>No feeds yet</strong>Add a feed's web address to start reading."; empty.hidden = false; }
     else if (!shown.length) {
@@ -1312,7 +1280,7 @@ button { cursor: pointer; }
       empty.hidden = false;
     } else empty.hidden = true;
     if (ai) empty.hidden = true;
-    renderFeeds($("side"), "s");
+    if (wide.matches && !document.documentElement.classList.contains("noside")) renderFeeds($("side"), "s");
     if (!$("sheetWrap").hidden) renderFeeds($("sheet"), "m");
     if (!busy) statusLine();
     updateBadge();
@@ -1332,6 +1300,8 @@ button { cursor: pointer; }
     lastBadge = n;
     (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {});
   }
+  // A push may have changed it while Reader was away.
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { lastBadge = -1; updateBadge(); } });
   // To update it while Reader is closed, the repo's feed job sends a push when
   // new articles arrive. The push key pair is made here once and kept in the
   // sync gist, where the job reads it.
@@ -1505,7 +1475,7 @@ button { cursor: pointer; }
     try {
       return await within((async () => {
         const r = await fetch("https://api.github.com" + path, { ...opt, headers, cache: "no-store", keepalive, signal: t.signal });
-        if (!r.ok) { const e = new Error("HTTP " + r.status); e.status = r.status; throw e; }
+        if (!r.ok) { const e = new Error("HTTP " + r.status); e.status = r.status; e.busy = r.headers.get("x-ratelimit-remaining") === "0" || !!r.headers.get("retry-after"); throw e; }
         return await r.json();
       })(), GH_MS + 1500);
     } finally { t.done(); }
@@ -1552,7 +1522,7 @@ button { cursor: pointer; }
     try { const d = g.files[DIGEST_FILE] && cleanDigest(JSON.parse(g.files[DIGEST_FILE].content)); if (d && (!aiDigest || d.end > aiDigest.end)) { aiDigest = d; store.set("aiDigest", d); renderSoon(); } } catch {}
     try { const c = g.files[GROUPS_FILE] && cleanGroups(JSON.parse(g.files[GROUPS_FILE].content));
       if (c && JSON.stringify(c) !== JSON.stringify(aiGroups)) { aiGroups = c; store.set("aiGroups", { groups: c.map(k => ({ k })) }); renderSoon(); } } catch {}
-    try { const k = g.files[TEXT_FILE] && JSON.parse(g.files[TEXT_FILE].content).k; if (k && k !== store.get("textKey", "")) { store.set("textKey", k); textKey = null; missed.clear(); if (paged()) for (const s of strips) if (s.host.firstChild) pagePos(s); } } catch {}
+    try { const k = g.files[TEXT_FILE] && JSON.parse(g.files[TEXT_FILE].content).k; if (k && k !== store.get("textKey", "")) { store.set("textKey", k); textKey = null; missed.clear(); if (paged() && S1.host.firstChild) pagePos(S1); } } catch {}
     const files = g.files || {};
     if (!f) return { prefs: pf, files };
     let text = f.content;
@@ -1672,7 +1642,7 @@ button { cursor: pointer; }
         const fm = mergeFeeds(remote.feeds && typeof remote.feeds === "object" ? remote.feeds : {});
         changed = m.changed || fm.added > 0 || fm.removed > 0;
         if (fm.added || fm.removed) { syncQuiet = true; store.set("feeds", feeds); store.set("items", items); store.set("feedSync", feedSync); syncQuiet = false; }
-        if (fm.added) setTimeout(() => refresh(false), 0);
+        if (fm.added) { feedsAdded = true; setTimeout(() => { if (feedsAdded) refresh(false); }, 0); }
         syncQuiet = true; store.set("tomb", tomb); store.set("read", read); syncQuiet = false;
         if (remote.pushKey && remote.pushKey.pub && remote.pushKey.pub !== store.get("pushPub", "")) store.set("pushPub", remote.pushKey.pub);
         const st = mergeStars(remote.stars && typeof remote.stars === "object" ? remote.stars : {});
@@ -1690,7 +1660,7 @@ button { cursor: pointer; }
         syncMsg = ""; store.set("syncedTo", upTo); lastSync = Date.now();
       } catch (e) {
         syncQuiet = false;
-        syncMsg = e.status === 401 || e.status === 403 || e.status === 404
+        syncMsg = !e.busy && [401, 403, 404].includes(e.status)
           ? "GitHub didn't accept this token. Remove it and paste one that can read and write gists."
           : "Couldn't sync just now. It'll try again.";
       } finally {
@@ -1773,7 +1743,7 @@ button { cursor: pointer; }
     }
     const form = e.target.closest("[data-add]"); if (!form) return;
     e.preventDefault();
-    addFeed(form.querySelector("input"), form.parentElement.querySelector("[id^=hint-]"), form.querySelector("button"));
+    addFeed(form.parentElement);
   });
   $("refreshBtn").onclick = () => refresh(true);
   const setSide = hide => {
@@ -1782,7 +1752,7 @@ button { cursor: pointer; }
     $("sideBtn").setAttribute("aria-pressed", String(hide));
   };
   setSide(!!store.get("sideHidden", false));
-  $("sideBtn").onclick = () => { const hide = !document.documentElement.classList.contains("noside"); store.set("sideHidden", hide); setSide(hide); };
+  $("sideBtn").onclick = () => { const hide = !document.documentElement.classList.contains("noside"); store.set("sideHidden", hide); setSide(hide); render(); };
   $("feedsBtn").onclick = () => { $("sheetWrap").hidden = false; renderFeeds($("sheet"), "m"); };
   $("fAll").onclick = () => { filter = "all"; store.set("filter", filter); firstPage(); render(); };
   $("fUnread").onclick = () => { filter = "unread"; store.set("filter", filter); firstPage(); render(); };
@@ -1798,17 +1768,17 @@ button { cursor: pointer; }
     if (paged()) { S1.id = was; keepPage(S1, true); pagePos(S1); }
     else { const el = [...$("list").children].find(e => e.dataset.id === was); if (el && el !== $("list").querySelector(".item")) $("scroller").scrollTop = el.offsetTop; }
   };
-  for (const s of strips) {
-    let raf = 0;
+  {
+    const s = S1; let raf = 0;
     s.host.addEventListener("scroll", e => {
       // Down a page: read far enough, it counts as read.
       const p = e.target; if (p !== s.host) { if (p.dataset && p.dataset.id === s.id && (p.scrollTop > p.clientHeight * 0.4 || (p.scrollTop > Math.min(40, (p.scrollHeight - p.clientHeight) * 0.8) && p.scrollTop + p.clientHeight > p.scrollHeight - 20))) pass(s.id); return; }
       if (raf || !paged()) return;
       // Pages that just changed width (turned, or the sidebar opened) sit off their
       // places for a moment: that's not a page being turned.
-      raf = requestAnimationFrame(() => { raf = 0; if (!paged() || (s.w && s.host.clientWidth !== s.w)) return; const n = pageAt(s), el = s.host.children[n]; if (el && el.dataset.id && n !== s.no) { if (n === s.no + 1) pass(s.id); s.no = n; s.id = el.dataset.id; lastStrip = s; $("pageWeb").hidden = true; pagePos(s); } });
+      raf = requestAnimationFrame(() => { raf = 0; if (!paged() || (s.w && s.host.clientWidth !== s.w)) return; const n = pageAt(s), el = s.host.children[n]; if (el && el.dataset.id && n !== s.no) { if (n === s.no + 1) pass(s.id); s.no = n; s.id = el.dataset.id; $("pageWeb").hidden = true; pagePos(s); } });
     }, { capture: true, passive: true });
-    s.host.addEventListener("pointerdown", () => { lastStrip = s; lastStory(s); }, { passive: true });
+    s.host.addEventListener("pointerdown", () => lastStory(s), { passive: true });
     // A tap on the next page showing at the edge turns to it.
     s.host.addEventListener("click", e => {
       const it = paged() && e.target.closest(".page"); if (!it) return;
@@ -1817,10 +1787,9 @@ button { cursor: pointer; }
     }, true);
     s.ask.onclick = () => { const it = itemIn(s, s.id), e = s.host.children[s.no]; if (it && e) askClaude(it, e.querySelector(".text"), s.ask); };
   }
-  $("rowSel").onchange = () => { row2 = $("rowSel").value; store.set("row2", row2); S2.no = 0; S2.id = null; S2.host.scrollLeft = 0; $("rowSel").blur(); render(); };
   const refit = s => { if (paged() && s.id && s.host.clientWidth && s.host.clientWidth !== s.w) { if (s.stop) s.stop(); keepPage(s, true); pagePos(s); } };
-  addEventListener("resize", () => { for (const s of strips) refit(s); });
-  if ("ResizeObserver" in window) for (const s of strips) new ResizeObserver(() => refit(s)).observe(s.host);
+  addEventListener("resize", () => { refit(S1); });
+  if ("ResizeObserver" in window) new ResizeObserver(() => refit(S1)).observe(S1.host);
   // One touch: with the browser turning wide pages, a touch while the strip was
   // still settling went to the strip, so the story under it didn't scroll until
   // the next touch; and a thumb's arc could count as sideways. On an iPad the
@@ -1836,10 +1805,10 @@ button { cursor: pointer; }
     set();
     for (const t of ["touchstart", "touchend", "touchcancel"]) document.addEventListener(t, e => { fingers = e.touches.length; if (!fingers) tidy(450); }, { passive: true, capture: true });
     // Turning the iPad, or anything else that leaves a page between two places: put it right.
-    const tidy = ms => setTimeout(() => { if (paged() && oneTouch.matches && !fingers) for (const s of strips) if (s.host.firstChild && !s.busy()) s.square(); }, ms);
+    const tidy = ms => setTimeout(() => { if (paged() && oneTouch.matches && !fingers && S1.host.firstChild && !S1.busy()) S1.square(); }, ms);
     addEventListener("resize", () => { for (const ms of [60, 350, 900]) tidy(ms); });
     addEventListener("pageshow", () => tidy(60)); document.addEventListener("visibilitychange", () => { if (!document.hidden) tidy(60); });
-    for (const s of strips) { const host = s.host;
+    const s = S1, host = s.host;
     let id = null, el = null, sx = 0, sy = 0, x0 = 0, y0 = 0, left0 = 0, from = 0, mode = "", moved = false, slide = 0, glide = 0, top0 = 0, trail = [];
     const wide = () => host.firstChild ? host.firstChild.offsetWidth : 1;
     const spot = n => { const e = host.children[n]; return e ? e.offsetLeft - host.firstChild.offsetLeft : 0; };
@@ -1914,12 +1883,11 @@ button { cursor: pointer; }
     // A drag isn't a tap.
     host.addEventListener("click", e => { if (moved) { e.preventDefault(); e.stopImmediatePropagation(); moved = false; } }, true);
     host.addEventListener("dragstart", e => { if (oneTouch.matches) e.preventDefault(); });
-    }
   }
   // Left and right turn pages, up, down and Space scroll one, Return opens its website.
   document.addEventListener("keydown", e => {
     if (!paged() || view || e.metaKey || e.ctrlKey || e.altKey || !$("sheetWrap").hidden || e.target.closest("input, select, summary")) return;
-    const step = { ArrowRight: 1, j: 1, ArrowLeft: -1, k: -1 }[e.key], s = rowsOn() ? lastStrip : S1, el = s.host.children[s.no]; if (!el) return;
+    const step = { ArrowRight: 1, j: 1, ArrowLeft: -1, k: -1 }[e.key], s = S1, el = s.host.children[s.no]; if (!el) return;
     const down = { ArrowDown: 90, ArrowUp: -90, PageDown: el.clientHeight * 0.85, PageUp: -el.clientHeight * 0.85, " ": el.clientHeight * (e.shiftKey ? -0.85 : 0.85), Home: -1e6, End: 1e6 }[e.key];
     if (step) { e.preventDefault(); toPage(s, pageAt(s) + step, true); }
     else if (e.target.closest("button, a")) return;
@@ -1986,8 +1954,7 @@ button { cursor: pointer; }
   function listed(sel = selected) {
     if (searching) return query.trim() ? found() : [];
     if (filter === "starred") {
-      const st = starredItems(), v = viewOf(sel), ids = topicOf(sel) ? new Set(topicFeeds(topicOf(sel)).map(f => f.id)) : null;
-      if (ids) return st.filter(i => ids.has(i.feedId));
+      const st = starredItems(), v = viewOf(sel);
       if (v) return st.filter(i => hasWord(plain(i.title + " \n " + i.snippet), v.words));
       return sel === "all" || sel === "digest" ? st : st.filter(i => i.feedId === sel);
     }
@@ -2163,27 +2130,27 @@ button { cursor: pointer; }
   function closeArticle(fromPop) {
     if (!view) return;
     const last = view.ids[view.idx];
-    view = null; document.documentElement.classList.remove("reading"); $("art").hidden = true; render();
+    view = null; stopSlide(); document.documentElement.classList.remove("reading"); $("art").hidden = true; render();
     if (paged() && last !== S1.id && S1.items.has(last)) { S1.id = last; keepPage(S1, true); pagePos(S1); }
     if (!fromPop && history.state && history.state.art) history.back();
   }
   const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let sliding = false;
+  let sliding = 0; // the timer of a slide under way
+  function stopSlide() { clearTimeout(sliding); sliding = 0; const c = $("artCard"); c.style.transition = "none"; c.style.transform = ""; }
   function go(step) {
     if (!view || sliding) return false;
     const n = view.idx + step;
     if (n < 0 || n >= view.ids.length) return false;
     const card = $("artCard"), w = $("artScroll").clientWidth;
     if (reduceMotion()) { view.idx = n; fillArticle(); history.replaceState({ art: view.ids[n] }, ""); return true; }
-    sliding = true;
     card.style.transition = "transform 0.16s ease-in";
     card.style.transform = `translateX(${-step * w}px)`;
-    setTimeout(() => {
+    sliding = setTimeout(() => {
       view.idx = n; fillArticle(); history.replaceState({ art: view.ids[n] }, "");
       card.style.transition = "none"; card.style.transform = `translateX(${step * w}px)`;
       card.getBoundingClientRect();
       card.style.transition = "transform 0.2s ease-out"; card.style.transform = "translateX(0)";
-      setTimeout(() => { sliding = false; }, 200);
+      sliding = setTimeout(() => { sliding = 0; }, 200);
     }, 160);
     return true;
   }
@@ -2209,7 +2176,8 @@ button { cursor: pointer; }
     const inArt = t => !!view && (!(t instanceof Element) || !!t.closest("#art") || !t.closest(".app"));
     document.addEventListener("pointerdown", e => {
       if (!inArt(e.target)) { mode = "skip"; pid = null; return; }
-      if (!e.isPrimary || (e.pointerType === "mouse" && e.button !== 0)) { mode = "skip"; return; }
+      if (!e.isPrimary) return; // a second finger doesn't end the first one's swipe
+      if (e.pointerType === "mouse" && e.button !== 0) { mode = "skip"; return; }
       sx = e.clientX; sy = e.clientY; st = Date.now(); dx = 0; pid = e.pointerId; dragged = false;
       mode = (sx < EDGE || sx > innerWidth - EDGE) ? "skip" : null;
     });
@@ -2256,12 +2224,13 @@ button { cursor: pointer; }
     pull.style.transition = "none"; pull.style.height = h + "px";
     pull.textContent = h >= 56 ? "Release to refresh" : "Pull to refresh";
   }, { passive: true });
-  sc.addEventListener("touchend", () => {
+  const letGo = e => {
     if (startY == null) return;
-    pull.style.transition = ""; const go = dist * 0.5 >= 56;
+    pull.style.transition = ""; const go = e.type === "touchend" && dist * 0.5 >= 56;
     pull.style.height = "0px"; startY = null;
     if (go) refresh(true);
-  });
+  };
+  sc.addEventListener("touchend", letGo); sc.addEventListener("touchcancel", letGo);
 
   // A push since the last refresh means there are new articles to load.
   async function pushedSince() {
