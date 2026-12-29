@@ -67,7 +67,7 @@ function storiesIn(xml) {
     if (e.localName === "entry") link = (kids.find(c => c.localName === "link" && (c.getAttribute("rel") || "alternate") === "alternate") || { getAttribute: () => "" }).getAttribute("href") || "";
     if (!/^https?:/.test(link) && /^https?:/.test(text("guid"))) link = text("guid");
     if (!/^https?:/.test(link)) continue;
-    out.push({ link, title: text("title"), full: text("encoded", "content"), ts: Date.parse(text("pubDate", "published", "updated", "date")) || 0 });
+    out.push({ link, title: text("title"), full: text("encoded") || text("content"), ts: Date.parse(text("pubDate", "published", "updated", "date")) || 0 });
   }
   return out;
 }

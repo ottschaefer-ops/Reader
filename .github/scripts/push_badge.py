@@ -17,14 +17,14 @@ new articles, it also looks for the same story under different headlines
 The push key pair is made by Reader and kept in the gist (reader-push-key.json).
 Nothing is sent without GIST_TOKEN, a repo secret.
 """
-import email.utils, hashlib, html, json, os, re, subprocess, sys, time, urllib.parse, urllib.request
+import hashlib, html, json, os, re, subprocess, sys, time, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(__file__))
 from ai_digest import find_groups, summarize  # noqa: E402
-from fetch_feeds import fetch, key  # noqa: E402
+from fetch_feeds import fetch, key, parse_ts  # noqa: E402
 
 SYNC_FILE, KEY_FILE, STATE_FILE = "reader-sync.json", "reader-push-key.json", "reader-push-state.json"
 PREFS_FILE, DIGEST_FILE, GROUPS_FILE = "reader-prefs.json", "reader-digest.json", "reader-groups.json"
@@ -63,22 +63,6 @@ def find_gist(token):
         if len(lst) < 100:
             break
     return None
-
-
-def parse_ts(s):
-    s = (s or "").strip()
-    if not s:
-        return None
-    try:
-        d = email.utils.parsedate_to_datetime(s)
-    except Exception:
-        try:
-            d = datetime.fromisoformat(s.replace("Z", "+00:00"))
-        except Exception:
-            return None
-    if d.tzinfo is None:
-        d = d.replace(tzinfo=timezone.utc)
-    return int(d.timestamp() * 1000)
 
 
 def link_key(link):

@@ -44,15 +44,14 @@ jobs:
           }
           # Put out/ on the data branch as its only commit. The repository in
           # pub/ remembers the last one, so only what changed is sent.
+          # Each step is joined with && since "set -e" doesn't work in "publish || ...".
           publish() (
-            set -e
-            [ -d pub ] || git init -q -b data pub
+            [ -d pub ] || git init -q -b data pub || exit 1
             export GIT_DIR="$PWD/pub/.git" GIT_WORK_TREE="$PWD/out"
-            git add -A .
-            tree=$(git write-tree)
+            git add -A . && tree=$(git write-tree) || exit 1
             if [ "$tree" = "$(git rev-parse -q --verify 'refs/heads/data^{tree}' || true)" ]; then exit 0; fi
-            new=$(git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit-tree "$tree" -m "Feeds $(date -u +%FT%TZ)")
-            git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GH_REPO}.git" "$new:refs/heads/data"
+            new=$(git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit-tree "$tree" -m "Feeds $(date -u +%FT%TZ)") &&
+            git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GH_REPO}.git" "$new:refs/heads/data" &&
             git update-ref refs/heads/data "$new"
           )
           if [ "${{ github.event_name }}" = schedule ] && [ -n "$(others)" ]; then
