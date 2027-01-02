@@ -1,0 +1,691 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+ <link rel="self" href="http://www.youtube.com/feeds/videos.xml?channel_id=UCfv7-e6_6ZhvDL9-7Yw5OVA"/>
+ <id>yt:channel:fv7-e6_6ZhvDL9-7Yw5OVA</id>
+ <yt:channelId>fv7-e6_6ZhvDL9-7Yw5OVA</yt:channelId>
+ <title>Ryan Shaw</title>
+ <link rel="alternate" href="https://www.youtube.com/channel/UCfv7-e6_6ZhvDL9-7Yw5OVA"/>
+ <author>
+  <name>Ryan Shaw</name>
+  <uri>https://www.youtube.com/channel/UCfv7-e6_6ZhvDL9-7Yw5OVA</uri>
+ </author>
+ <published>2019-11-01T10:02:34+00:00</published>
+ <entry>
+  <id>yt:video:e20Cwxx3D9s</id>
+  <yt:videoId>e20Cwxx3D9s</yt:videoId>
+  <yt:channelId>UCfv7-e6_6ZhvDL9-7Yw5OVA</yt:channelId>
+  <title>AT&amp;T, Verizon And T-Mobile Picked A Partner For Dead Zones #technews #starlink #tmobile</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/e20Cwxx3D9s"/>
+  <author>
+   <name>Ryan Shaw</name>
+   <uri>https://www.youtube.com/channel/UCfv7-e6_6ZhvDL9-7Yw5OVA</uri>
+  </author>
+  <published>2027-01-02T00:30:12+00:00</published>
+  <updated>2027-01-02T01:41:15+00:00</updated>
+  <media:group>
+   <media:title>AT&amp;T, Verizon And T-Mobile Picked A Partner For Dead Zones #technews #starlink #tmobile</media:title>
+   <media:content url="https://www.youtube.com/v/e20Cwxx3D9s?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i2.ytimg.com/vi/e20Cwxx3D9s/hqdefault.jpg" width="480" height="360"/>
+   <media:description>AT&amp;T, Verizon and T-Mobile are working together to get rid of dead zones, and their first satellite partner is AST SpaceMobile. If you're somewhere without a signal, a regular phone could connect to one of AST's satellites, as long as your carrier offers it. AST has 13 satellites in orbit, and they're hoping to start in 2027. The deal isn't exclusive, and T-Mobile already sells a satellite service that runs on Starlink. Elon Musk asked all 3 carriers if a SpaceX phone service could run on their networks, and they all said no.
+
+Full breakdown on the main channel: https://www.youtube.com/@ryanshawtech
+
+Topics: AST SpaceMobile, satellite phone service, dead zones, T-Mobile Starlink, Verizon satellite, Starlink Mobile
+
+#technews #starlink #spacex #tmobile #verizon</media:description>
+   <media:community>
+    <media:starRating count="39" average="5.00" min="1" max="5"/>
+    <media:statistics views="1447"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:D29UKSMi8Lw</id>
+  <yt:videoId>D29UKSMi8Lw</yt:videoId>
+  <yt:channelId>UCfv7-e6_6ZhvDL9-7Yw5OVA</yt:channelId>
+  <title>SpaceX Caught Both Halves Of Starship On One Flight #spacex #starship #technews</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/D29UKSMi8Lw"/>
+  <author>
+   <name>Ryan Shaw</name>
+   <uri>https://www.youtube.com/channel/UCfv7-e6_6ZhvDL9-7Yw5OVA</uri>
+  </author>
+  <published>2027-01-01T17:00:19+00:00</published>
+  <updated>2027-01-01T17:00:24+00:00</updated>
+  <media:group>
+   <media:title>SpaceX Caught Both Halves Of Starship On One Flight #spacex #starship #technews</media:title>
+   <media:content url="https://www.youtube.com/v/D29UKSMi8Lw?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i1.ytimg.com/vi/D29UKSMi8Lw/hqdefault.jpg" width="480" height="360"/>
+   <media:description>SpaceX caught the Starship booster and the ship on the same flight, and it's the first time an entire orbital rocket has come back. The booster was back at the tower in Texas about 6 and a half minutes after it launched. The ship went around the Earth 14 times, dropped off 24 Starlink satellites, and got caught 22 and a half hours after it left. Elon Musk says that both of them will fly again.
+
+Full breakdown on the main channel: https://www.youtube.com/@ryanshawtech
+
+Topics: Starship catch, SpaceX Starship, Starship ship catch, Super Heavy booster catch, Starlink satellites
+
+#spacex #starship #elonmusk #space #technews</media:description>
+   <media:community>
+    <media:starRating count="37" average="5.00" min="1" max="5"/>
+    <media:statistics views="1410"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:hVnMLT4TzQU</id>
+  <yt:videoId>hVnMLT4TzQU</yt:videoId>
+  <yt:channelId>UCfv7-e6_6ZhvDL9-7Yw5OVA</yt:channelId>
+  <title>Tesla's Optimus Gen 3 Just Crossed Into Sci-Fi Territory | We Should Be Worried</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=hVnMLT4TzQU"/>
+  <author>
+   <name>Ryan Shaw</name>
+   <uri>https://www.youtube.com/channel/UCfv7-e6_6ZhvDL9-7Yw5OVA</uri>
+  </author>
+  <published>2027-01-01T01:53:10+00:00</published>
+  <updated>2027-01-01T08:08:24+00:00</updated>
+  <media:group>
+   <media:title>Tesla's Optimus Gen 3 Just Crossed Into Sci-Fi Territory | We Should Be Worried</media:title>
+   <media:content url="https://www.youtube.com/v/hVnMLT4TzQU?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i1.ytimg.com/vi/hVnMLT4TzQU/hqdefault.jpg" width="480" height="360"/>
+   <media:description>📱 My iPhone Duo mount for the Juniper Model Y and Model YL, to buy or print for free: https://geni.us/DuoOptimus1231
+🛍️ Buy it on Etsy: https://geni.us/DuoOptimus1231Etsy
+
+After more than a year without a real new Optimus demo, Tesla just showed Optimus Gen 3 playing soccer, carrying a couch and picking an apple up off the floor, and they say nobody is controlling it. I go over the new design up close, the parts that still look rough, what's different from the robots at We, Robot, and when Elon Musk says it'll be doing useful work, plus my own guess for when anyone can buy one.
+
+🚗 My full drive with FSD V15.2: https://youtu.be/v7_iBY6bYjg
+
+Get a free month of Full Self-Driving (Supervised) when you use my link.
+https://tesla.com/get-app/referral?code=ryan51525
+🛰️ New to Starlink? Sign up with my link and we both get $150 after your first 2 months (US, terms apply).
+https://geni.us/XlTit
+
+Sessions with Shaw (Music Channel): https://www.youtube.com/@SessionsWithShaw
+Ryan Shaw Next (2nd Channel): https://geni.us/RyanShawNext
+Follow Me On X: https://twitter.com/ryanshawtech
+Follow Me On Instagram: https://www.instagram.com/ryanshawtech/
+
+🛒 My Tesla Must-Haves:
+
+• Floor Mats (3D Maxpider): https://geni.us/GfMW2 (Model Y) | https://geni.us/IPjA21L (Model 3)
+
+• Screen Protector (Teslarati, code SPRINGFLING): https://geni.us/LcAP
+
+• S3XY Knob &amp; Buttons (code RYAN): https://enhauto.com/list/all?&amp;promo=RYAN
+
+• Steering Wheel Tray: https://geni.us/sUsSC | https://geni.us/GGv8tu (Large)
+
+• MagBak Phone Mount: https://geni.us/jn3L4
+
+Full accessories list: https://youtu.be/Urvq11Kmv0g
+
+*When you buy something using the links above, we may earn a small commission to help support the channel. We only recommend brands we 100% stand by.*
+
+The Camera I Use: https://geni.us/IVzS0J5
+My B-Camera: https://geni.us/8H6uHd
+My Favorite Lens: https://geni.us/Sr2k2G
+How I Film Drone Shots: https://geni.us/SF9pW
+The Gimbal I Use: https://geni.us/zMEl
+How I Record Audio: https://geni.us/c8w7h
+Shotgun Mic I Use: https://geni.us/KCAba
+Lapel Mic I Use: https://geni.us/SUomPY
+
+⏱️ Timestamps:
+0:00 Tesla Shows Optimus Gen 3
+1:02 The Soccer Game
+2:37 Gen 3's New Design
+3:35 Why It Took So Long
+4:56 Teleoperated At We, Robot
+5:39 Optimus From 2021 To Now
+6:42 Places We Haven't Seen
+7:12 My iPhone Duo Mount
+7:34 The Couch Test
+8:57 The Apple Miss
+9:35 Sorting The Shelf
+10:12 The Hands And Hiring
+10:57 Elon's Optimus Timelines
+12:04 The Cybercab Comparison
+12:52 My Optimus Predictions
+
+🔎 Topics Covered: Tesla Optimus Gen 3, Optimus playing soccer, the uncut soccer game, Tesla Engineering Headquarters in Palo Alto, no teleop claim, Optimus at We, Robot, Milan Kovac human assisted, Ashok Elluswamy AI generated post, Elon Musk not canned demos, Gen 3 gold shell and black fabric, Optimus charge port, Optimus Academy, Optimus production line in Fremont, robots getting into Cybercabs, the couch carry test, the apple pick up, sorting groceries into a bin, Optimus hands spinning a nut, half speed hand clips, Optimus recruitment video, Gen 3 unveil delays, a useful Optimus in Q4 2027, Optimus for other companies, Optimus FIFA elite level prediction, Cybercab promises vs today, Cybercab under $30,000, Optimus history since AI Day 2021, Optimus Gen 2, when Optimus does useful work, when you can buy Optimus, iPhone Duo mount for Model Y
+
+#tesla #technews #optimus #teslaoptimus #robots</media:description>
+   <media:community>
+    <media:starRating count="4761" average="5.00" min="1" max="5"/>
+    <media:statistics views="388278"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:cXW1-CFSHcE</id>
+  <yt:videoId>cXW1-CFSHcE</yt:videoId>
+  <yt:channelId>UCfv7-e6_6ZhvDL9-7Yw5OVA</yt:channelId>
+  <title>The Base Model Y Costs $6,000 Less Than The Average New Car #tesla #modely #technews</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/cXW1-CFSHcE"/>
+  <author>
+   <name>Ryan Shaw</name>
+   <uri>https://www.youtube.com/channel/UCfv7-e6_6ZhvDL9-7Yw5OVA</uri>
+  </author>
+  <published>2027-01-01T00:30:29+00:00</published>
+  <updated>2027-01-01T01:24:18+00:00</updated>
+  <media:group>
+   <media:title>The Base Model Y Costs $6,000 Less Than The Average New Car #tesla #modely #technews</media:title>
+   <media:content url="https://www.youtube.com/v/cXW1-CFSHcE?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i4.ytimg.com/vi/cXW1-CFSHcE/hqdefault.jpg" width="480" height="360"/>
+   <media:description>J.D. Power expects the average new car in the US to cost $47,828 in December, which would be a record, with an average payment of $855 a month. With Tesla's delivery and order fees, the base Model Y is about $41,600. In California, with taxes, really good credit and $3,300 down, it comes to $702 a month for 6 years. A lot of people spend more than that, and Kelley Blue Book says the average Model Y sold for about $55,000 in November.
+
+Full breakdown on the main channel: https://www.youtube.com/@ryanshawtech
+
+Topics: Model Y price, average new car price December 2026, Tesla payment, base Model Y, J.D. Power new car prices
+
+#tesla #modely #newcar #carprices #technews</media:description>
+   <media:community>
+    <media:starRating count="50" average="5.00" min="1" max="5"/>
+    <media:statistics views="3513"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:CqqX2NoQKwM</id>
+  <yt:videoId>CqqX2NoQKwM</yt:videoId>
+  <yt:channelId>UCfv7-e6_6ZhvDL9-7Yw5OVA</yt:channelId>
+  <title>Tesla Model Y L Walkaround: Front, Second and Third Row #tesla #modelyl #technews</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/CqqX2NoQKwM"/>
+  <author>
+   <name>Ryan Shaw</name>
+   <uri>https://www.youtube.com/channel/UCfv7-e6_6ZhvDL9-7Yw5OVA</uri>
+  </author>
+  <published>2026-12-31T17:00:03+00:00</published>
+  <updated>2026-12-31T18:49:36+00:00</updated>
+  <media:group>
+   <media:title>Tesla Model Y L Walkaround: Front, Second and Third Row #tesla #modelyl #technews</media:title>
+   <media:content url="https://www.youtube.com/v/CqqX2NoQKwM?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i4.ytimg.com/vi/CqqX2NoQKwM/hqdefault.jpg" width="480" height="360"/>
+   <media:description>A full walkaround of the Tesla Model Y L Launch Series, from the front seats to the third row. Up front it's very much a Model Y, with a little more headroom, a cream and white interior and Launch Series details like the decals and puddle lights. The second row is night and day compared to the normal Model Y, with more headroom, full captain's chairs and armrests that retract electronically. The third row is comfortable for most drives at 5'10&quot;, and the third row folds down electronically along with the second row.
+
+▶ Full video: https://youtu.be/f6Q1KTpr3Z0
+
+Topics: Model Y L interior, Model Y L third row, captain's chairs, Model Y L Launch Series, power folding seats, Model Y L trunk space, 6 seat Tesla
+
+#tesla #modelyl #modely #teslamodelyl #technews</media:description>
+   <media:community>
+    <media:starRating count="61" average="5.00" min="1" max="5"/>
+    <media:statistics views="2559"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:VwcaF1r5A6s</id>
+  <yt:videoId>VwcaF1r5A6s</yt:videoId>
+  <yt:channelId>UCfv7-e6_6ZhvDL9-7Yw5OVA</yt:channelId>
+  <title>Tesla Just Got Terrible News | Every Single Model Is Now Included</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=VwcaF1r5A6s"/>
+  <author>
+   <name>Ryan Shaw</name>
+   <uri>https://www.youtube.com/channel/UCfv7-e6_6ZhvDL9-7Yw5OVA</uri>
+  </author>
+  <published>2026-12-31T15:30:19+00:00</published>
+  <updated>2027-01-01T02:23:21+00:00</updated>
+  <media:group>
+   <media:title>Tesla Just Got Terrible News | Every Single Model Is Now Included</media:title>
+   <media:content url="https://www.youtube.com/v/VwcaF1r5A6s?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i3.ytimg.com/vi/VwcaF1r5A6s/hqdefault.jpg" width="480" height="360"/>
+   <media:description>📱 My iPhone Duo mount for the Juniper Model Y and Model YL, to buy or print for free: https://geni.us/DuoNews1231
+🎷 Sessions With Shaw, my live jazz series: https://geni.us/CPZPX
+
+The government is now investigating the door handles on about 3.7 million Teslas, after parents got locked out with their kids still inside. I go over which cars are on the list, where the manual release is on each model, and how to get in from the outside when the battery dies. Plus an FSD update that's supposed to fix how slow V15 drives, what MKBHD was told when his Cybercab was delivered, Waymo getting approved to drive with nobody in the car in Pennsylvania, BYD giving away their version of FSD for free, BMW's electric X5 with 456 miles of range, the first Neo robots in people's homes, and a Starlink for the Moon.
+
+🚗 My full drive with FSD V15.2: https://youtu.be/v7_iBY6bYjg
+🚙 My Model YL delivery day: https://youtu.be/f6Q1KTpr3Z0
+
+Get a free month of Full Self-Driving (Supervised) when you use my link.
+https://tesla.com/get-app/referral?code=ryan51525
+🛰️ New to Starlink? Sign up with my link and we both get $150 after your first 2 months (US, terms apply).
+https://geni.us/XlTit
+
+Sessions with Shaw (Music Channel): https://www.youtube.com/@SessionsWithShaw
+Ryan Shaw Next (2nd Channel): https://geni.us/RyanShawNext
+Follow Me On X: https://twitter.com/ryanshawtech
+Follow Me On Instagram: https://www.instagram.com/ryanshawtech/
+
+🛒 My Tesla Must-Haves:
+
+• Floor Mats (3D Maxpider): https://geni.us/GfMW2 (Model Y) | https://geni.us/IPjA21L (Model 3)
+
+• Screen Protector (Teslarati, code SPRINGFLING): https://geni.us/LcAP
+
+• S3XY Knob &amp; Buttons (code RYAN): https://enhauto.com/list/all?&amp;promo=RYAN
+
+• Steering Wheel Tray: https://geni.us/sUsSC | https://geni.us/GGv8tu (Large)
+
+• New Owner's Bundle (code SPRINGFLING): https://geni.us/rtRCpSV (Model Y) | https://geni.us/IUqPi (Model 3)
+
+• Portable Air Compressor (Fanttik): https://geni.us/ycvt8 (X8 APEX) | https://geni.us/YukT (X9 ULTRA)
+
+• MagBak Phone Mount: https://geni.us/jn3L4
+
+Full accessories list: https://youtu.be/Urvq11Kmv0g
+
+*When you buy something using the links above, we may earn a small commission to help support the channel. We only recommend brands we 100% stand by.*
+
+The Camera I Use: https://geni.us/IVzS0J5
+My B-Camera: https://geni.us/8H6uHd
+My Favorite Lens: https://geni.us/Sr2k2G
+How I Film Drone Shots: https://geni.us/SF9pW
+The Gimbal I Use: https://geni.us/zMEl
+How I Record Audio: https://geni.us/c8w7h
+Shotgun Mic I Use: https://geni.us/KCAba
+Lapel Mic I Use: https://geni.us/SUomPY
+
+⏱️ Timestamps:
+0:00 Tesla FSD V15.2.1 Update
+1:36 FSD V15.2 Parking Hologram
+2:37 V15 Took Away Summon
+3:33 Tesla Door Handle Investigation
+6:06 How To Get Out Of A Tesla
+7:18 Opening A Dead Tesla From Outside
+7:38 Could This Turn Into A Recall
+10:23 My iPhone Duo Mount
+11:03 Sessions With Shaw
+11:17 MKBHD's First Cybercab Video
+12:22 What Cybercab Owners Want Changed
+14:37 Police Report On The Cybercab Crash
+16:33 Waymo Approved In Pennsylvania
+18:14 FSD In Saudi Arabia And Europe
+20:39 BYD Made Their FSD Free
+22:28 Norway's Rush To Buy EVs
+24:20 BMW iX5 Vs Model YL
+25:40 100 V4 Supercharger Locations
+27:03 Starlink For The Moon
+28:51 Neo Robots In Real Homes
+30:28 Quick Mentions
+
+🔎 Topics Covered: Tesla door handles, NHTSA Tesla investigation, Tesla manual door release, Tesla rear door release, Tesla 12 volt battery, low voltage battery, Tesla recall, Mustang Mach-E recall, FSD V15.2.1, FSD V15.2, Tesla max speed setting, Mad Max mode, tap to park, Actually Smart Summon, Model YL FSD, iPhone Duo wireless charging, MKBHD Cybercab, Marques Brownlee, Cybercab price, Cybercab cold weather, Cybercab owners, Cybercab grab bar, Round Rock Cybercab crash, Tesla Robotaxi Austin, Robotaxi Plano, Waymo Philadelphia, Waymo Pittsburgh, FSD Saudi Arabia, FSD Sweden, FSD Europe, BYD Seagull, Norway EV tax, BMW iX5 range, V4 Superchargers, Lunarlink, 1X Neo robot, Slate truck
+
+#tesla #technews #fsd #cybercab #mkbhd</media:description>
+   <media:community>
+    <media:starRating count="2389" average="5.00" min="1" max="5"/>
+    <media:statistics views="145397"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:VHiMu1HBmvE</id>
+  <yt:videoId>VHiMu1HBmvE</yt:videoId>
+  <yt:channelId>UCfv7-e6_6ZhvDL9-7Yw5OVA</yt:channelId>
+  <title>Korean Official: FSD Should Wait For Hyundai #tesla #fsd #hyundai</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/VHiMu1HBmvE"/>
+  <author>
+   <name>Ryan Shaw</name>
+   <uri>https://www.youtube.com/channel/UCfv7-e6_6ZhvDL9-7Yw5OVA</uri>
+  </author>
+  <published>2026-12-31T00:30:04+00:00</published>
+  <updated>2026-12-31T02:20:49+00:00</updated>
+  <media:group>
+   <media:title>Korean Official: FSD Should Wait For Hyundai #tesla #fsd #hyundai</media:title>
+   <media:content url="https://www.youtube.com/v/VHiMu1HBmvE?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i3.ytimg.com/vi/VHiMu1HBmvE/hqdefault.jpg" width="480" height="360"/>
+   <media:description>A vice chair on the South Korean president's committee for regulations says Tesla owners should keep waiting for FSD, so that Hyundai has time to catch up. &quot;Hyundai has to achieve it. We need to wait for that.&quot; Hyundai's own self-driving system is planned for cars in the second half of 2029. Most Teslas in Korea were built in China, and those can't use FSD yet. This official doesn't make the decision. The transport ministry does, and their minister said that they're not blocking FSD to protect Korean car companies.
+
+Full breakdown on the main channel: https://www.youtube.com/@ryanshawtech
+
+Topics: Tesla FSD South Korea, FSD Korea approval, Hyundai self-driving, Tesla Korea, Hyundai Atria AI
+
+#tesla #fsd #hyundai #korea #technews</media:description>
+   <media:community>
+    <media:starRating count="62" average="5.00" min="1" max="5"/>
+    <media:statistics views="4196"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:8v6Cq_O1cSg</id>
+  <yt:videoId>8v6Cq_O1cSg</yt:videoId>
+  <yt:channelId>UCfv7-e6_6ZhvDL9-7Yw5OVA</yt:channelId>
+  <title>Tesla FSD V15.2 Parks Wherever You Tap On The Screen #tesla #fsd #technews</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/8v6Cq_O1cSg"/>
+  <author>
+   <name>Ryan Shaw</name>
+   <uri>https://www.youtube.com/channel/UCfv7-e6_6ZhvDL9-7Yw5OVA</uri>
+  </author>
+  <published>2026-12-30T20:30:00+00:00</published>
+  <updated>2026-12-30T20:37:50+00:00</updated>
+  <media:group>
+   <media:title>Tesla FSD V15.2 Parks Wherever You Tap On The Screen #tesla #fsd #technews</media:title>
+   <media:content url="https://www.youtube.com/v/8v6Cq_O1cSg?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i1.ytimg.com/vi/8v6Cq_O1cSg/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Tesla FSD V15.2 lets you tap anywhere on the Reality View screen, and the car drives there. I tried it in a parking lot. I tapped the far side, and it took me there. When I got close to a parking spot, a blue hologram of my car showed up so I could see how it would fit and pick which way it faces. I had it back in, and the parking has been nearly perfect in all of my testing so far. You can also start Full Self-Driving with your voice now. I said &quot;start driving,&quot; it asked where I wanted to go, and I told it Costco.
+
+▶ Full video on the main channel: https://www.youtube.com/watch?v=v7_iBY6bYjg
+
+Topics: Tesla tap to park, FSD V15.2 update, Reality View, Tesla parking hologram, Tesla voice commands, Full Self-Driving Supervised, Tesla Autopark
+
+#tesla #fsd #fsdv15 #selfdriving #technews</media:description>
+   <media:community>
+    <media:starRating count="2042" average="5.00" min="1" max="5"/>
+    <media:statistics views="128579"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:gKm9ou_GTNc</id>
+  <yt:videoId>gKm9ou_GTNc</yt:videoId>
+  <yt:channelId>UCfv7-e6_6ZhvDL9-7Yw5OVA</yt:channelId>
+  <title>My 12 Hour Model Y L Pickup Trip Cost $0 to Charge #tesla #modelyl #technews</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/gKm9ou_GTNc"/>
+  <author>
+   <name>Ryan Shaw</name>
+   <uri>https://www.youtube.com/channel/UCfv7-e6_6ZhvDL9-7Yw5OVA</uri>
+  </author>
+  <published>2026-12-30T17:00:22+00:00</published>
+  <updated>2026-12-30T18:32:31+00:00</updated>
+  <media:group>
+   <media:title>My 12 Hour Model Y L Pickup Trip Cost $0 to Charge #tesla #modelyl #technews</media:title>
+   <media:content url="https://www.youtube.com/v/gKm9ou_GTNc?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i4.ytimg.com/vi/gKm9ou_GTNc/hqdefault.jpg" width="480" height="360"/>
+   <media:description>My Tesla Model Y L delivery got moved up, and I could take delivery the same day if I drove to Tesla Los Gatos instead of waiting for it to be shipped down to Southern California. It's about a 6 hour drive each way, so we hopped in the Cybertruck. My Cybertruck has the widespread PCS failure, so it gets free Supercharging until it can slow charge again, and the Model Y L Launch Series comes with 12 months of free Supercharging, so charging was free both ways. I'm upgrading from a normal Model Y rear wheel drive Premium, and right after delivery I drove the Model Y L 6 hours home.
+
+▶ Full video: https://youtu.be/f6Q1KTpr3Z0
+
+Topics: Model Y L delivery, Tesla Los Gatos, Cybertruck PCS failure, free Supercharging, Model Y L Launch Series, Tesla road trip, Model Y upgrade
+
+#tesla #modelyl #cybertruck #teslamodelyl #technews</media:description>
+   <media:community>
+    <media:starRating count="79" average="5.00" min="1" max="5"/>
+    <media:statistics views="2587"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:v7_iBY6bYjg</id>
+  <yt:videoId>v7_iBY6bYjg</yt:videoId>
+  <yt:channelId>UCfv7-e6_6ZhvDL9-7Yw5OVA</yt:channelId>
+  <title>Tesla's New Update Is A Game Changer | Futuristic New Features Are Here</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=v7_iBY6bYjg"/>
+  <author>
+   <name>Ryan Shaw</name>
+   <uri>https://www.youtube.com/channel/UCfv7-e6_6ZhvDL9-7Yw5OVA</uri>
+  </author>
+  <published>2026-12-30T15:30:33+00:00</published>
+  <updated>2026-12-30T17:11:13+00:00</updated>
+  <media:group>
+   <media:title>Tesla's New Update Is A Game Changer | Futuristic New Features Are Here</media:title>
+   <media:content url="https://www.youtube.com/v/v7_iBY6bYjg?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i3.ytimg.com/vi/v7_iBY6bYjg/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Tesla FSD V15.2 adds tap to go and tap to park, so I took it out in my Model Y and kept changing my mind at the last second to see if it could keep up. I also had Grok start the drive and change the route while the car was moving, including getting it to skip the freeway. Plus a few things V15.2 still wouldn't do when I asked, and what I want Tesla to add next.
+
+🚙 My full FSD V15 video: https://youtu.be/oGjw7JYBB08
+
+Get a free month of Full Self-Driving (Supervised) when you use my link.
+https://tesla.com/get-app/referral?code=ryan51525
+🛰️ New to Starlink? Sign up with my link and we both get $150 after your first 2 months (US, terms apply).
+https://geni.us/XlTit
+
+Sessions with Shaw (Music Channel): https://www.youtube.com/@SessionsWithShaw
+Ryan Shaw Next (2nd Channel): https://geni.us/RyanShawNext
+Follow Me On X: https://twitter.com/ryanshawtech
+Follow Me On Instagram: https://www.instagram.com/ryanshawtech/
+
+🛒 My Tesla Must-Haves:
+
+• Floor Mats (3D Maxpider): https://geni.us/GfMW2 (Model Y) | https://geni.us/IPjA21L (Model 3)
+
+• Screen Protector (Teslarati, code SPRINGFLING): https://geni.us/LcAP
+
+• S3XY Knob &amp; Buttons (code RYAN): https://enhauto.com/list/all?&amp;promo=RYAN
+
+• Steering Wheel Tray: https://geni.us/sUsSC | https://geni.us/GGv8tu (Large)
+
+• MagBak Phone Mount: https://geni.us/jn3L4
+
+Full accessories list: https://youtu.be/Urvq11Kmv0g
+
+*When you buy something using the links above, we may earn a small commission to help support the channel. We only recommend brands we 100% stand by.*
+
+The Camera I Use: https://geni.us/IVzS0J5
+My B-Camera: https://geni.us/8H6uHd
+My Favorite Lens: https://geni.us/Sr2k2G
+How I Film Drone Shots: https://geni.us/SF9pW
+The Gimbal I Use: https://geni.us/zMEl
+How I Record Audio: https://geni.us/c8w7h
+Shotgun Mic I Use: https://geni.us/KCAba
+Lapel Mic I Use: https://geni.us/SUomPY
+
+⏱️ Timestamps:
+0:00 What's New In FSD V15.2
+0:44 Start FSD With Your Voice
+1:15 How Tap To Park Works
+3:00 Cybercab Features On Customer Cars
+3:46 Changing My Mind Last Minute
+4:44 Tap To Go Across The Lot
+7:20 The Best FSD Has Ever Been
+8:05 Change The Route With Grok
+10:58 What Grok Couldn't Do
+11:47 Tap To Pull Over
+13:12 Can Grok Park For You?
+14:14 Tap To Park While Driving
+15:29 My Verdict On FSD V15.2
+16:03 Curb Drop Off With Grok
+17:39 What I'd Improve
+18:47 Faster FSD Updates
+19:43 FSD V15.2.1 And V15.3
+
+🔎 Topics Covered: FSD V15.2, Tesla FSD V15.2 drive, tap to park, tap to go, Tesla tap to park demo, how to use tap to park, choose your parking spot with FSD, back in or pull in with FSD, Grok FSD, start FSD with your voice, Grok navigation, change your route with Grok, Tesla voice commands, Tesla Auto Park, FSD parking lot test, FSD V15 Reality View, FSD on a Model Y, Model YL FSD, FSD V14 vs V15, Cybercab unsupervised FSD, Robotaxi features on customer cars, FSD V15.2.1, FSD V15.3
+
+#tesla #technews #fsd #modely #grok</media:description>
+   <media:community>
+    <media:starRating count="2908" average="5.00" min="1" max="5"/>
+    <media:statistics views="217988"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:zmJ7wSXC3-Y</id>
+  <yt:videoId>zmJ7wSXC3-Y</yt:videoId>
+  <yt:channelId>UCfv7-e6_6ZhvDL9-7Yw5OVA</yt:channelId>
+  <title>FSD V15 Was Driving Way Too Slow On The Model Y L #tesla #fsd #technews</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/zmJ7wSXC3-Y"/>
+  <author>
+   <name>Ryan Shaw</name>
+   <uri>https://www.youtube.com/channel/UCfv7-e6_6ZhvDL9-7Yw5OVA</uri>
+  </author>
+  <published>2026-12-30T00:30:12+00:00</published>
+  <updated>2026-12-30T01:35:04+00:00</updated>
+  <media:group>
+   <media:title>FSD V15 Was Driving Way Too Slow On The Model Y L #tesla #fsd #technews</media:title>
+   <media:content url="https://www.youtube.com/v/zmJ7wSXC3-Y?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i3.ytimg.com/vi/zmJ7wSXC3-Y/hqdefault.jpg" width="480" height="360"/>
+   <media:description>A Model Y L owner says FSD V15 on their car, quote, &quot;drives like a 90-year-old who shouldn't be on the road.&quot; Pressing the accelerator only helped until they let off. Tesla started sending V15.1.4 to early access cars on December 22. One owner who has it says it went from about 15 to 25 on a 25 mile an hour street, or 30 on Hurry, while another says it's still too slow in neighborhoods.
+
+Full breakdown on the main channel: https://www.youtube.com/@ryanshawtech
+
+Topics: FSD V15 Model Y L, FSD V15.1.4, Tesla FSD too slow, FSD speed profiles, Model Y L FSD
+
+#tesla #fsd #fsdv15 #modelyl #technews</media:description>
+   <media:community>
+    <media:starRating count="81" average="5.00" min="1" max="5"/>
+    <media:statistics views="7329"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:5qWAd1Nd3TI</id>
+  <yt:videoId>5qWAd1Nd3TI</yt:videoId>
+  <yt:channelId>UCfv7-e6_6ZhvDL9-7Yw5OVA</yt:channelId>
+  <title>Is the Tesla Model Y L Launch Series Worth the Markup? #tesla #modelyl #technews</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/5qWAd1Nd3TI"/>
+  <author>
+   <name>Ryan Shaw</name>
+   <uri>https://www.youtube.com/channel/UCfv7-e6_6ZhvDL9-7Yw5OVA</uri>
+  </author>
+  <published>2026-12-29T17:00:09+00:00</published>
+  <updated>2026-12-29T18:35:07+00:00</updated>
+  <media:group>
+   <media:title>Is the Tesla Model Y L Launch Series Worth the Markup? #tesla #modelyl #technews</media:title>
+   <media:content url="https://www.youtube.com/v/5qWAd1Nd3TI?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i2.ytimg.com/vi/5qWAd1Nd3TI/hqdefault.jpg" width="480" height="360"/>
+   <media:description>The Tesla Model Y L is extremely popular right now. The delivery team at Tesla Los Gatos told me they've never experienced this kind of popularity with a car before, and that FSD is a big part of what's driving sales. Elon even said Tesla should only make this version of the Model Y. This is the Launch Series, so it comes with a markup, along with a year of FSD, a year of free Supercharging, premium connectivity and Launch Series badging. I'm hoping for a rear wheel drive version, or at least a normal all-wheel drive version.
+
+▶ Full video: https://youtu.be/f6Q1KTpr3Z0
+
+Topics: Model Y L Launch Series, Model Y L price, Launch Series markup, Model Y L demand, Tesla Los Gatos, FSD demo drive, Model Y L rear wheel drive, 3 row Tesla
+
+#tesla #modelyl #modely #teslamodelyl #technews</media:description>
+   <media:community>
+    <media:starRating count="110" average="5.00" min="1" max="5"/>
+    <media:statistics views="9644"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:MSmLvtumY8E</id>
+  <yt:videoId>MSmLvtumY8E</yt:videoId>
+  <yt:channelId>UCfv7-e6_6ZhvDL9-7Yw5OVA</yt:channelId>
+  <title>Tesla Shipped The Feature That Sounded Impossible | 2% Have It Right Now</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=MSmLvtumY8E"/>
+  <author>
+   <name>Ryan Shaw</name>
+   <uri>https://www.youtube.com/channel/UCfv7-e6_6ZhvDL9-7Yw5OVA</uri>
+  </author>
+  <published>2026-12-29T15:30:20+00:00</published>
+  <updated>2026-12-29T15:47:20+00:00</updated>
+  <media:group>
+   <media:title>Tesla Shipped The Feature That Sounded Impossible | 2% Have It Right Now</media:title>
+   <media:content url="https://www.youtube.com/v/MSmLvtumY8E?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i2.ytimg.com/vi/MSmLvtumY8E/hqdefault.jpg" width="480" height="360"/>
+   <media:description>With FSD V15.2, you can now just tell your Tesla where you want to go, and you can tap on the screen to show it exactly where to park. It's only on about 2% of Teslas so far, and one owner spent 2 days testing it on 107 parking jobs to see what it still gets wrong. Plus a tax credit that's about to make Tesla's cheapest cars a lot cheaper in Colorado, the Rivian R2 Performance racing the Model Y Performance, a robot that plugs your Tesla in for you, how the first Cybercab owners are charging their cars, and a Cybercab that drove itself onto a walking path in Miami Beach.
+
+🚗 Which used Teslas are worth buying: https://youtu.be/yrQ5XZK_8oU
+
+Get a free month of Full Self-Driving (Supervised) when you use my link.
+https://tesla.com/get-app/referral?code=ryan51525
+🛰️ New to Starlink? Sign up with my link and we both get $150 after your first 2 months (US, terms apply).
+https://geni.us/XlTit
+
+Sessions with Shaw (Music Channel): https://www.youtube.com/@SessionsWithShaw
+Ryan Shaw Next (2nd Channel): https://geni.us/RyanShawNext
+Follow Me On X: https://twitter.com/ryanshawtech
+Follow Me On Instagram: https://www.instagram.com/ryanshawtech/
+
+🛒 My Tesla Must-Haves:
+
+• Floor Mats (3D Maxpider): https://geni.us/GfMW2 (Model Y) | https://geni.us/IPjA21L (Model 3)
+
+• Screen Protector (Teslarati, code SPRINGFLING): https://geni.us/LcAP
+
+• S3XY Knob &amp; Buttons (code RYAN): https://enhauto.com/list/all?&amp;promo=RYAN
+
+• Steering Wheel Tray: https://geni.us/sUsSC | https://geni.us/GGv8tu (Large)
+
+• New Owner's Bundle (code SPRINGFLING): https://geni.us/rtRCpSV (Model Y) | https://geni.us/IUqPi (Model 3)
+
+• Portable Air Compressor (Fanttik): https://geni.us/ycvt8 (X8 APEX) | https://geni.us/YukT (X9 ULTRA)
+
+• MagBak Phone Mount: https://geni.us/jn3L4
+
+Full accessories list: https://youtu.be/Urvq11Kmv0g
+
+*When you buy something using the links above, we may earn a small commission to help support the channel. We only recommend brands we 100% stand by.*
+
+The Camera I Use: https://geni.us/IVzS0J5
+My B-Camera: https://geni.us/8H6uHd
+My Favorite Lens: https://geni.us/Sr2k2G
+How I Film Drone Shots: https://geni.us/SF9pW
+The Gimbal I Use: https://geni.us/zMEl
+How I Record Audio: https://geni.us/c8w7h
+Shotgun Mic I Use: https://geni.us/KCAba
+Lapel Mic I Use: https://geni.us/SUomPY
+
+⏱️ Timestamps:
+0:00 Tesla's Yearly Sales Record
+2:39 Tesla Sales In Europe And China
+3:26 Talk To Your Tesla With FSD V15.2
+5:41 Tap Where You Want To Park
+7:07 What V15.2 Still Gets Wrong
+8:01 Who Has V15.2 So Far
+10:17 MotorTrend On FSD
+11:47 Reality View Lag
+12:55 Model S And Model X Cameras
+13:36 Tesla Semi Update
+14:29 Colorado's $4,500 Tax Credit
+15:54 $9,000 For An Old Gas Car
+18:22 EV Credits In Other States
+18:48 Rivian R2 Vs Model Y Performance
+20:33 Model YL Cross Country Race
+22:46 Power Your House With A Tesla
+24:47 A Robot That Plugs In Your Tesla
+26:16 How Cybercab Owners Charge
+28:05 Cybercab Ride Prices
+29:52 A Cybercab On A Walking Path
+30:46 Free SpaceX Shares For Kids
+32:18 Meta's Smart Glasses Ban
+33:48 Quick Mentions
+
+🔎 Topics Covered: FSD V15.2, Tesla FSD update, talk to your Tesla, Grok FSD, tap to park, FSD parking, FSD railroad crossings, FSD V15.1.6, Hardware 4, Model YL FSD, MotorTrend FSD, Reality View lag, Model S and Model X cameras, Tesla Semi update, Tesla Q4 deliveries, Tesla sales record, Tesla Europe sales, Colorado EV tax credit, Vehicle Exchange Colorado, cheapest Tesla, base Model 3 price, Rivian R2 Performance vs Model Y Performance, Model YL road trip, BMW iX5, Porsche Cayenne Electric, Powershare home backup, Powerwall 3, Pneura Arc charging robot, Cybercab owners, Cybercab charging, Cybercab prices, Waymo vs Uber, Cybercab Miami Beach, SpaceX shares for kids, Meta smart glasses ban
+
+#tesla #technews #fsd #cybercab #modely</media:description>
+   <media:community>
+    <media:starRating count="2483" average="5.00" min="1" max="5"/>
+    <media:statistics views="182945"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:dTg5-FtvBd4</id>
+  <yt:videoId>dTg5-FtvBd4</yt:videoId>
+  <yt:channelId>UCfv7-e6_6ZhvDL9-7Yw5OVA</yt:channelId>
+  <title>Tesla's Austin Robotaxis Seem To Be Avoiding Fast Roads #tesla #robotaxi #technews</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/dTg5-FtvBd4"/>
+  <author>
+   <name>Ryan Shaw</name>
+   <uri>https://www.youtube.com/channel/UCfv7-e6_6ZhvDL9-7Yw5OVA</uri>
+  </author>
+  <published>2026-12-29T00:30:39+00:00</published>
+  <updated>2026-12-31T21:06:09+00:00</updated>
+  <media:group>
+   <media:title>Tesla's Austin Robotaxis Seem To Be Avoiding Fast Roads #tesla #robotaxi #technews</media:title>
+   <media:content url="https://www.youtube.com/v/dTg5-FtvBd4?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i1.ytimg.com/vi/dTg5-FtvBd4/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Tesla's Robotaxis in Austin seem to have stopped using any road with a speed limit of 45 miles an hour or higher, right after a Cybercab with nobody in it crashed into a barrier in Round Rock. That makes a ride between Round Rock and Austin pretty much impossible. Police say it looks like the Cybercab was trying to avoid a collision, and they've asked Tesla for the video. Tesla hasn't said why this changed, or how long it will last.
+
+Full breakdown on the main channel: https://www.youtube.com/@ryanshawtech
+
+Topics: Tesla Robotaxi Austin, Cybercab crash Round Rock, Tesla Robotaxi speed limit, Cybercab, Austin Robotaxi map
+
+#tesla #robotaxi #cybercab #austin #technews</media:description>
+   <media:community>
+    <media:starRating count="49" average="5.00" min="1" max="5"/>
+    <media:statistics views="3566"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:78yV21Iwyj4</id>
+  <yt:videoId>78yV21Iwyj4</yt:videoId>
+  <yt:channelId>UCfv7-e6_6ZhvDL9-7Yw5OVA</yt:channelId>
+  <title>The US Model Y L Is Missing the Charger Cooling China Gets #tesla #modelyl #technews</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/78yV21Iwyj4"/>
+  <author>
+   <name>Ryan Shaw</name>
+   <uri>https://www.youtube.com/channel/UCfv7-e6_6ZhvDL9-7Yw5OVA</uri>
+  </author>
+  <published>2026-12-28T17:00:14+00:00</published>
+  <updated>2027-01-01T02:23:01+00:00</updated>
+  <media:group>
+   <media:title>The US Model Y L Is Missing the Charger Cooling China Gets #tesla #modelyl #technews</media:title>
+   <media:content url="https://www.youtube.com/v/78yV21Iwyj4?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i4.ytimg.com/vi/78yV21Iwyj4/hqdefault.jpg" width="480" height="360"/>
+   <media:description>iPhone Duo Charger Mount for the Model Y and Model Y L, buy one or download the free print files: https://geni.us/DuoShort1228
+
+The US Model Y L doesn't get the wireless charger cooling vent that China's Model Y L has. Tesla's wireless chargers can heat a phone until it stops charging. Tesla said there aren't enough super fast charging phones in the US compared to China, but a lot of people already have phones overheating on these chargers.
+
+Also, the iPhone Duo doesn't charge on this charger at all, because it sits too low for the coils. My 3D printed mount puts it at the right height.
+
+▶ Full video: https://youtu.be/f6Q1KTpr3Z0
+
+Topics: Model Y L wireless charger, phone overheating in a Tesla, wireless charger cooling, Model Y L China vs US, iPhone Duo charging, 3D printed phone mount
+
+#tesla #modelyl #iphoneduo #teslamodely #technews</media:description>
+   <media:community>
+    <media:starRating count="137" average="5.00" min="1" max="5"/>
+    <media:statistics views="10084"/>
+   </media:community>
+  </media:group>
+ </entry>
+</feed>

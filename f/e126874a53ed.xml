@@ -1,0 +1,608 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+ <link rel="self" href="http://www.youtube.com/feeds/videos.xml?channel_id=UCmeU2DYiVy80wMBGZzEWnbw"/>
+ <id>yt:channel:meU2DYiVy80wMBGZzEWnbw</id>
+ <yt:channelId>meU2DYiVy80wMBGZzEWnbw</yt:channelId>
+ <title>Paul J Lipsky</title>
+ <link rel="alternate" href="https://www.youtube.com/channel/UCmeU2DYiVy80wMBGZzEWnbw"/>
+ <author>
+  <name>Paul J Lipsky</name>
+  <uri>https://www.youtube.com/channel/UCmeU2DYiVy80wMBGZzEWnbw</uri>
+ </author>
+ <published>2017-03-26T14:46:24+00:00</published>
+ <entry>
+  <id>yt:video:4VNXN1f-FJ8</id>
+  <yt:videoId>4VNXN1f-FJ8</yt:videoId>
+  <yt:channelId>UCmeU2DYiVy80wMBGZzEWnbw</yt:channelId>
+  <title>Big AI News: Huge Grok Bot Upgrade; Anthropic Spyware; and More!</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=4VNXN1f-FJ8"/>
+  <author>
+   <name>Paul J Lipsky</name>
+   <uri>https://www.youtube.com/channel/UCmeU2DYiVy80wMBGZzEWnbw</uri>
+  </author>
+  <published>2027-01-01T14:00:35+00:00</published>
+  <updated>2027-01-01T14:17:15+00:00</updated>
+  <media:group>
+   <media:title>Big AI News: Huge Grok Bot Upgrade; Anthropic Spyware; and More!</media:title>
+   <media:content url="https://www.youtube.com/v/4VNXN1f-FJ8?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i1.ytimg.com/vi/4VNXN1f-FJ8/hqdefault.jpg" width="480" height="360"/>
+   <media:description>PromoCut Style Match: https://go.promocut.com/e/pauljlipsky-stylematch
+🔗 This video is sponsored by PromoCut.
+
+Grok 5 is here, so I'm going through the benchmarks, the price and the wildest demos people have built with it. I also cover the Google code breach, the hidden checks in the Claude desktop app, and my five biggest AI predictions for 2027.
+
+Links mentioned in this video:
+Grok 5 announcement: https://spacexsi.com/news/grok-5
+Apply for the Grok 5 beta: https://grok.com/grok-5-beta
+Play the San Francisco racing game: https://sf-racing-sigma.vercel.app/
+Explore Manhattan: https://the-manhattan-project-grok.com/
+Explore the manta reef: https://maple-pebble-kite.potetos.workers.dev/scene/manta-reef
+Artificial Analysis Grok 5: https://artificialanalysis.ai/models/grok-5
+Alphabet SEC 8-K filing: https://equibles.com/stocks/googm/documents/bd59aff2-e6e6-4df3-99bd-781b4218db13
+Google Gemini breach coverage: https://shiftdelete.net/en/google-gemini-4-code-stolen-test-environment-sec-filing
+Claude device-check coverage: https://www.androidauthority.com/claude-device-snooping-3750704/
+OpenAI Codex Cloud iOS preview: https://x.com/OpenAIDevs/status/2137619257206976604
+Google Antigravity updates: https://x.com/antigravity/status/2138005673271075090
+
+0:00 Intro
+0:40 What Grok 5 Is
+1:22 Grok 5 Benchmarks
+3:00 Speed and Cost
+4:31 PromoCut Style Match
+5:26 Grok 5 Demos
+7:47 My Grok 5 Take
+8:33 Google Code Breach
+9:23 Claude Desktop Checks
+11:16 Rapid Fire
+12:15 Prediction 1: AI Assistants
+15:01 Prediction 2: Simpler Apps
+15:48 Prediction 3: Model Releases
+16:50 Prediction 4: AI Video
+19:03 Prediction 5: Coded 3D
+20:31 Final Thoughts</media:description>
+   <media:community>
+    <media:starRating count="983" average="5.00" min="1" max="5"/>
+    <media:statistics views="74491"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:sfARsUjvJ1Y</id>
+  <yt:videoId>sfARsUjvJ1Y</yt:videoId>
+  <yt:channelId>UCmeU2DYiVy80wMBGZzEWnbw</yt:channelId>
+  <title>I'm Begging You to Start Using Meta Muse</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=sfARsUjvJ1Y"/>
+  <author>
+   <name>Paul J Lipsky</name>
+   <uri>https://www.youtube.com/channel/UCmeU2DYiVy80wMBGZzEWnbw</uri>
+  </author>
+  <published>2026-12-31T14:00:15+00:00</published>
+  <updated>2026-12-31T14:08:19+00:00</updated>
+  <media:group>
+   <media:title>I'm Begging You to Start Using Meta Muse</media:title>
+   <media:content url="https://www.youtube.com/v/sfARsUjvJ1Y?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i4.ytimg.com/vi/sfARsUjvJ1Y/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Meta Muse doesn't have the most powerful models or the best features, but it's the AI agent I recommend to most people. In this video I go through the five things it does really well, show you how to set each one up, and compare it to Gemini Agent, Claude Duet, Grok Bot and ChatGPT Dots.
+
+0:00 Intro
+0:33 Free and Widely Available
+1:24 Connecting Your Apps
+3:01 Muse Just Works
+4:42 Setting Up Routines
+6:01 Images and Videos
+7:47 Easy to Use Anywhere
+9:44 Where Muse Falls Short
+10:41 Final Thoughts</media:description>
+   <media:community>
+    <media:starRating count="1462" average="5.00" min="1" max="5"/>
+    <media:statistics views="103074"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:WdiKD6jwyPc</id>
+  <yt:videoId>WdiKD6jwyPc</yt:videoId>
+  <yt:channelId>UCmeU2DYiVy80wMBGZzEWnbw</yt:channelId>
+  <title>Gemini is So Different Now: 5 Updates That Change Everything</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=WdiKD6jwyPc"/>
+  <author>
+   <name>Paul J Lipsky</name>
+   <uri>https://www.youtube.com/channel/UCmeU2DYiVy80wMBGZzEWnbw</uri>
+  </author>
+  <published>2026-12-28T14:00:05+00:00</published>
+  <updated>2026-12-29T08:35:59+00:00</updated>
+  <media:group>
+   <media:title>Gemini is So Different Now: 5 Updates That Change Everything</media:title>
+   <media:content url="https://www.youtube.com/v/WdiKD6jwyPc?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i4.ytimg.com/vi/WdiKD6jwyPc/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Try Fish Audio Drama 3, the open-weight voice model: https://fish.audio/?fpr=paulj
+🔗 This video is sponsored by Fish Audio.
+
+Google has released a flood of Gemini updates, but after spending over 100 hours with it this past month, I think only five really matter. I'll show you how I use the new Gemini Agent, which model to pick, and how to change one part of a photo without touching the rest.
+
+Google's New Antigravity For Knowledge Work: https://youtu.be/QjbubjsKqYc
+
+0:00 Intro
+0:31 Agent
+1:45 Proactive
+5:03 Models
+7:20 Tasks
+8:49 Images
+9:54 Image Editing
+11:17 Live
+13:57 Bonus
+
+#FishAudio</media:description>
+   <media:community>
+    <media:starRating count="2562" average="5.00" min="1" max="5"/>
+    <media:statistics views="221721"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:w_tgf08Ci8o</id>
+  <yt:videoId>w_tgf08Ci8o</yt:videoId>
+  <yt:channelId>UCmeU2DYiVy80wMBGZzEWnbw</yt:channelId>
+  <title>ChatGPT’s New Sound Gen Is Here (BIG Upgrades)</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=w_tgf08Ci8o"/>
+  <author>
+   <name>Paul J Lipsky</name>
+   <uri>https://www.youtube.com/channel/UCmeU2DYiVy80wMBGZzEWnbw</uri>
+  </author>
+  <published>2026-12-24T14:00:22+00:00</published>
+  <updated>2026-12-25T17:02:46+00:00</updated>
+  <media:group>
+   <media:title>ChatGPT’s New Sound Gen Is Here (BIG Upgrades)</media:title>
+   <media:content url="https://www.youtube.com/v/w_tgf08Ci8o?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i4.ytimg.com/vi/w_tgf08Ci8o/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Try Fieldy: https://www.fieldy.ai/go/paul15
+Use code Paul15 for 15% off.
+
+🔗 This video is sponsored by Fieldy.
+
+OpenAI brings better sound generation to ChatGPT and Codex, Claude Opus 5.6 turns out to be one of the most impressive and frustrating models yet, Meta's Muse Network lets AI agents talk to other agents, and OpenAI's Voyager program debuts GPT-Ada. Plus holiday usage boosts, GPT-Live-1.2, Gemini Helium, and quick updates from Claude, Grok Bot, and Google.
+
+ChatGPT and Codex Sound Generation: https://x.com/OpenAIDevs/status/2135893530501685493
+OpenAI Sound System Card: https://deploymentsafety.openai.com/sound
+Claude Opus 5.6 and Sonnet 5.6: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+Meta Muse Network: https://x.com/alexandr_wang/status/2135107362432143592
+OpenAI Voyager: https://openai.com/index/voyager/
+GPT-Ada Game Development: https://openai.com/index/next-generation-game-development/
+GPT-Live-1.2: https://openai.com/index/introducing-gpt-live-1-2
+Claude Duet: https://claude.com/resources/articles/claude-duet-waitlist-lifted
+Claude 3D Builds: https://claude.com/resources/articles/claude-3d-builds
+Google Antigravity Mobile App: https://antigravity.google/blog/antigravity-mobile/
+
+0:00 Intro
+0:46 ChatGPT Sound
+3:39 Opus 5.6
+7:53 Fieldy Sponsor
+9:20 Holiday Usage Boosts
+10:58 Meta Muse Network
+13:22 Voyager and GPT-Ada
+15:49 GPT-Live-1.2
+17:49 Gemini Helium
+18:33 ChatGPT Dot on Watch
+19:18 Claude Updates
+20:11 Grok Bot Updates
+20:27 Google Updates</media:description>
+   <media:community>
+    <media:starRating count="1663" average="5.00" min="1" max="5"/>
+    <media:statistics views="182363"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:KIZbmH_1LY8</id>
+  <yt:videoId>KIZbmH_1LY8</yt:videoId>
+  <yt:channelId>UCmeU2DYiVy80wMBGZzEWnbw</yt:channelId>
+  <title>Claude Duet Finally Clicked When I Learned This</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=KIZbmH_1LY8"/>
+  <author>
+   <name>Paul J Lipsky</name>
+   <uri>https://www.youtube.com/channel/UCmeU2DYiVy80wMBGZzEWnbw</uri>
+  </author>
+  <published>2026-12-22T14:00:12+00:00</published>
+  <updated>2026-12-22T14:26:57+00:00</updated>
+  <media:group>
+   <media:title>Claude Duet Finally Clicked When I Learned This</media:title>
+   <media:content url="https://www.youtube.com/v/KIZbmH_1LY8?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i4.ytimg.com/vi/KIZbmH_1LY8/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Try HubSpot's new Smart CRM: https://clickhubspot.com/ff42
+
+🔗 This video is sponsored by HubSpot.
+
+Claude Duet finally clicked for me once I understood it's a proactive assistant built around tasks. Here's how I use the Everything tab, channels, and the Tasks view to get real work done, plus where Duet still falls short.
+
+0:00 Intro
+0:44 What is Duet
+1:56 The Everything Tab
+4:40 HubSpot Sponsor
+5:36 Channels as Roles
+8:54 Understanding Tasks
+14:19 My Tasks Workflow
+16:03 The Make Section
+17:34 Duet as Orchestrator
+19:03 Limitations</media:description>
+   <media:community>
+    <media:starRating count="2476" average="5.00" min="1" max="5"/>
+    <media:statistics views="242020"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:nBIWhEUmnzw</id>
+  <yt:videoId>nBIWhEUmnzw</yt:videoId>
+  <yt:channelId>UCmeU2DYiVy80wMBGZzEWnbw</yt:channelId>
+  <title>Opus 5.6 Is Blowing My Mind (Tested)</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=nBIWhEUmnzw"/>
+  <author>
+   <name>Paul J Lipsky</name>
+   <uri>https://www.youtube.com/channel/UCmeU2DYiVy80wMBGZzEWnbw</uri>
+  </author>
+  <published>2026-12-22T00:08:55+00:00</published>
+  <updated>2026-12-24T21:34:30+00:00</updated>
+  <media:group>
+   <media:title>Opus 5.6 Is Blowing My Mind (Tested)</media:title>
+   <media:content url="https://www.youtube.com/v/nBIWhEUmnzw?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i3.ytimg.com/vi/nBIWhEUmnzw/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Anthropic just released Claude Opus 5.6, and its vision, spatial awareness and code-made visuals are blowing my mind. I walk through what's new, the benchmarks and cost, and my own tests, including where it still falls short for everyday knowledge work.
+
+0:00 Intro
+0:19 What's New
+2:06 Benchmarks and Cost
+3:13 Vision and Spatial Demos
+5:05 Sad Old Man Test
+6:01 Wolf Chase Video
+8:02 Coffee Website Test
+9:59 Bouncing Ball Video
+12:40 Knowledge Work Weaknesses</media:description>
+   <media:community>
+    <media:starRating count="1512" average="5.00" min="1" max="5"/>
+    <media:statistics views="200659"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:opVvU6Id03I</id>
+  <yt:videoId>opVvU6Id03I</yt:videoId>
+  <yt:channelId>UCmeU2DYiVy80wMBGZzEWnbw</yt:channelId>
+  <title>AI News: This Was a Really Fun Week (5 Incredible Updates)</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=opVvU6Id03I"/>
+  <author>
+   <name>Paul J Lipsky</name>
+   <uri>https://www.youtube.com/channel/UCmeU2DYiVy80wMBGZzEWnbw</uri>
+  </author>
+  <published>2026-12-18T14:00:38+00:00</published>
+  <updated>2026-12-18T14:18:04+00:00</updated>
+  <media:group>
+   <media:title>AI News: This Was a Really Fun Week (5 Incredible Updates)</media:title>
+   <media:content url="https://www.youtube.com/v/opVvU6Id03I?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i4.ytimg.com/vi/opVvU6Id03I/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Try Lovable here: https://link.lovable.dev/FqjfDa0
+🔗 This video is sponsored by Lovable.
+
+This week's AI news recap covers ChatGPT SkyDive, Gemini Live Duplex, Meta's Muse Video 2, the new Gemini Agent, and Immersive Audio Overviews in Gemini Notebook. We also run through quick updates on Lyria 4, Flow Music, Claude, Grok Bot, ChatGPT, and Meta Muse.
+
+0:00 Intro
+0:48 ChatGPT SkyDive
+5:17 Gemini Live Duplex
+11:55 Lovable Sponsor
+13:13 Meta Muse Video 2
+17:24 New Gemini Agent
+19:53 Immersive Audio Overviews
+24:44 Gemini Updates
+28:25 Claude Updates
+30:52 Grok Bot Updates
+32:48 ChatGPT Updates
+33:57 Meta Muse Updates</media:description>
+   <media:community>
+    <media:starRating count="1607" average="5.00" min="1" max="5"/>
+    <media:statistics views="128551"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:LWGo6K3vrM0</id>
+  <yt:videoId>LWGo6K3vrM0</yt:videoId>
+  <yt:channelId>UCmeU2DYiVy80wMBGZzEWnbw</yt:channelId>
+  <title>ChatGPT Skydive Is Truly Insane (How I’m Using It)</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=LWGo6K3vrM0"/>
+  <author>
+   <name>Paul J Lipsky</name>
+   <uri>https://www.youtube.com/channel/UCmeU2DYiVy80wMBGZzEWnbw</uri>
+  </author>
+  <published>2026-12-15T19:58:26+00:00</published>
+  <updated>2026-12-16T07:41:07+00:00</updated>
+  <media:group>
+   <media:title>ChatGPT Skydive Is Truly Insane (How I’m Using It)</media:title>
+   <media:content url="https://www.youtube.com/v/LWGo6K3vrM0?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i1.ytimg.com/vi/LWGo6K3vrM0/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Try Hyperagent for free: https://www.hyperagent.com/login?utm_source=youtube&amp;utm_medium=influencer&amp;utm_campaign=PAUL
+
+🔗 This video is sponsored by Hyperagent.
+@Hyperagentapp https://www.youtube.com/@Hyperagentapp
+
+OpenAI's new Skydive feature lets the ChatGPT desktop app control your computer with your voice at the speed of thought. I test it on Gmail, YouTube comment moderation, GarageBand, iPhone Mirroring and even a drone, then cover its limitations and cost.
+
+0:00 Intro
+0:48 Setup and Settings
+3:10 Gmail Test
+4:52 Comment Moderation
+6:32 Hyperagent Sponsor
+7:51 GarageBand Help
+9:16 Accessibility and iPhone
+11:30 Flying a Drone
+13:36 Limitations and Cost</media:description>
+   <media:community>
+    <media:starRating count="3027" average="5.00" min="1" max="5"/>
+    <media:statistics views="386770"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:ne98MuoA4T4</id>
+  <yt:videoId>ne98MuoA4T4</yt:videoId>
+  <yt:channelId>UCmeU2DYiVy80wMBGZzEWnbw</yt:channelId>
+  <title>Gemini’s Free Personal Agent Just Launched (100% Free)</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=ne98MuoA4T4"/>
+  <author>
+   <name>Paul J Lipsky</name>
+   <uri>https://www.youtube.com/channel/UCmeU2DYiVy80wMBGZzEWnbw</uri>
+  </author>
+  <published>2026-12-14T19:39:32+00:00</published>
+  <updated>2026-12-15T07:01:43+00:00</updated>
+  <media:group>
+   <media:title>Gemini’s Free Personal Agent Just Launched (100% Free)</media:title>
+   <media:content url="https://www.youtube.com/v/ne98MuoA4T4?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i3.ytimg.com/vi/ne98MuoA4T4/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Try Abacus AI Supercomputer for $7 for your first month: https://supercomputer.abacus.ai/kjy
+
+🔗 This video is sponsored by Abacus AI.
+
+Google's new Gemini Agent is a free, always-on assistant that you talk to in one continuous mono thread. In this hands-on review, I show its proactive notifications, multitasking and live voice, where it falls short, and how it compares to Meta Muse.
+
+0:00 Intro
+0:25 What Is Gemini Agent
+2:17 Proactive Agent Features
+5:08 Abacus AI Supercomputer
+6:17 Multitasking in One Thread
+7:41 Gemini Live Voice
+9:54 Biggest Weaknesses
+11:52 Where It Fits
+13:36 Final Thoughts</media:description>
+   <media:community>
+    <media:starRating count="3809" average="5.00" min="1" max="5"/>
+    <media:statistics views="429150"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:0dXK3pnz_Yc</id>
+  <yt:videoId>0dXK3pnz_Yc</yt:videoId>
+  <yt:channelId>UCmeU2DYiVy80wMBGZzEWnbw</yt:channelId>
+  <title>GPT-6.3 Astra Is Incredible At Knowledge Work</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=0dXK3pnz_Yc"/>
+  <author>
+   <name>Paul J Lipsky</name>
+   <uri>https://www.youtube.com/channel/UCmeU2DYiVy80wMBGZzEWnbw</uri>
+  </author>
+  <published>2026-12-14T16:33:09+00:00</published>
+  <updated>2026-12-15T07:50:06+00:00</updated>
+  <media:group>
+   <media:title>GPT-6.3 Astra Is Incredible At Knowledge Work</media:title>
+   <media:content url="https://www.youtube.com/v/0dXK3pnz_Yc?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i1.ytimg.com/vi/0dXK3pnz_Yc/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Learn more about GPT-6.3 Astra: https://openai.com/index/introducing-gpt-6-3-astra/?utm_source=creator&amp;utm_campaign=YouTube&amp;utm_content=partnership-Paul-Lipsky
+
+This video is sponsored by OpenAI. @OpenAI  #chatgpt_partner 
+
+I tested GPT-6.3 Astra with knowledge work to see how well it handles real work and how far I could get on my ChatGPT Pro plan using GPT-6.3 Astra.
+
+0:00 Intro
+1:02 Test Scenario
+3:11 Campaign Concepts
+3:56 Designing the Label
+7:41 Building the Website
+9:57 Social Media Content
+11:14 Editing the Reel
+14:25 Usage Results
+14:47 Cost Per Task</media:description>
+   <media:community>
+    <media:starRating count="575" average="5.00" min="1" max="5"/>
+    <media:statistics views="59366"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:PxsFI_KjvTk</id>
+  <yt:videoId>PxsFI_KjvTk</yt:videoId>
+  <yt:channelId>UCmeU2DYiVy80wMBGZzEWnbw</yt:channelId>
+  <title>Huge AI News: GPT-6.3 Astra Is Here, Nano Banana 3, Gemini Minis and More!</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=PxsFI_KjvTk"/>
+  <author>
+   <name>Paul J Lipsky</name>
+   <uri>https://www.youtube.com/channel/UCmeU2DYiVy80wMBGZzEWnbw</uri>
+  </author>
+  <published>2026-12-11T19:42:40+00:00</published>
+  <updated>2026-12-12T09:36:47+00:00</updated>
+  <media:group>
+   <media:title>Huge AI News: GPT-6.3 Astra Is Here, Nano Banana 3, Gemini Minis and More!</media:title>
+   <media:content url="https://www.youtube.com/v/PxsFI_KjvTk?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i1.ytimg.com/vi/PxsFI_KjvTk/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Get started with Switch for free: https://devtoolsacademy.link/PJL
+
+🔗 This video is sponsored by Switch AI.
+Switch connects your agents to the messaging platform you already use, like Slack or Teams, so your whole team can work with them there. Share your setup with #HowISwitch.
+
+This week in AI: OpenAI released GPT-6.3 Astra, and Google launched Nano Banana 3, which I test head-to-head against GPT Image 2.6. Plus Claude Explore, Gemini minis, Grok Bot updates, Claude Duet, Muse Ember 1.1, Gemini Transcribe, Antigravity remote agents and more.
+
+0:00 Intro
+0:58 GPT 6.3 Astra
+7:56 Animated Wolf Test
+9:55 AI Tokenomics Explainer
+10:19 Astra Speed And Cost
+10:58 Switch AI Sponsor
+11:59 Nano Banana 3
+18:37 Claude Explore
+20:44 Gemini Minis
+23:09 Grok Bot 
+25:04 Claude 
+26:47 Muse
+27:29 Google
+30:12 Final Thoughts</media:description>
+   <media:community>
+    <media:starRating count="2705" average="5.00" min="1" max="5"/>
+    <media:statistics views="328703"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:DJL4sFZQNUg</id>
+  <yt:videoId>DJL4sFZQNUg</yt:videoId>
+  <yt:channelId>UCmeU2DYiVy80wMBGZzEWnbw</yt:channelId>
+  <title>Nano Banana 3 Is Here (Fully Tested)</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=DJL4sFZQNUg"/>
+  <author>
+   <name>Paul J Lipsky</name>
+   <uri>https://www.youtube.com/channel/UCmeU2DYiVy80wMBGZzEWnbw</uri>
+  </author>
+  <published>2026-12-08T17:02:34+00:00</published>
+  <updated>2026-12-11T21:41:30+00:00</updated>
+  <media:group>
+   <media:title>Nano Banana 3 Is Here (Fully Tested)</media:title>
+   <media:content url="https://www.youtube.com/v/DJL4sFZQNUg?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i1.ytimg.com/vi/DJL4sFZQNUg/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Nano Banana 3 is here. I've been testing Google's new image model for the past week alongside the redesigned image creation experience in Gemini. In this video I walk through the new style templates and editing tools, Google's AI Studio and API demos, and a blind test against Nano Banana Pro and Nano Banana 2.1.
+
+0:00 Intro
+0:32 New Gemini Image UI
+0:59 Style Templates
+3:29 Posters and Social Posts
+3:59 Image Editing Tools
+7:49 AI Studio, API Demos
+9:07 3 vs Pro vs 2.1
+16:35 Where it wins
+17:50 Availability</media:description>
+   <media:community>
+    <media:starRating count="4334" average="5.00" min="1" max="5"/>
+    <media:statistics views="362712"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:NG8OgwHLy9U</id>
+  <yt:videoId>NG8OgwHLy9U</yt:videoId>
+  <yt:channelId>UCmeU2DYiVy80wMBGZzEWnbw</yt:channelId>
+  <title>How I Control Grok Bot and Muse From My AI Glasses (Even G2 Smart Display Glasses)</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=NG8OgwHLy9U"/>
+  <author>
+   <name>Paul J Lipsky</name>
+   <uri>https://www.youtube.com/channel/UCmeU2DYiVy80wMBGZzEWnbw</uri>
+  </author>
+  <published>2026-12-08T14:00:26+00:00</published>
+  <updated>2026-12-24T15:42:44+00:00</updated>
+  <media:group>
+   <media:title>How I Control Grok Bot and Muse From My AI Glasses (Even G2 Smart Display Glasses)</media:title>
+   <media:content url="https://www.youtube.com/v/NG8OgwHLy9U?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i3.ytimg.com/vi/NG8OgwHLy9U/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Get the Even G2 and R1 ring: https://evenrealities.bio/rew
+Save up to $120. Get the Even R1 for $179 and the Clip &amp; Pouch for $49 when you purchase the Even G2.
+
+I tested the Even G2 smart glasses with Grok Bot and Muse, explored the built-in AI features, and used Claude to build an Even Hub app for messaging my different bots.
+
+🔗 This video is sponsored by Even Realities.
+
+Save Up to $120. Get Even R1 for $179 and Clip&amp;Pouch for $49 with your Even G2 purchase.
+
+0:00 Intro
+0:48 Design and Ring
+3:47 Even AI 2.0
+4:33 Grok Bot and Muse
+5:32 Conversate and Prep Notes
+6:36 Knowledge Base
+7:40 Navigate and Translate
+8:01 Even Hub Apps
+11:00 Before You Buy
+
+ #EvenG2 #aiglasses  #evenrealities</media:description>
+   <media:community>
+    <media:starRating count="400" average="5.00" min="1" max="5"/>
+    <media:statistics views="87146"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:rysij0jFDDM</id>
+  <yt:videoId>rysij0jFDDM</yt:videoId>
+  <yt:channelId>UCmeU2DYiVy80wMBGZzEWnbw</yt:channelId>
+  <title>People Are Doing Incredible Things with Antigravity + Neon (12 Real Examples)</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=rysij0jFDDM"/>
+  <author>
+   <name>Paul J Lipsky</name>
+   <uri>https://www.youtube.com/channel/UCmeU2DYiVy80wMBGZzEWnbw</uri>
+  </author>
+  <published>2026-12-07T15:47:10+00:00</published>
+  <updated>2026-12-07T15:59:33+00:00</updated>
+  <media:group>
+   <media:title>People Are Doing Incredible Things with Antigravity + Neon (12 Real Examples)</media:title>
+   <media:content url="https://www.youtube.com/v/rysij0jFDDM?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i3.ytimg.com/vi/rysij0jFDDM/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Try Superhuman, from the makers of Grammarly: https://superhuman.com/paullipsky
+
+Here are 12 real examples of what people are doing with Gemini 4 Neon in Google Antigravity, from a self-playing pinball machine and browser games to 3D animations. I also show how I use Antigravity to edit my YouTube videos and review changes from my phone.
+
+0:00 Intro
+0:46 Pinball and Blender
+3:18 Building Games
+6:46 Superhuman
+8:12 Three.js Animation
+10:52 Motion Graphics
+12:14 Publishing Games
+13:32 Orchestrator and Swarm
+15:44 Editing with Borumi</media:description>
+   <media:community>
+    <media:starRating count="1456" average="5.00" min="1" max="5"/>
+    <media:statistics views="123107"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:GSJzMTa8XbY</id>
+  <yt:videoId>GSJzMTa8XbY</yt:videoId>
+  <yt:channelId>UCmeU2DYiVy80wMBGZzEWnbw</yt:channelId>
+  <title>AI News: Beautiful New ChatGPT App, Huge Grok Bot Update, and Anthropic Slows Down</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=GSJzMTa8XbY"/>
+  <author>
+   <name>Paul J Lipsky</name>
+   <uri>https://www.youtube.com/channel/UCmeU2DYiVy80wMBGZzEWnbw</uri>
+  </author>
+  <published>2026-12-04T14:00:27+00:00</published>
+  <updated>2026-12-04T17:16:43+00:00</updated>
+  <media:group>
+   <media:title>AI News: Beautiful New ChatGPT App, Huge Grok Bot Update, and Anthropic Slows Down</media:title>
+   <media:content url="https://www.youtube.com/v/GSJzMTa8XbY?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i4.ytimg.com/vi/GSJzMTa8XbY/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Try CodeRabbit Advanced free for 14 days: https://coderabbit.link/paul-j-lipsky-005
+🔗 This video is sponsored by CodeRabbit.
+
+Anthropic is slowing down its frontier AI work, and the NSA is urging an encryption upgrade. I also go hands-on with the Meta Muse Charm and the redesigned ChatGPT app, show how Grok Bot can react to new emails, and round up the latest Gemini and Claude updates.
+
+0:00 Intro
+0:57 Anthropic Slows Down
+5:30 CodeRabbit
+6:42 Claude and Encryption
+7:29 NSA Encryption Warning
+9:07 Meta Muse Charm
+14:08 Claude on Apple Watch
+15:07 ChatGPT App Redesign
+17:56 Grok Bot Triggers
+20:58 Rapid Fire
+28:38 My Biggest Takeaway</media:description>
+   <media:community>
+    <media:starRating count="1084" average="5.00" min="1" max="5"/>
+    <media:statistics views="99524"/>
+   </media:community>
+  </media:group>
+ </entry>
+</feed>
